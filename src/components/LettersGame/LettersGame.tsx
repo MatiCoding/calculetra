@@ -3,11 +3,12 @@ import { getDailyLetters } from '../../domain/letras/challengeLetras';
 import { loadDictionary } from '../../domain/letras/dictionaryLetras';
 import { gameReducer, getWord, initialState, isPicked, getSlots, usesAllHints } from '../../domain/letras/gameLetras';
 import { canSubmit } from '../../domain/letras/wordLetras';
-import { formatCountdown, msUntilNextChallenge } from '../../domain/shared/date';
+import { formatCountdown, getDateKey, msUntilNextChallenge } from '../../domain/shared/date';
 import { MAX_HINTS_LETRAS, findLongestWord, getHintPositions } from '../../domain/letras/hintsLetras';
 import { nextHintCost } from '../../domain/letras/scoreLetras';
 import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
 import { MAGNET_GAP_MS, magnetTime } from '../magnet';
+import type { DailyResult } from '../../results/storedResult';
 import styles from './LettersGame.module.css';
 
 const SLOTS = 9;
@@ -78,10 +79,11 @@ type Props = {
     loadWords?: () => Promise<Set<string>>;
     intro?: boolean;
     leaving?: boolean; // Exit to the home page: the circles grow out of the keys, and then onLeft is called.
-    onLeft?: () => void;    
+    onLeft?: () => void;
+    onFinish?: (result: DailyResult<'letras'>) => void;  // Called when the word is sent. The page keeps only the first result of the day.        
 };
 
-function LettersGame({ loadWords = loadDictionary, intro = false, leaving = false, onLeft }: Props) {
+function LettersGame({ loadWords = loadDictionary, intro = false, leaving = false, onLeft, onFinish }: Props) {
     const [playingIntro, setPlayingIntro] = useState(intro);
 
     // When the entrance ends, the circles are removed.
@@ -168,6 +170,17 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
     const [revealed, setRevealed] = useState(false);
     const [points, setPoints] = useState(0);
     const result = state.result;
+    const hintsUsed = state.hints.length;
+
+    // Sending the word gives the result to the page, which saves it if it is the first of the day.
+    useEffect(() => {
+        if (result === null) return;
+        onFinish?.({
+            dateKey: getDateKey(today),
+            score: result.score,
+            details: { word: result.word, isValid: result.isValid, hintsUsed },
+        });
+    }, [result, today, hintsUsed, onFinish]);
 
     // Shows the result sectoin once the tiles have finished hopping.
     useEffect(() => {

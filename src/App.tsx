@@ -1,6 +1,8 @@
 import { Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { useEffect, useCallback, useState } from 'react'
 import { useUploadLocalResults } from './results/useUploadLocalResults'
+import { useDailyResult } from './results/useDailyResult'
+import { getDateKey } from './domain/shared/date'
 
 import Header from './components/Header/Header'
 import NumbersGame from './components/NumbersGame/NumbersGame'
@@ -41,22 +43,30 @@ function useExit(game: string){
   return { leaving, start, leave}
 }
 
+// The day of the page, fixed when it opens, like the challenge of the game.
+function useToday(): string {
+  const [today] = useState(() => getDateKey(new Date()))
+  return today
+}
+
 function CifrasPage() {
   const exit = useExit('Cifras')
+  const { save } = useDailyResult('cifras', useToday())
   return (
     <>
       <BackToGames game="Cifras" onLeave={exit.start} />
-      <NumbersGame intro={useIntro()} leaving={exit.leaving} onLeft={exit.leave} />
+      <NumbersGame intro={useIntro()} leaving={exit.leaving} onLeft={exit.leave} onFinish={save}/>
     </>
   )
 }
 
 function LetrasPage() {
   const exit = useExit('Letras')
+  const { save } = useDailyResult('letras', useToday())  
   return (
     <>
       <BackToGames game="Letras" onLeave={exit.start} />
-      <LettersGame intro={useIntro()} leaving={exit.leaving} onLeft={exit.leave} />
+      <LettersGame intro={useIntro()} leaving={exit.leaving} onLeft={exit.leave} onFinish={save}/>
     </>
   )
 }
@@ -72,7 +82,7 @@ function WithHeader() {
 }
 
 function App() {
-  
+
   // Today's results played without an account go up when a session starts.
   useUploadLocalResults()
 
