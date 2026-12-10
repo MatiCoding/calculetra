@@ -1,5 +1,6 @@
 import { Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { useEffect, useCallback, useState } from 'react'
+import { useUploadLocalResults } from './results/useUploadLocalResults'
 
 import Header from './components/Header/Header'
 import NumbersGame from './components/NumbersGame/NumbersGame'
@@ -71,6 +72,10 @@ function WithHeader() {
 }
 
 function App() {
+  
+  // Today's results played without an account go up when a session starts.
+  useUploadLocalResults()
+
   return (
     <>
       <Routes>

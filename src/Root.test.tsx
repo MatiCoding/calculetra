@@ -30,6 +30,13 @@ vi.mock('./profile/api/profile', () => ({
   NicknameTakenError: class NicknameTakenError extends Error {},
 }));
 
+// The results (saving them, uploading them when a session starts) would also create
+// the real Supabase client. Replace their API too: nobody has played today.
+vi.mock('./results/api/results', () => ({
+  getAccountResult: vi.fn().mockResolvedValue(null),
+  saveAccountResult: vi.fn(),
+}));
+
 // The home page asks the screen width, and jsdom has no matchMedia.
 beforeAll(() => fakeMatchMedia(false));
 

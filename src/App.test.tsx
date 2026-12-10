@@ -23,6 +23,13 @@ vi.mock('./profile/api/profile', () => ({
   NicknameTakenError: class NicknameTakenError extends Error {},
 }))
 
+// The results (saving them, uploading them when a session starts) would also create
+// the real Supabase client. Replace their API too: nobody has played today.
+vi.mock('./results/api/results', () => ({
+  getAccountResult: vi.fn().mockResolvedValue(null),
+  saveAccountResult: vi.fn(),
+}))
+
 // MemoryRouter keeps the URL in memory, so each test chooses the page it
 // starts on. The last entry in initialEntries is the current page.
 // The header and the account page read the profile, so App needs ProfileProvider (as in Root).
