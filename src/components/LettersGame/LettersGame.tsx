@@ -10,6 +10,8 @@ import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
 import { MAGNET_GAP_MS, magnetTime } from '../magnet';
 import type { DailyResult } from '../../results/storedResult';
 import NextChallenge from '../NextChallenge/NextChallenge';
+import PracticeChip from '../Practice/PracticeChip';
+import CountedResult from '../Practice/CountedResult';
 import styles from './LettersGame.module.css';
 
 const SLOTS = 9;
@@ -65,10 +67,11 @@ type Props = {
     intro?: boolean;
     leaving?: boolean; // Exit to the home page: the circles grow out of the keys, and then onLeft is called.
     onLeft?: () => void;
-    onFinish?: (result: DailyResult<'letras'>) => void;  // Called when the word is sent. The page keeps only the first result of the day.        
+    onFinish?: (result: DailyResult<'letras'>) => void;  // Called when the word is sent. The page keeps only the first result of the day.  
+    saved?: DailyResult<'letras'> | null;  // Today's result, if it is already saved: then the game is only practice.          
 };
 
-function LettersGame({ loadWords = loadDictionary, intro = false, leaving = false, onLeft, onFinish }: Props) {
+function LettersGame({ loadWords = loadDictionary, intro = false, leaving = false, onLeft, onFinish, saved = null }: Props) {
     const [playingIntro, setPlayingIntro] = useState(intro);
 
     // When the entrance ends, the circles are removed.
@@ -167,6 +170,11 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
         });
     }, [result, today, hintsUsed, onFinish]);
 
+    // A game is practice if today's result was already saved when it started.
+    // The first game of the day keeps counting after it saves its own result.
+    const [practice, setPractice] = useState(saved !== null);
+    const counted = practice ? saved : null;    
+
     // Shows the result sectoin once the tiles have finished hopping.
     useEffect(() => {
         if (result === null) return;
@@ -223,6 +231,7 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
     // Starts the game over, the word, the result and the spin of the letters.
     function playAgain() {
         dispatch({type: 'restart'});
+        setPractice(saved !== null);        
         setRevealed(false);
         setPoints(0);
         setLanded(prefersReducedMotion() ? state.tiles.length: 0);
@@ -254,6 +263,7 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
 
     return (
         <div className={`${styles.container} ${playingIntro ? styles.intro : ''} ${leaving ? styles.leaving : ''}`} inert={leaving}>
+            {counted !== null && <PracticeChip />}            
             <h2 className={styles.title}>Forma la palabra más larga</h2>
 
             <output aria-label="Tu palabra" data-status={status} className={styles.board}>
@@ -375,15 +385,16 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
             {result !== null && revealed && (
                 <section aria-label="Resultado" className={styles.result}>
                     <p className={styles.resultHead} data-valid={result.isValid}>
-                        {!result.isValid ? 'No está en el diccionario' : result.word.length === SLOTS ? '¡Las nueve!' : '¡Vale!'}
+                        {counted !== null ? 'Práctica' : !result.isValid ? 'No está en el diccionario' : result.word.length === SLOTS ? '¡Las nueve!' : '¡Vale!'}
                     </p>
-                    <p className={styles.score} data-valid={result.isValid}>{result.score}</p>
+                    <p className={styles.score} data-valid={result.isValid} data-practice={counted !== null}>{result.score}</p>
                     <p className={styles.resultWord}>
                         {result.score} puntos con <b>{result.word}</b>
                     </p>
                     {result.hintPenalty > 0 && (
                         <p className={styles.penalty}>-{result.hintPenalty} por pistas</p>
                     )}
+                    {counted !== null && <CountedResult game="letras" result={counted} />}                    
                     <button onClick={playAgain} className={styles.primary}>
                         Volver a jugar
                     </button>

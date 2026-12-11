@@ -73,7 +73,7 @@ function CifrasPage() {
   return (
     <>
       <BackToGames game="Cifras" onLeave={exit.start} />
-      <NumbersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} />
+      <NumbersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} saved={daily.result} />
     </>
   )
 }
@@ -98,7 +98,7 @@ function LetrasPage() {
   return (
     <>
       <BackToGames game="Letras" onLeave={exit.start} />
-      <LettersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} />
+      <LettersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} saved={daily.result} />
     </>
   )
 }

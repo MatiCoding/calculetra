@@ -13,6 +13,8 @@ import { MAGNET_GAP_MS, MAGNET_MS, magnetTime } from '../magnet';
 import { getDateKey } from '../../domain/shared/date';
 import type { DailyResult } from '../../results/storedResult';
 import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
+import PracticeChip from '../Practice/PracticeChip';
+import CountedResult from '../Practice/CountedResult';
 
 import SolutionTree from '../SolutionTree/SolutionTree';
 import styles from './NumbersGame.module.css';
@@ -63,10 +65,11 @@ type Props = {
     intro?: boolean;
     leaving?: boolean;  // Exit to the home page: the circles grow out of the tiles, and then onLeft is called.
     onLeft?: () => void;
-    onFinish?: (result: DailyResult<'cifras'>) => void;  // Called when the player finishes. The page keeps only the first result of the day.    
+    onFinish?: (result: DailyResult<'cifras'>) => void;  // Called when the player finishes. The page keeps only the first result of the day.   
+    saved?: DailyResult<'cifras'> | null;  // Today's result, if it is already saved: then the game is only practice.     
 };
 
-function NumbersGame({ intro = false, leaving = false, onLeft, onFinish }: Props) {
+function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved = null }: Props) {
     const [playingIntro, setPlayingIntro] = useState(intro);
 
     // When the entrance ends, the circles are removed.
@@ -92,6 +95,17 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish }: Props
             details: { target: challenge.target, best: bestValue, hintsUsed: state.hintsUsed },
         });
     }, [state.finished, today, score, challenge.target, bestValue, state.hintsUsed, onFinish]);
+
+    
+    // A game is practice if today's result was already saved when it started.
+    // The first game of the day keeps counting after it saves its own result.
+    const [practice, setPractice] = useState(saved !== null);
+    const counted = practice ? saved : null;
+
+    function restart() {
+        dispatch({ type: 'reset' });
+        setPractice(saved !== null);
+    }
     
     // When the last circle has covered the screen, the page can go home.
     // There is one circle for each tile on screen, so the exit lasts more with more tiles.
@@ -165,6 +179,7 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish }: Props
     return (
         <div className={`${styles.container} ${playingIntro ? styles.intro : ''} ${leaving ? styles.leaving : ''}`} inert={leaving}>
             <div className={styles.top}>
+                {counted !== null && <PracticeChip />}                
                 <p className={styles.eyebrow}>Reto nº {getChallengeNumber(new Date())} · objetivo</p>
                 <h2 className={styles.target} aria-label={`Objetivo: ${state.challenge.target}`}>
                     {state.challenge.target}
@@ -261,9 +276,9 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish }: Props
                     <button onClick={() => dispatch({ type: 'finish' })} disabled={state.finished} className={styles.primary}>
                         Terminar
                     </button>
-                    <button onClick={() => dispatch({ type: 'reset' })} className={styles.secondary}>
+                    <button onClick={restart} className={styles.secondary}>
                         Reiniciar
-                    </button>                   
+                    </button>                 
                 </div>
 
                 <div className={styles.hintBox}>
@@ -290,7 +305,8 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish }: Props
                 </div>
 
                 {state.finished && (
-                    <section aria-label="Resultado" className={styles.result}>
+                    <section aria-label="Resultado" className={styles.result} data-practice={counted !== null}>
+                        {counted !== null && <h3 className={styles.resultHead}>Práctica</h3>}
                         <dl>
                             <dt>Puntos</dt>
                             <dd className={styles.score}>{score}</dd>
@@ -307,6 +323,7 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish }: Props
                         </dl>
                     </section>
                 )}
+                {state.finished && counted !== null && <CountedResult game="cifras" result={counted} />}                
             </div>
             
             <p aria-live="polite" className={styles.srOnly}>
