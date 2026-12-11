@@ -29,6 +29,19 @@ describe('PrivacyPage', () => {
         expect(screen.getAllByText(/GitHub/).length).toBeGreaterThan(0);
     });
 
+    it('says that the daily results are saved', () => {
+        renderPrivacyPage();
+
+        expect(screen.getByText(/primer resultado de cada día/)).toBeTruthy();
+        expect(screen.getByText(/Si juegas sin cuenta/).textContent).toMatch(/navegador/);
+    });
+
+    it('says that deleting the account deletes the results too', () => {
+        renderPrivacyPage();
+
+        expect(screen.getByText(/también tus resultados/)).toBeTruthy();
+    });
+
     it('names who processes the data', () => {
         renderPrivacyPage();
 
