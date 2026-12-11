@@ -25,7 +25,7 @@ A daily numbers-and-letters puzzle inspired by the Spanish TV show *Cifras y Let
 
 ## What you can play
 
-> Work in progress. Both games are playable; saving results is the next big step.
+> Work in progress. Both games are playable and your first result of each day is saved; stats and a daily leaderboard are next.
 
 | Feature | Status |
 | --- | --- |
@@ -34,10 +34,11 @@ A daily numbers-and-letters puzzle inspired by the Spanish TV show *Cifras y Let
 | **Hints** in both games: up to 3 a day, for a few points | ✅ Playable |
 | **Home page**: a carousel with the games (a list on phones) | ✅ Available |
 | **Accounts**: email and password, or Google and GitHub; an account page to change your password or email and to delete the account | ✅ Available |
-| Saving your results, daily leaderboard and personal stats | 🗓️ Planned |
+| **Daily result**: your first game of each day is the one that counts and is saved; you can keep playing for practice | ✅ Available |
+| Daily leaderboard and personal stats | 🗓️ Planned |
 | **More games**: new daily mini-games, coming to the "Más retos" card on the home page | 🗓️ Planned |
 
-You can play without an account. For now an account does not save your results yet.
+You can play without an account: then today's result stays only in your browser, and it moves to your account if you log in the same day.
 
 ## How to play
 
