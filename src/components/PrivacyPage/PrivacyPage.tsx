@@ -14,7 +14,7 @@ function PrivacyPage() {
                     <span className={styles.letterTile}>S</span>
                 </div>
                 <h1 className={styles.title}>Política de privacidad</h1>
-                <p className={styles.updated}>Última actualización: 17 de noviembre de 2026.</p>
+                <p className={styles.updated}>Última actualización: 11 de diciembre de 2026.</p>
             </div>
 
             <section className={styles.section}>
@@ -24,6 +24,16 @@ function PrivacyPage() {
                     Si entras con Google o GitHub, ellos nos pasan también tu nombre
                     y tu foto de perfil.
                 </p>
+                <p>
+                    Con cuenta también guardamos el primer resultado de cada día en Cifras
+                    y en Letras: los puntos, tu mejor número o tu palabra y las pistas que
+                    usaste. Solo tú puedes verlos.
+                </p>
+                <p>
+                    Si juegas sin cuenta, ese resultado se queda solo en tu navegador, en su
+                    almacenamiento local, y nunca nos llega. Al día siguiente deja de valer.
+                    Si inicias sesión ese mismo día, lo pasamos a tu cuenta y se borra del navegador.
+                </p>                
             </section>
 
             <section className={styles.section}>
@@ -48,7 +58,7 @@ function PrivacyPage() {
                 <p>
                     Puedes borrar tu cuenta cuando quieras desde{' '}
                     <Link to="/account">Mi cuenta</Link>, con el botón "Eliminar cuenta".
-                    Se borran tu cuenta y todos sus datos.
+                    Se borran tu cuenta y todos sus datos, también tus resultados.
                 </p>
             </section>
 

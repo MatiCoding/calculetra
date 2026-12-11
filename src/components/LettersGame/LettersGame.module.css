@@ -437,8 +437,14 @@
     font-variant-numeric: tabular-nums;
 }
 
-.result .score[data-valid="false"] {
+.result .score[data-valid="false"],
+.result .score[data-practice="true"] {
     color: #9b958a;
+}
+
+/* A practice score is smaller: it does not count. */
+.result .score[data-practice="true"] {
+    font-size: 2.6rem;
 }
 
 .resultWord {

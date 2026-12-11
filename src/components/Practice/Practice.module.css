@@ -1,0 +1,38 @@
+/* The tag on top of a game that does not count. */
+.chip {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: #fdf0d2;
+    color: var(--orange-dark);
+    font-family: 'Inter Variable', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* The box under a practice result that says which result counts. */
+.counted {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: #eef3fa;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    text-align: left;
+}
+
+.counted strong {
+    color: var(--color-letter);
+}
+
+.counted[data-game="cifras"] {
+    max-width: 340px;
+    background-color: #fdf3dc;
+}
+
+.counted[data-game="cifras"] strong {
+    color: var(--orange-dark);
+}

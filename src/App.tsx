@@ -1,5 +1,8 @@
 import { Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { useEffect, useCallback, useState } from 'react'
+import { useUploadLocalResults } from './results/useUploadLocalResults'
+import { getDateKey } from './domain/shared/date'
+import { useDailyScreen } from './results/useDailyScreen'
 
 import Header from './components/Header/Header'
 import NumbersGame from './components/NumbersGame/NumbersGame'
@@ -16,12 +19,15 @@ import PrivacyPage from './components/PrivacyPage/PrivacyPage'
 import HomePage from './components/HomePage/HomePage'
 import BackToGames from './components/BackToGames/BackToGames'
 import LettersGame from './components/LettersGame/LettersGame'
+import SavedResult from './components/SavedResult/SavedResult'
+import GameCover from './components/GameCover/GameCover'
 
 // A game plays its entrance only when it comes from the home page, which says so in the navigation state.
 function useIntro(): boolean {
   const location = useLocation()
   const navigate = useNavigate()
-  const intro = location.state?.intro === true
+  // Read once, when the page opens: the game may appear a moment later (after today's result is loaded), when the state below has already been forgotten.
+  const [intro] = useState(() => location.state?.intro === true)
 
   // Forget the state, so reloading the page does not play the entrance again.
   useEffect(() => {
@@ -40,22 +46,59 @@ function useExit(game: string){
   return { leaving, start, leave}
 }
 
+// The day of the page, fixed when it opens, like the challenge of the game.
+function useToday(): string {
+  const [today] = useState(() => getDateKey(new Date()))
+  return today
+}
+
 function CifrasPage() {
   const exit = useExit('Cifras')
+  const intro = useIntro()
+  const daily = useDailyScreen('cifras', useToday())
+
+  // Only the game has the exit animation, so the other screens go home with a plain link.
+  if (daily.screen !== 'game') {
+    return (
+      <>
+        <BackToGames game="Cifras" />
+        {intro && <GameCover game="cifras" fading={daily.screen === 'saved'} />}        
+        {daily.screen === 'saved' && daily.result !== null && (
+          <SavedResult game="cifras" result={daily.result} onPlayAgain={daily.playAgain} />
+        )}
+      </>
+    )
+  }
+
   return (
     <>
       <BackToGames game="Cifras" onLeave={exit.start} />
-      <NumbersGame intro={useIntro()} leaving={exit.leaving} onLeft={exit.leave} />
+      <NumbersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} saved={daily.result} />
     </>
   )
 }
 
 function LetrasPage() {
   const exit = useExit('Letras')
+  const intro = useIntro()
+  const daily = useDailyScreen('letras', useToday())
+
+  if (daily.screen !== 'game') {
+    return (
+      <>
+        <BackToGames game="Letras" />
+        {intro && <GameCover game="letras" fading={daily.screen === 'saved'} />}
+        {daily.screen === 'saved' && daily.result !== null && (
+          <SavedResult game="letras" result={daily.result} onPlayAgain={daily.playAgain} />
+        )}
+      </>
+    )
+  }
+
   return (
     <>
       <BackToGames game="Letras" onLeave={exit.start} />
-      <LettersGame intro={useIntro()} leaving={exit.leaving} onLeft={exit.leave} />
+      <LettersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} saved={daily.result} />
     </>
   )
 }
@@ -71,6 +114,10 @@ function WithHeader() {
 }
 
 function App() {
+
+  // Today's results played without an account go up when a session starts.
+  useUploadLocalResults()
+
   return (
     <>
       <Routes>
