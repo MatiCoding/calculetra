@@ -1,0 +1,151 @@
+.saved {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 8px 16px 24px;
+    font-family: 'Inter Variable', sans-serif;
+}
+
+.saved p {
+    margin: 0;
+}
+
+.chip {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: #e3e9f2;
+    color: var(--color-letter);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.head {
+    margin: 0 0 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+/* Cifras: the same box as the result of the game. */
+.cifras {
+    width: fit-content;
+    padding: 16px 32px;
+    border: 1px solid rgba(31, 36, 48, 0.15);
+    border-radius: 12px;
+}
+
+.cifras dl {
+    margin: 0;
+}
+
+.cifras dt {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.cifras dd {
+    margin: 0 0 12px;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* Letras: the same card as the result of the game. */
+.letras {
+    box-sizing: border-box;
+    width: min(340px, 100%);
+    padding: 22px 24px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background-color: var(--color-card);
+    border-radius: 20px;
+    box-shadow: 0 2px 0 rgba(30, 90, 168, 0.08), 0 12px 30px -18px rgba(30, 90, 168, 0.45);
+}
+
+.score {
+    font-size: 3.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-letter);
+    font-variant-numeric: tabular-nums;
+}
+
+.score[data-valid="false"] {
+    color: #9b958a;
+}
+
+.word {
+    color: var(--color-muted);
+}
+
+.word b {
+    color: var(--color-text);
+    letter-spacing: 0.06em;
+}
+
+.small {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.letras .small {
+    margin-top: 6px;
+}
+
+.primary {
+    cursor: pointer;
+    font: inherit;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-weight: 700;
+    background-color: var(--color-letter);
+    color: white;
+    box-shadow: 0 4px 0 var(--blue-dark);
+    transition: translate 150ms ease, box-shadow 150ms ease;
+}
+
+.letras .primary {
+    margin-top: 14px;
+}
+
+.primary:hover {
+    translate: 0 -2px;
+    box-shadow: 0 6px 0 var(--blue-dark);
+}
+
+.primary:active {
+    translate: 0 3px;
+    box-shadow: 0 1px 0 var(--blue-dark);
+}
+
+.primary:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 4px;
+}
+
+.saved .next {
+    width: 100%;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+.next b {
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primary {
+        transition: none;
+    }
+}

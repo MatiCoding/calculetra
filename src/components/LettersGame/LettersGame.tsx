@@ -3,12 +3,13 @@ import { getDailyLetters } from '../../domain/letras/challengeLetras';
 import { loadDictionary } from '../../domain/letras/dictionaryLetras';
 import { gameReducer, getWord, initialState, isPicked, getSlots, usesAllHints } from '../../domain/letras/gameLetras';
 import { canSubmit } from '../../domain/letras/wordLetras';
-import { formatCountdown, getDateKey, msUntilNextChallenge } from '../../domain/shared/date';
+import { getDateKey, } from '../../domain/shared/date';
 import { MAX_HINTS_LETRAS, findLongestWord, getHintPositions } from '../../domain/letras/hintsLetras';
 import { nextHintCost } from '../../domain/letras/scoreLetras';
 import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
 import { MAGNET_GAP_MS, magnetTime } from '../magnet';
 import type { DailyResult } from '../../results/storedResult';
+import NextChallenge from '../NextChallenge/NextChallenge';
 import styles from './LettersGame.module.css';
 
 const SLOTS = 9;
@@ -58,22 +59,6 @@ function reelStyle(reel: Array<string>, index: number) : CSSProperties {
 // Entrance from the home page: the blue shrinks onto the nine keys, and then they spin.
 // It lasts until the last circle has arrived.
 const INTRO_MS = magnetTime(SLOTS);
-
-// How long until the next letters, updated every second.
-function NextChallenge() {
-    const [now, setNow] = useState(() => new Date());
-
-    useEffect(() => {
-        const timer = setInterval(() => setNow(new Date()), 1000);
-        return () => clearInterval(timer);
-    }, []);
-
-    return (
-        <p className={styles.next}>
-            Nuevas letras en <b>{formatCountdown(msUntilNextChallenge(now))}</b>
-        </p>
-    )
-}
 
 type Props = {
     loadWords?: () => Promise<Set<string>>;
@@ -402,7 +387,7 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
                     <button onClick={playAgain} className={styles.primary}>
                         Volver a jugar
                     </button>
-                    <NextChallenge />
+                    <NextChallenge className={styles.next}/>
                 </section>
             )}
 
