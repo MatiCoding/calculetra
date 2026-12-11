@@ -1,0 +1,29 @@
+.cover {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: var(--color-number);
+    pointer-events: none;
+}
+
+.cover[data-game="letras"] {
+    background-color: var(--color-letter);
+}
+
+.fading {
+    animation: fade 400ms ease forwards;
+}
+
+@keyframes fade {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Without animations the home page does not grow the card, so there is nothing to cover. */
+@media (prefers-reduced-motion: reduce) {
+    .cover {
+        display: none;
+    }
+}

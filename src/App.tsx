@@ -20,12 +20,14 @@ import HomePage from './components/HomePage/HomePage'
 import BackToGames from './components/BackToGames/BackToGames'
 import LettersGame from './components/LettersGame/LettersGame'
 import SavedResult from './components/SavedResult/SavedResult'
+import GameCover from './components/GameCover/GameCover'
 
 // A game plays its entrance only when it comes from the home page, which says so in the navigation state.
 function useIntro(): boolean {
   const location = useLocation()
   const navigate = useNavigate()
-  const intro = location.state?.intro === true
+  // Read once, when the page opens: the game may appear a moment later (after today's result is loaded), when the state below has already been forgotten.
+  const [intro] = useState(() => location.state?.intro === true)
 
   // Forget the state, so reloading the page does not play the entrance again.
   useEffect(() => {
@@ -60,6 +62,7 @@ function CifrasPage() {
     return (
       <>
         <BackToGames game="Cifras" />
+        {intro && <GameCover game="cifras" fading={daily.screen === 'saved'} />}        
         {daily.screen === 'saved' && daily.result !== null && (
           <SavedResult game="cifras" result={daily.result} onPlayAgain={daily.playAgain} />
         )}
@@ -70,7 +73,7 @@ function CifrasPage() {
   return (
     <>
       <BackToGames game="Cifras" onLeave={exit.start} />
-      <NumbersGame intro={intro} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} />
+      <NumbersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} />
     </>
   )
 }
@@ -84,6 +87,7 @@ function LetrasPage() {
     return (
       <>
         <BackToGames game="Letras" />
+        {intro && <GameCover game="letras" fading={daily.screen === 'saved'} />}
         {daily.screen === 'saved' && daily.result !== null && (
           <SavedResult game="letras" result={daily.result} onPlayAgain={daily.playAgain} />
         )}
@@ -94,7 +98,7 @@ function LetrasPage() {
   return (
     <>
       <BackToGames game="Letras" onLeave={exit.start} />
-      <LettersGame intro={intro} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} />
+      <LettersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} />
     </>
   )
 }
