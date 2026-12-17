@@ -122,7 +122,7 @@ function StatsPage({ today }: { today: string }) {
         <div className={styles.stats}>
             <h2>Tus estadísticas</h2>
             <GameTabs selected={game} onSelect={setGame} />
-            <div role="tabpanel" id={`panel-${game}`} aria-labelledby={`tab-${game}`}>
+            <div role="tabpanel" id={`panel-${game}`} aria-labelledby={`tab-${game}`} className={`${styles.panel} ${styles[game]}`}>
                 {stats.played === 0 ? (
                     <NoGames game={game} />
                 ) : (
