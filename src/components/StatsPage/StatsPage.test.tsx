@@ -170,4 +170,26 @@ describe('StatsPage with an account', () => {
         expect(screen.getByRole('heading', { name: 'Aún no has jugado a Letras' })).toBeTruthy();
         expect(screen.getByRole('link', { name: 'Jugar el reto de hoy' }).getAttribute('href')).toBe('/letras');
     });
+
+    it('shows the calendar and the distribution of the selected game', () => {
+        withHistory({ cifras: [cifras('2026-12-17', 10)], letras: [letras('2026-12-16', 5)] });
+
+        renderPage();
+        expect(screen.getByRole('region', { name: 'Historial' })).toBeTruthy();
+        expect(screen.getByLabelText('17 de diciembre: 10 puntos')).toBeTruthy();
+        expect(screen.getByLabelText('Exacto: 1 partida')).toBeTruthy();
+
+        fireEvent.click(screen.getByRole('tab', { name: 'Letras' }));
+        expect(screen.getByLabelText('16 de diciembre: 5 puntos')).toBeTruthy();
+        expect(screen.getByLabelText('5-6: 1 partida')).toBeTruthy();
+    });
+
+    it('has no calendar or distribution in the empty state', () => {
+        withHistory({ cifras: [], letras: [] });
+
+        renderPage();
+
+        expect(screen.queryByRole('region', { name: 'Historial' })).toBeNull();
+        expect(screen.queryByRole('region', { name: 'Distribución de puntos' })).toBeNull();
+    });
 });

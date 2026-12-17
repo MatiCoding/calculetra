@@ -3,6 +3,9 @@ import { Link } from 'react-router';
 import type { Game } from '../../results/storedResult';
 import { useAccountHistory } from '../../results/useAccountHistory';
 import { gameStats, type GameStats } from '../../stats/gameStats';
+import { distributionOf } from '../../stats/distribution';
+import ScoreChart from './ScoreChart';
+import StatsCalendar from './StatsCalendar';
 import Flame from '../Flame/Flame';
 import LoadingScreen from '../LoadingScreen/LoadingScreen';
 import styles from './StatsPage.module.css';
@@ -126,6 +129,8 @@ function StatsPage({ today }: { today: string }) {
                     <>
                         <StreakBand game={game} stats={stats} />
                         <Numbers stats={stats} />
+                        <StatsCalendar key={game} game={game} scores={stats.scores} today={today} />
+                        <ScoreChart bars={distributionOf(game, account.history)} />                        
                     </>
                 )}
             </div>
