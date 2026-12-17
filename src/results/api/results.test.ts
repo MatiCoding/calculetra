@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { getAccountResult, saveAccountResult } from './results'
+import { getAccountHistory, getAccountResult, saveAccountResult } from './results'
 import type { DailyResult } from '../storedResult'
 import { supabase } from '../../auth/api/supabaseClient'
 
@@ -17,6 +17,7 @@ function fakeQuery(result: { data: unknown; error: unknown }) {
     select: vi.fn(() => query),
     insert: vi.fn(() => query),
     eq: vi.fn(() => query),
+    order: vi.fn(() => query),
     maybeSingle: vi.fn(() => Promise.resolve(result)),
     then: (resolve: (value: unknown) => unknown) => Promise.resolve(result).then(resolve),
   }
@@ -137,5 +138,71 @@ describe('saveAccountResult', () => {
       code: '42501',
       message: 'permission denied',
     })
+  })
+})
+
+describe('getAccountHistory', () => {
+  const rows = [
+    { game: 'cifras', date_key: '2026-12-01', score: 10, details: { target: 500, best: 500, hintsUsed: 0 } },
+    { game: 'letras', date_key: '2026-12-01', score: 5, details: { word: 'MONTE', isValid: true, hintsUsed: 0 } },
+    { game: 'cifras', date_key: '2026-12-02', score: 7, details: { target: 600, best: 603, hintsUsed: 0 } },
+  ]
+
+  it('reads all the rows of that user from game_results, oldest first', async () => {
+    const query = fakeQuery({ data: [], error: null })
+    nextQueries(query)
+
+    await getAccountHistory('user-1')
+
+    expect(supabase.from).toHaveBeenCalledWith('game_results')
+    expect(query.select).toHaveBeenCalledWith('game, date_key, score, details')
+    expect(query.eq).toHaveBeenCalledWith('user_id', 'user-1')
+    expect(query.eq).toHaveBeenCalledTimes(1)
+    expect(query.order).toHaveBeenCalledWith('date_key', { ascending: true })
+  })
+
+  it('splits the rows by game, keeping their order', async () => {
+    nextQueries(fakeQuery({ data: rows, error: null }))
+
+    const history = await getAccountHistory('user-1')
+
+    expect(history.cifras.map((result) => result.dateKey)).toEqual(['2026-12-01', '2026-12-02'])
+    expect(history.letras).toEqual([
+      { dateKey: '2026-12-01', score: 5, details: { word: 'MONTE', isValid: true, hintsUsed: 0 } },
+    ])
+  })
+
+  it('returns two empty lists when the account has no results', async () => {
+    nextQueries(fakeQuery({ data: [], error: null }))
+
+    await expect(getAccountHistory('user-1')).resolves.toEqual({ cifras: [], letras: [] })
+  })
+
+  it('treats a null data as no results', async () => {
+    nextQueries(fakeQuery({ data: null, error: null }))
+
+    await expect(getAccountHistory('user-1')).resolves.toEqual({ cifras: [], letras: [] })
+  })
+
+  it('leaves out rows whose details are not valid for their game', async () => {
+    const broken = { game: 'cifras', date_key: '2026-12-03', score: 7, details: { word: 'MONTE' } }
+    nextQueries(fakeQuery({ data: [...rows, broken], error: null }))
+
+    const history = await getAccountHistory('user-1')
+
+    expect(history.cifras).toHaveLength(2)
+  })
+
+  it('leaves out rows of a game it does not know', async () => {
+    const other = { game: 'panel', date_key: '2026-12-01', score: 3, details: {} }
+    nextQueries(fakeQuery({ data: [other], error: null }))
+
+    await expect(getAccountHistory('user-1')).resolves.toEqual({ cifras: [], letras: [] })
+  })
+
+  it('throws the Supabase error', async () => {
+    nextQueries(fakeQuery({ data: null, error: new Error('Network down') }))
+
+    await expect(getAccountHistory('user-1')).rejects.toThrow('Network down')
   })
 })
