@@ -1,0 +1,29 @@
+.flame {
+    flex: none;
+}
+
+.cifras {
+    --flame: var(--color-result);
+    --flame-core: var(--orange-dark);
+}
+
+.letras {
+    --flame: #7fb0ee;
+    --flame-core: var(--blue-dark);
+}
+
+.out {
+    --flame: #d6d2c8;
+    --flame-core: #9aa0aa;
+}
+
+.outer {
+    fill: var(--flame);
+    stroke: #fff;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.inner {
+    fill: var(--flame-core);
+}
