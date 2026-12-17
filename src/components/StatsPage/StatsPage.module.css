@@ -353,3 +353,47 @@
     outline-offset: 3px;
 }
 
+/* Wide screens: two columns. The calendar on the right, as tall as the rest;
+   the streak, the numbers and the distribution one under the other on the left.
+   On phones everything stays in one column, like above. */
+@media (min-width: 900px) {
+    .stats {
+        max-width: 1000px;
+    }
+
+    .tabs {
+        max-width: 420px;
+    }
+
+    .panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        align-items: start;
+    }
+
+    .panel > * {
+        grid-column: 1;
+    }
+
+    .panel > .calendar {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+    }
+
+    /* The empty states are alone: under the tabs, as wide as on a phone. */
+    .panel > .empty {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .empty {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 520px;
+        align-self: flex-start;
+    }
+
+    .days li {
+        height: 54px;
+    }
+}
