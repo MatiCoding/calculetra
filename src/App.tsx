@@ -21,6 +21,7 @@ import BackToGames from './components/BackToGames/BackToGames'
 import LettersGame from './components/LettersGame/LettersGame'
 import SavedResult from './components/SavedResult/SavedResult'
 import GameCover from './components/GameCover/GameCover'
+import StatsPage from './components/StatsPage/StatsPage'
 
 // A game plays its entrance only when it comes from the home page, which says so in the navigation state.
 function useIntro(): boolean {
@@ -50,6 +51,11 @@ function useExit(game: string){
 function useToday(): string {
   const [today] = useState(() => getDateKey(new Date()))
   return today
+}
+
+// The stats count today as the day the page opens, like the games.
+function StatsRoute() {
+  return <StatsPage today={useToday()} />
 }
 
 function CifrasPage() {
@@ -135,6 +141,7 @@ function App() {
           <Route path="/cifras" element={<main><CifrasPage /></main>} />
           <Route path="/letras" element={<main><LetrasPage /></main>} />
           <Route path="/account" element={<main><RequireAuth><AccountPage /></RequireAuth></main>} />
+          <Route path="/stats" element={<main><StatsRoute /></main>} />          
           <Route path="/forgot-password" element={<main><ForgotPasswordForm /></main>} />
           <Route path="/reset-password" element={<main><ResetPasswordPage /></main>} />
           <Route path="/privacy" element={<PrivacyPage />} />

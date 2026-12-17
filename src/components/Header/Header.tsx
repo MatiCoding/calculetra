@@ -30,6 +30,7 @@ function Header() {
                         // The profile could not be loaded: the email still takes the user to their account.
                         <Link to="/account">{user.email}</Link>
                     )}
+                    <Link to="/stats">Estadísticas</Link>                    
                     {/* No navigate or setUser here: onAuthChange tells the
                         AuthProvider and the header updates by itself. */}
                     <button type="button" onClick={() => logOut()}>Cerrar sesión</button>
