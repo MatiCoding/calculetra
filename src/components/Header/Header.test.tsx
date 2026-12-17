@@ -59,6 +59,12 @@ describe('Header', () => {
         expect(screen.queryByRole('button', { name: 'Cerrar sesión' })).toBeNull();
     });
 
+    it('has no "Estadísticas" link when nobody is logged in', () => {
+        renderHeader();
+
+        expect(screen.queryByRole('link', { name: 'Estadísticas' })).toBeNull();
+    });
+
     it('links "Iniciar sesión" to the log in page when nobody is logged in', () => {
         renderHeader();
 
@@ -100,6 +106,19 @@ describe('Header', () => {
 
             expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeTruthy();
             expect(screen.queryByRole('link', { name: 'Iniciar sesión' })).toBeNull();
+        });
+
+        it('links "Estadísticas" to the stats page', () => {
+            renderHeader();
+
+            expect(screen.getByRole('link', { name: 'Estadísticas' }).getAttribute('href')).toBe('/stats');
+        });
+
+        it('keeps the "Estadísticas" link if the profile cannot be loaded', () => {
+            my.failed = true;
+            renderHeader();
+
+            expect(screen.getByRole('link', { name: 'Estadísticas' }).getAttribute('href')).toBe('/stats');
         });
 
         it('calls logOut when "Cerrar sesión" is clicked', () => {

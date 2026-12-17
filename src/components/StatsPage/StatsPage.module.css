@@ -1,0 +1,399 @@
+/* The cream background of the app, like /account. */
+:global(body):has(.stats) {
+    background: var(--color-bg);
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px 28px;
+    box-sizing: border-box;
+    color: var(--color-text);
+    text-align: left;
+}
+
+.stats h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.1;
+}
+
+.stats h3 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+}
+
+.stats p {
+    margin: 0;
+}
+
+/* Each game paints the page with its colour: --game for the fills, --ink for the text on top,
+   --cal for the calendar (a lighter blue in Letras, so the dark numbers can be read). */
+.cifras {
+    --game: var(--color-number);
+    --ink: var(--color-text);
+    --cal: var(--color-number);
+}
+
+.letras {
+    --game: var(--color-letter);
+    --ink: #fff;
+    --cal: #5b95e0;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--color-card);
+    border-radius: 12px;
+    box-shadow: 0 3px 0 #e4dfd3;
+}
+
+.tabs button {
+    flex: 1;
+    min-height: 44px;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tabs button:hover {
+    background: #f6f4ef;
+}
+
+.tabs button[aria-selected="true"] {
+    background: var(--game);
+    color: var(--ink);
+}
+
+.tabs button:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* The panel puts its parts one under the other. */
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Streak band */
+.band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 22px 20px;
+    border-radius: 20px;
+    background: var(--game);
+    color: var(--ink);
+}
+
+.bandLabel {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.streak {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.best {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--color-text);
+}
+
+.best span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-muted);
+}
+
+.best strong {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+/* Games played, points and average: three cards, each number above its name. */
+.numbers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+}
+
+.numbers div {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 10px 4px;
+    border-radius: 16px;
+    background: var(--color-card);
+    box-shadow: 0 4px 0 #e3dfd3;
+}
+
+.numbers dd {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.numbers dt {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+/* White cards: calendar, distribution and the empty states. */
+.card,
+.empty {
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--color-card);
+    box-shadow: 0 4px 0 #e3dfd3;
+}
+
+/* Calendar */
+.monthNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.monthNav button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.monthNav button:disabled {
+    color: #b9bcc3;
+    cursor: default;
+}
+
+.monthNav button:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+.monthName {
+    font-weight: 700;
+}
+
+.monthName::first-letter {
+    text-transform: uppercase;
+}
+
+.weekdays,
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.weekdays {
+    margin-bottom: 5px;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    text-align: center;
+}
+
+.days li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    border-radius: 8px;
+    background: #ece8de;
+    color: var(--color-muted);
+}
+
+/* The empty boxes before day 1. */
+.days li[aria-hidden="true"] {
+    background: none;
+}
+
+/* More points, more colour: from a quarter of the game colour up to all of it. */
+.days li[data-played="true"] {
+    background: color-mix(in srgb, var(--cal) calc(25% + 75% * var(--level)), #fff);
+    color: var(--color-text);
+}
+
+.days li[data-future="true"] {
+    background: none;
+    color: #9aa0aa;
+}
+
+.days li[aria-current="date"] {
+    outline: 2px solid var(--color-text);
+    outline-offset: 1px;
+}
+
+.dayNumber {
+    font-size: 0.7rem;
+    opacity: 0.75;
+}
+
+.days strong {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+/* Distribution: vertical bars. --height goes from 0 to 1. */
+.chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 8px;
+    height: 170px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chart li {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+}
+
+.bar {
+    width: 100%;
+    max-width: 46px;
+    height: calc(var(--height) * 100px);
+    min-height: 3px;
+    border-radius: 8px 8px 3px 3px;
+    background: var(--game);
+}
+
+.barLabel {
+    /* Room for two lines, so every bar starts at the same height even if a name wraps. */
+    min-height: 2.3em;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.15;
+}
+
+/* Not logged in and no games yet */
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.empty h3 {
+    margin: 0;
+}
+
+.empty p {
+    color: var(--color-muted);
+}
+
+.primary,
+.secondary {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.primary {
+    background: var(--game, var(--color-accent));
+    color: var(--ink, #fff);
+}
+
+.secondary {
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+/* Wide screens: two columns. The calendar on the right, as tall as the rest;
+   the streak, the numbers and the distribution one under the other on the left.
+   On phones everything stays in one column, like above. */
+@media (min-width: 900px) {
+    .stats {
+        max-width: 1000px;
+    }
+
+    .tabs {
+        max-width: 420px;
+    }
+
+    .panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        align-items: start;
+    }
+
+    .panel > * {
+        grid-column: 1;
+    }
+
+    .panel > .calendar {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+    }
+
+    /* The empty states are alone: under the tabs, as wide as on a phone. */
+    .panel > .empty {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .empty {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 520px;
+        align-self: flex-start;
+    }
+
+    .days li {
+        height: 54px;
+    }
+}

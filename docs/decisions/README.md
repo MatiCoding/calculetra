@@ -68,3 +68,4 @@ What becomes easier or harder, risks, and follow-up work.
 | 0010 | [Host the app on Cloudflare Workers](0010-hosting-cloudflare.md) | Accepted |
 | 0011 | [Keep nicknames and avatars in a profiles table](0011-profiles-table.md) | Accepted |
 | 0012 | [Save only the first result of each day](0012-first-daily-result.md) | Accepted |
+| 0013 | [Work out the stats in the browser](0013-stats-in-the-browser.md) | Accepted |

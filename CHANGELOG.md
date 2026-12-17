@@ -13,7 +13,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - Your first game of each day in Cifras and in Letras is the one that counts, and it is saved: in your account if you are logged in, or only in your browser if you are not. If you play without an account and then log in the same day, that result moves to your account, unless the account already has one.
 - When you open a game you already played today, you see that result first. You can play again, but those games are practice: a tag says so, and at the end the result is dimmed and a note reminds you which result counts.
 - The privacy page explains which results are saved and where.
+- A stats page (`/stats`) with a tab for Cifras and one for Letras: your current streak, with a flame that goes grey when it is 0, your best streak, games played, total points and average, a calendar of each month with the score of every day, and how your games are spread (in Cifras by how close you got to the target, in Letras by the length of the word). Today counts once you play it; until then, the streak that ended yesterday is still yours. On wide screens it uses two columns. Without an account it asks you to log in.
+- A link to your stats in the header and on the account page.
 ### Changed
+- The summary of the account page links to your stats instead of showing empty boxes.
 - The header shows your avatar and your nickname instead of your email, as a link to your account. On very narrow phones only the avatar is shown. It changes as soon as you save your profile, and if your profile cannot be loaded it shows your email as before.
 
 ## [0.8.0] - 2026-11-17

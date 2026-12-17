@@ -45,3 +45,29 @@ export async function saveAccountResult<G extends Game>(userId: string, game: G,
   if (error) throw error
   return result
 }
+
+// Every result of the account, one list per game, oldest first.
+export type ResultHistory = { [G in Game]: DailyResult<G>[] }
+
+type HistoryRow = ResultRow & { game: string }
+
+// The rows of one game as DailyResults. Each row is checked like the one in localStorage,
+// against its own day; the ones that are not valid are left out.
+function historyOf<G extends Game>(game: G, rows: HistoryRow[]): DailyResult<G>[] {
+  return rows
+    .filter((row) => row.game === game)
+    .map((row) => parseStoredResult(game, { dateKey: row.date_key, score: row.score, details: row.details }, row.date_key))
+    .filter((result) => result !== null)
+}
+
+// Reads all the results of the user at once, for the stats page.
+export async function getAccountHistory(userId: string): Promise<ResultHistory> {
+  const { data, error } = await supabase
+    .from('game_results')
+    .select(`game, ${COLUMNS}`)
+    .eq('user_id', userId)
+    .order('date_key', { ascending: true })
+  if (error) throw error
+  const rows = (data ?? []) as HistoryRow[]
+  return { cifras: historyOf('cifras', rows), letras: historyOf('letras', rows) }
+}

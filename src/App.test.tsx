@@ -228,7 +228,7 @@ describe('App routes', () => {
     expect(screen.queryByRole('banner')).toBeNull();
   });
 
-  it.each(['/', '/cifras', '/forgot-password'])('shows the site header on %s', (path) => {
+  it.each(['/', '/cifras', '/forgot-password', '/stats'])('shows the site header on %s', (path) => {
     renderAt(path);
 
     expect(screen.getByRole('banner')).toBeTruthy();
@@ -246,5 +246,21 @@ describe('App routes', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Privacidad' }));
  
     expect(screen.getByRole('heading', { level: 1, name: 'Política de privacidad' })).toBeTruthy();
+  });
+
+  it('asks to log in on /stats without an account', () => {
+    renderAt('/stats');
+
+    expect(screen.getByRole('heading', { name: 'Tus estadísticas' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Inicia sesión para ver tus estadísticas' })).toBeTruthy();
+  });
+
+  it('goes to the log in page from the stats page', () => {
+    renderAt('/stats');
+
+    fireEvent.click(within(screen.getByRole('main')).getByRole('link', { name: 'Iniciar sesión' }));
+
+    expect(screen.queryByRole('heading', { name: 'Inicia sesión para ver tus estadísticas' })).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Hola de nuevo' })).toBeTruthy();
   });
 });

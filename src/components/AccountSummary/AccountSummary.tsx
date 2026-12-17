@@ -1,8 +1,6 @@
 import type { AuthUser } from '../../auth/api/auth'
+import { Link } from 'react-router'
 import styles from './AccountSummary.module.css'
-
-// The stats we will show when the games are saved for each account.
-const COMING_STATS = ['Retos jugados', 'Racha', 'Mejor puntuación']
 
 function AccountSummary({ user } : {user: AuthUser}) {
     const name = user.email.split('@')[0]
@@ -10,16 +8,8 @@ function AccountSummary({ user } : {user: AuthUser}) {
     return (
         <>
             <h3>Hola, {name}</h3>
-            <p className={styles.lead}>Aquí verás tus estadísticas cuando lleguen.</p>
-
-            <ul className={styles.stats}>
-                {COMING_STATS.map((label) => (
-                    <li key={label} className={styles.stat}>
-                        <span className={styles.value} aria-hidden="true">-</span>
-                        {label}
-                    </li>
-                ))}
-            </ul>
+            <p className={styles.lead}>Tus rachas, tu media y tu historial de cada juego están en tus estadísticas.</p>
+            <Link to="/stats" className={styles.statsLink}>Ver tus estadísticas</Link>
 
             {!user.hasPassword && (
                 <p className={styles.note}>
