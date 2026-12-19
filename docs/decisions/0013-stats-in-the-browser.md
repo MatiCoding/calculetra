@@ -27,4 +27,4 @@ The stats page reads **all the rows of the player once** and works out everythin
 
 - The page makes one request, and changing a stat is a change in TypeScript with unit tests.
 - With many years of games the query would grow; then it can be limited (for example by month) or moved to a database function without changing the page.
-- The daily leaderboard compares players, so it cannot read other players' rows from the browser: it will need its own decision.
+- The ranking compares players, so it cannot read other players' rows from the browser: see [ADR 0014](0014-ranking.md).

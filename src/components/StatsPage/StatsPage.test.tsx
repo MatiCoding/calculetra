@@ -12,6 +12,11 @@ vi.mock('../../results/useAccountHistory', () => ({
     useAccountHistory: vi.fn(),
 }));
 
+// The ranking has its own tests: here a stand-in is enough to see where it is and which day it gets.
+vi.mock('../Ranking/Ranking', () => ({
+    default: ({ today }: { today: string }) => <section aria-label="Ranking" data-today={today} />,
+}));
+
 const TODAY = '2026-12-17';
 
 function cifras(dateKey: string, score: number): DailyResult<'cifras'> {
@@ -191,5 +196,60 @@ describe('StatsPage with an account', () => {
 
         expect(screen.queryByRole('region', { name: 'Historial' })).toBeNull();
         expect(screen.queryByRole('region', { name: 'Distribución de puntos' })).toBeNull();
+    });
+});
+
+describe('StatsPage ranking', () => {
+    const ranking = () => screen.queryByRole('region', { name: 'Ranking' });
+
+    it('is not shown while loading', () => {
+        withAccount({ status: 'loading' });
+
+        renderPage();
+
+        expect(ranking()).toBeNull();
+    });
+
+    it('is shown without an account, under the invitation to log in', () => {
+        withAccount({ status: 'anonymous' });
+
+        renderPage();
+
+        expect(ranking()?.getAttribute('data-today')).toBe(TODAY);
+    });
+
+    it('is shown when the stats of the account cannot be read', () => {
+        withAccount({ status: 'failed' });
+
+        renderPage();
+
+        expect(ranking()).toBeTruthy();
+    });
+
+    it('is shown under the stats of the account', () => {
+        withHistory({ cifras: [cifras('2026-12-17', 10)], letras: [] });
+
+        renderPage();
+
+        expect(ranking()).toBeTruthy();
+        expect(screen.getByRole('tabpanel').contains(ranking())).toBe(false);
+    });
+
+    it('is shown even when the selected game was never played', () => {
+        withHistory({ cifras: [], letras: [] });
+
+        renderPage();
+
+        expect(ranking()).toBeTruthy();
+    });
+
+    it('stays the same when the tab of the stats changes', () => {
+        withHistory({ cifras: [cifras('2026-12-17', 10)], letras: [letras('2026-12-16', 5)] });
+        renderPage();
+        const before = ranking();
+
+        fireEvent.click(screen.getByRole('tab', { name: 'Letras' }));
+
+        expect(ranking()).toBe(before);
     });
 });

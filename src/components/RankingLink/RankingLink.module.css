@@ -1,0 +1,16 @@
+/* A plain link under the result, with the arrow after the text. */
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    color: var(--color-accent);
+    font-family: 'Inter Variable', sans-serif;
+    font-weight: 700;
+}
+
+.link:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 4px;
+    border-radius: 4px;
+}

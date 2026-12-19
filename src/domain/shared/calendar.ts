@@ -1,5 +1,9 @@
 // A month is written 'YYYY-MM', like the first part of a date key, so two months can be compared as strings: '2026-11' < '2026-12'.
-
+// The names of the months, in order, as they are written inside a sentence.
+export const MONTH_NAMES = [
+    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
 // The month of a date key: '2026-12-17' -> '2026-12'.
 export function monthOf(dateKey: string): string {
     return dateKey.slice(0, 7);

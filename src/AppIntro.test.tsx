@@ -26,6 +26,11 @@ vi.mock('./results/api/results', () => ({
   saveAccountResult: vi.fn(),
 }));
 
+// The ranking of the stats page would create the real Supabase client: replace it too.
+vi.mock('./results/api/ranking', () => ({
+  getRanking: vi.fn().mockResolvedValue([]),
+}));
+
 // The account answers when the test says so.
 let answer: (result: DailyResult | null) => void = () => {};
 

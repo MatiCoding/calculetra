@@ -22,6 +22,7 @@ import LettersGame from './components/LettersGame/LettersGame'
 import SavedResult from './components/SavedResult/SavedResult'
 import GameCover from './components/GameCover/GameCover'
 import StatsPage from './components/StatsPage/StatsPage'
+import RankingLink from './components/RankingLink/RankingLink'
 
 // A game plays its entrance only when it comes from the home page, which says so in the navigation state.
 function useIntro(): boolean {
@@ -70,7 +71,10 @@ function CifrasPage() {
         <BackToGames game="Cifras" />
         {intro && <GameCover game="cifras" fading={daily.screen === 'saved'} />}        
         {daily.screen === 'saved' && daily.result !== null && (
-          <SavedResult game="cifras" result={daily.result} onPlayAgain={daily.playAgain} />
+          <>
+            <SavedResult game="cifras" result={daily.result} onPlayAgain={daily.playAgain} />
+            <RankingLink />
+          </>
         )}
       </>
     )
@@ -79,7 +83,7 @@ function CifrasPage() {
   return (
     <>
       <BackToGames game="Cifras" onLeave={exit.start} />
-      <NumbersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} saved={daily.result} />
+      <NumbersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} saved={daily.result} afterResult={<RankingLink />}/>
     </>
   )
 }
@@ -95,7 +99,10 @@ function LetrasPage() {
         <BackToGames game="Letras" />
         {intro && <GameCover game="letras" fading={daily.screen === 'saved'} />}
         {daily.screen === 'saved' && daily.result !== null && (
-          <SavedResult game="letras" result={daily.result} onPlayAgain={daily.playAgain} />
+          <>
+            <SavedResult game="letras" result={daily.result} onPlayAgain={daily.playAgain} />
+            <RankingLink />
+          </>
         )}
       </>
     )
@@ -104,7 +111,7 @@ function LetrasPage() {
   return (
     <>
       <BackToGames game="Letras" onLeave={exit.start} />
-      <LettersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} saved={daily.result} />
+      <LettersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} saved={daily.result} afterResult={<RankingLink />}/>
     </>
   )
 }

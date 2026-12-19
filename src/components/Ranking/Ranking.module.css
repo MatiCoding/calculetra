@@ -1,0 +1,330 @@
+/* A white card like the calendar of /stats. Each game paints it with its colour:
+   --game for the fills and --ink for the text on top. Both games together use the ink of the app. */
+.ranking {
+    --game: var(--color-number);
+    --ink: var(--color-text);
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--color-card);
+    box-shadow: 0 4px 0 #e3dfd3;
+    color: var(--color-text);
+    text-align: left;
+}
+
+.ranking[data-game="letras"] {
+    --game: var(--color-letter);
+    --ink: #fff;
+}
+
+.ranking[data-game="all"] {
+    --game: #2b3140;
+    --ink: #fff;
+}
+
+.ranking h3 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+}
+
+.ranking p {
+    margin: 0;
+}
+
+/* The two selectors: Cifras / Letras / Ambos and Mes / Año. */
+.choice {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--color-bg);
+}
+
+.choice button {
+    flex: 1;
+    min-height: 40px;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.choice button[aria-pressed="true"] {
+    background: var(--game);
+    color: var(--ink);
+}
+
+/* The period is not a game: always the ink of the app. */
+.choice + .choice button[aria-pressed="true"] {
+    background: #2b3140;
+    color: #fff;
+}
+
+.choice button:focus-visible,
+.nav button:focus-visible,
+.note a:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* The arrows, like the ones of the calendar. */
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 6px 0 14px;
+}
+
+.nav button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.nav button:disabled {
+    color: #b9bcc3;
+    cursor: default;
+}
+
+.period {
+    font-weight: 700;
+}
+
+.period::first-letter {
+    text-transform: uppercase;
+}
+
+/* Podium: the 1st in the middle and highest, the 2nd on the left, the 3rd on the right. */
+.podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.podium li {
+    flex: 1;
+    min-width: 0;
+    max-width: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.podium li[data-rank="1"] {
+    order: 2;
+}
+
+.podium li[data-rank="2"] {
+    order: 1;
+}
+
+.podium li[data-rank="3"] {
+    order: 3;
+}
+
+.podiumName {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.step {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px 10px 4px 4px;
+    background: var(--game);
+    color: var(--ink);
+    font-weight: 800;
+}
+
+.podium li[data-rank="1"] .step {
+    height: 86px;
+}
+
+.podium li[data-rank="2"] .step {
+    height: 62px;
+}
+
+.podium li[data-rank="3"] .step {
+    height: 46px;
+}
+
+.step strong {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.step span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+/* From the 4th to the 10th, and the row of the player. */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 4px 8px;
+    border-radius: 10px;
+}
+
+.rank {
+    flex: none;
+    width: 28px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.nickname {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.score {
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The row of the player: the soft colour of the game and a "Tú" label. */
+.row[data-me="true"] {
+    background: color-mix(in srgb, var(--game) 14%, #fff);
+    box-shadow: inset 0 0 0 2px var(--game);
+}
+
+.you {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-text);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+/* The dots between the top 10 and the row of the player. */
+.gap {
+    text-align: center;
+    line-height: 1;
+    letter-spacing: 0.3em;
+    font-weight: 800;
+    color: #9aa0aa;
+}
+
+/* While loading: grey rows instead of the players. */
+.skeleton {
+    height: 36px;
+    margin: 4px 0;
+    border-radius: 10px;
+    background: #ece8de;
+}
+
+/* Nobody played, or it could not be loaded. */
+.message {
+    padding: 10px 0;
+    text-align: center;
+    color: var(--color-muted);
+}
+
+/* The place of the list while there are only 3 players or fewer. */
+.waiting {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 120px;
+    padding: 16px;
+    border: 2px dashed #e3dfd3;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.waitingTitle {
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Without an account: the invitation to log in. */
+.note {
+    margin-top: 12px !important;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.note a {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+/* Wide screens: the selectors and the podium on the left, the list on the right. */
+@media (min-width: 900px) {
+    .ranking {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 32px;
+        align-items: start;
+    }
+
+    .ranking > * {
+        grid-column: 1;
+    }
+
+    .ranking > .list,
+    .ranking > .waiting,
+    .ranking > .message {
+        grid-column: 2;
+        grid-row: 1 / span 5;
+        align-self: center;
+    }
+
+    /* As tall as the selectors and the podium, so the empty side is filled. */
+    .ranking > .waiting {
+        align-self: stretch;
+    }
+
+    .ranking > .note {
+        grid-column: 1 / -1;
+    }
+}

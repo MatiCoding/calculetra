@@ -37,6 +37,11 @@ vi.mock('./results/api/results', () => ({
   saveAccountResult: vi.fn(),
 }));
 
+// The ranking of the stats page would create it too: nobody has played this month.
+vi.mock('./results/api/ranking', () => ({
+  getRanking: vi.fn().mockResolvedValue([]),
+}));
+
 // The home page asks the screen width, and jsdom has no matchMedia.
 beforeAll(() => fakeMatchMedia(false));
 
