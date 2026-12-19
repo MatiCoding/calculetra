@@ -1,12 +1,7 @@
 import { useState, type CSSProperties } from 'react';
-import { addMonths, calendarMonth, monthOf, type CalendarDay } from '../../domain/shared/calendar';
+import { addMonths, calendarMonth, monthOf, MONTH_NAMES, type CalendarDay } from '../../domain/shared/calendar';
 import type { Game } from '../../results/storedResult';
 import styles from './StatsPage.module.css';
-
-const MONTH_NAMES = [
-    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
-];
 
 // The arrows to change month, drawn like in the prototype.
 function Chevron({ direction }: { direction: 'left' | 'right' }) {
