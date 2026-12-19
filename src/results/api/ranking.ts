@@ -1,6 +1,9 @@
 import { supabase } from '../../auth/api/supabaseClient'
 import type { Avatar, AvatarColor, ThumbExpression } from '../../profile/avatar'
 import type { Game } from '../storedResult'
+// The ranking can be of one game or of both added up ('all').
+export type RankingGame = Game | 'all'
+export type RankingPeriod = 'month' | 'year'
 
 // One row of the ranking: what daily_ranking returns, never the user id.
 export type RankingEntry = {
@@ -41,10 +44,10 @@ function toEntry(row: RankingRow): RankingEntry {
   }
 }
 
-// The top 10 of that game and day, plus the row of the player if they are further down.
+// The top 10 by total points of the month or year that holds `day`, plus the row of the player if they are further down.
 // game_results cannot be read directly (RLS), so it calls the database function.
-export async function getDailyRanking(game: Game, dateKey: string): Promise<RankingEntry[]> {
-  const { data, error } = await supabase.rpc('daily_ranking', { game, date_key: dateKey })
+export async function getRanking(game: RankingGame, period: RankingPeriod, day: string): Promise<RankingEntry[]> {
+  const { data, error } = await supabase.rpc('ranking', { game, period, day })
   if (error) throw error
   return ((data ?? []) as RankingRow[]).map(toEntry)
 }
