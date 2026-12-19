@@ -6,6 +6,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-19
+
 ### Added
 - Every player has a profile with a nickname and an avatar. New accounts get a nickname like `player_4821`, and so do the accounts that already existed.
 - A new Perfil tab on the account page (`/account?tab=perfil`) to change both. The nickname has 3 to 20 letters, numbers or `_`, and the page says while you type whether it is free. The avatar is a little character with 8 expressions, or up to 3 letters (empty is the first letter of your nickname), with the colours of a new palette of 8 and a flat or outline style. The big preview changes as you choose.
@@ -17,6 +19,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - A link to your stats in the header and on the account page.
 - A ranking at the bottom of the stats page: a podium with the top 3 and a list up to the 10th, with each player's avatar, nickname and points. Choose Cifras, Letras or both games added up, and the month or the year, with arrows to go back to earlier ones. Points are the total of the period; on a tie, whoever got there first goes higher. If you are further down, your row appears under the top 10. Anyone can see it, also without an account. While there are 3 players or fewer, a message fills the place of the list.
 - A "Ver el ranking" link under the result of a game, and under today's saved result, that goes straight to the ranking.
+
 ### Changed
 - The summary of the account page links to your stats instead of showing empty boxes.
 - The privacy page says that your nickname, your avatar and your total points of each month and year are shown in the ranking.
@@ -138,7 +141,8 @@ First playable version.
 - 404 page for unknown addresses.
 - Documentation website with the game rules, the architecture and the technical decisions.
 
-[Unreleased]: https://github.com/MatiCoding/calculetra/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/MatiCoding/calculetra/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/MatiCoding/calculetra/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/MatiCoding/calculetra/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/MatiCoding/calculetra/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/MatiCoding/calculetra/compare/v0.6.0...v0.6.1
