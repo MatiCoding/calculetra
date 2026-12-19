@@ -14,7 +14,7 @@ function PrivacyPage() {
                     <span className={styles.letterTile}>S</span>
                 </div>
                 <h1 className={styles.title}>Política de privacidad</h1>
-                <p className={styles.updated}>Última actualización: 11 de diciembre de 2026.</p>
+                <p className={styles.updated}>Última actualización: 19 de diciembre de 2026.</p>
             </div>
 
             <section className={styles.section}>
@@ -27,8 +27,13 @@ function PrivacyPage() {
                 <p>
                     Con cuenta también guardamos el primer resultado de cada día en Cifras
                     y en Letras: los puntos, tu mejor número o tu palabra y las pistas que
-                    usaste. Solo tú puedes verlos.
+                    usaste. El detalle de tus partidas solo puedes verlo tú.
                 </p>
+                <p>
+                    En el ranking salen tu nickname, tu avatar y la suma de tus puntos de cada
+                    mes y de cada año. El ranking lo puede ver cualquiera, también sin cuenta.
+                    Nunca se ven tu correo ni el detalle de tus partidas.
+                </p>                
                 <p>
                     Si juegas sin cuenta, ese resultado se queda solo en tu navegador, en su
                     almacenamiento local, y nunca nos llega. Al día siguiente deja de valer.

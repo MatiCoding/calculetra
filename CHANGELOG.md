@@ -15,8 +15,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - The privacy page explains which results are saved and where.
 - A stats page (`/stats`) with a tab for Cifras and one for Letras: your current streak, with a flame that goes grey when it is 0, your best streak, games played, total points and average, a calendar of each month with the score of every day, and how your games are spread (in Cifras by how close you got to the target, in Letras by the length of the word). Today counts once you play it; until then, the streak that ended yesterday is still yours. On wide screens it uses two columns. Without an account it asks you to log in.
 - A link to your stats in the header and on the account page.
+- A ranking at the bottom of the stats page: a podium with the top 3 and a list up to the 10th, with each player's avatar, nickname and points. Choose Cifras, Letras or both games added up, and the month or the year, with arrows to go back to earlier ones. Points are the total of the period; on a tie, whoever got there first goes higher. If you are further down, your row appears under the top 10. Anyone can see it, also without an account. While there are 3 players or fewer, a message fills the place of the list.
+- A "Ver el ranking" link under the result of a game, and under today's saved result, that goes straight to the ranking.
 ### Changed
 - The summary of the account page links to your stats instead of showing empty boxes.
+- The privacy page says that your nickname, your avatar and your total points of each month and year are shown in the ranking.
 - The header shows your avatar and your nickname instead of your email, as a link to your account. On very narrow phones only the avatar is shown. It changes as soon as you save your profile, and if your profile cannot be loaded it shows your email as before.
 
 ## [0.8.0] - 2026-11-17
