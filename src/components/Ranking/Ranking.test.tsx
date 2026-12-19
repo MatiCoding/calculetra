@@ -55,9 +55,9 @@ function anonymous() {
     vi.mocked(useAuth).mockReturnValue({ user: null, loading: false } as AuthContextValue);
 }
 
-function renderRanking(today = TODAY) {
+function renderRanking(today = TODAY, path = '/stats') {
     render(
-        <MemoryRouter>
+        <MemoryRouter initialEntries={[path]}>
             <Ranking today={today} />
         </MemoryRouter>,
     );
@@ -282,5 +282,30 @@ describe('Ranking', () => {
         renderRanking();
 
         expect(screen.queryByRole('link', { name: 'Inicia sesión' })).toBeNull();
+    });
+
+    it('can be reached with #ranking', () => {
+        renderRanking();
+
+        expect(screen.getByRole('region', { name: 'Ranking' }).id).toBe('ranking');
+    });
+
+    it('scrolls to itself when the page is opened with #ranking', () => {
+        const scrollIntoView = vi.fn();
+        Element.prototype.scrollIntoView = scrollIntoView;
+
+        renderRanking(TODAY, '/stats#ranking');
+
+        expect(scrollIntoView).toHaveBeenCalledTimes(1);
+        expect(scrollIntoView.mock.contexts[0]).toBe(screen.getByRole('region', { name: 'Ranking' }));
+    });
+
+    it('does not scroll when the page is opened without #ranking', () => {
+        const scrollIntoView = vi.fn();
+        Element.prototype.scrollIntoView = scrollIntoView;
+
+        renderRanking();
+
+        expect(scrollIntoView).not.toHaveBeenCalled();
     });
 });

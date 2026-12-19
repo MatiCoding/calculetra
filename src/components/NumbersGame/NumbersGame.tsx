@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState,useMemo } from 'react';
+import { useEffect, useReducer, useState,useMemo, type ReactNode } from 'react';
 import { getChallengeNumber, getDailyChallenge } from '../../domain/cifras/challengeCifras';
 import { gameReducer, initialState } from '../../domain/cifras/gameCifras';
 import {calculateScore, getBestValue, hintPenalty, nextHintCost, scoreWithHints} from '../../domain/cifras/scoreCifras';
@@ -66,10 +66,11 @@ type Props = {
     leaving?: boolean;  // Exit to the home page: the circles grow out of the tiles, and then onLeft is called.
     onLeft?: () => void;
     onFinish?: (result: DailyResult<'cifras'>) => void;  // Called when the player finishes. The page keeps only the first result of the day.   
-    saved?: DailyResult<'cifras'> | null;  // Today's result, if it is already saved: then the game is only practice.     
+    saved?: DailyResult<'cifras'> | null;  // Today's result, if it is already saved: then the game is only practice. 
+    afterResult?: ReactNode;  // Shown under the result when the game is finished, like the link to the ranking.        
 };
 
-function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved = null }: Props) {
+function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved = null, afterResult }: Props) {
     const [playingIntro, setPlayingIntro] = useState(intro);
 
     // When the entrance ends, the circles are removed.
@@ -323,7 +324,8 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved =
                         </dl>
                     </section>
                 )}
-                {state.finished && counted !== null && <CountedResult game="cifras" result={counted} />}                
+                {state.finished && counted !== null && <CountedResult game="cifras" result={counted} />}
+                {state.finished && afterResult}                                
             </div>
             
             <p aria-live="polite" className={styles.srOnly}>

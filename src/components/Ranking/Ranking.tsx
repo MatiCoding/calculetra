@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { useAuth } from '../../auth/context/useAuth';
 import type { RankingEntry, RankingGame, RankingPeriod } from '../../results/api/ranking';
 import { useRanking } from '../../results/useRanking';
@@ -105,6 +105,8 @@ function Results({ entries, current, period }: { entries: RankingEntry[], curren
 // The ranking of the players by total points in a month or a year, for one game or both.
 function Ranking({ today }: { today: string }) {
     const { user } = useAuth();
+    const { hash } = useLocation();
+    const section = useRef<HTMLElement>(null);    
     const [game, setGame] = useState<RankingGame>('cifras');
     const [period, setPeriod] = useState<RankingPeriod>('month');
     // The month 'YYYY-MM' or year 'YYYY' shown. It starts on the one of today.
@@ -114,13 +116,17 @@ function Ranking({ today }: { today: string }) {
     const current = periodOf(period, today);
     const first = periodOf(period, FIRST_DAY);
 
+    useEffect(() => {
+        if (hash === '#ranking') section.current?.scrollIntoView?.({ block: 'start' });
+    }, [hash]);    
+
     function choosePeriod(next: RankingPeriod) {
         setPeriod(next);
         setValue(periodOf(next, today));
     }
 
     return (
-        <section aria-labelledby="ranking-title" className={styles.ranking}>
+        <section ref={section} id="ranking" aria-labelledby="ranking-title" className={styles.ranking}>
             <h3 id="ranking-title">Ranking</h3>
             <Choice label="Juego" options={GAMES} selected={game} onSelect={setGame} />
             <Choice label="Periodo" options={PERIODS} selected={period} onSelect={choosePeriod} />

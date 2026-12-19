@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeDialog } from './test/fakeDialog';
 import { fakeMatchMedia } from './test/fakeMatchMedia';
 import { magnetTime } from './components/magnet';
@@ -28,6 +28,11 @@ vi.mock('./profile/api/profile', () => ({
 vi.mock('./results/api/results', () => ({
   getAccountResult: vi.fn().mockResolvedValue(null),
   saveAccountResult: vi.fn(),
+}))
+
+// The ranking of the stats page would create it too: nobody has played this month.
+vi.mock('./results/api/ranking', () => ({
+  getRanking: vi.fn().mockResolvedValue([]),
 }))
 
 // MemoryRouter keeps the URL in memory, so each test chooses the page it
@@ -263,4 +268,47 @@ describe('App routes', () => {
     expect(screen.queryByRole('heading', { name: 'Inicia sesión para ver tus estadísticas' })).toBeNull();
     expect(screen.getByRole('heading', { name: 'Hola de nuevo' })).toBeTruthy();
   });
+
+  it('shows the ranking on /stats without an account', async () => {
+    renderAt('/stats');
+
+    expect(await screen.findByRole('region', { name: 'Ranking' })).toBeTruthy();
+    expect(await screen.findByText('Todavía no ha jugado nadie este mes. ¡Puedes ser el primero!')).toBeTruthy();
+  });
+
+  it('shows the link to the ranking only when the game is finished', () => {
+    // Without an account the result stays in the browser: start with none, so the game is shown.
+    localStorage.clear();
+    renderAt('/cifras');
+    expect(screen.queryByRole('link', { name: 'Ver el ranking' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Terminar' }));
+
+    expect(screen.getByRole('link', { name: 'Ver el ranking' }).getAttribute('href')).toBe('/stats#ranking');
+  });
+
+  it('shows the link to the ranking under the result already saved today', () => {
+    localStorage.clear();
+    renderAt('/cifras');
+    fireEvent.click(screen.getByRole('button', { name: 'Terminar' }));
+    cleanup();
+
+    renderAt('/cifras');
+
+    expect(screen.getByRole('heading', { name: 'Tu resultado de hoy' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Ver el ranking' }).getAttribute('href')).toBe('/stats#ranking');
+  });
+
+  it('goes to the ranking of the stats page from the game', async () => {
+    localStorage.clear();
+    renderAt('/cifras');
+    fireEvent.click(screen.getByRole('button', { name: 'Terminar' }));
+
+    fireEvent.click(screen.getByRole('link', { name: 'Ver el ranking' }));
+
+    expect(screen.getByRole('heading', { name: 'Tus estadísticas' })).toBeTruthy();
+    expect(await screen.findByRole('region', { name: 'Ranking' })).toBeTruthy();
+  });
+
+  afterAll(() => localStorage.clear());
 });

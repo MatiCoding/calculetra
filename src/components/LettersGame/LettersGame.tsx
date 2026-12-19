@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState, useMemo, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useReducer, useState, useMemo, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { getDailyLetters } from '../../domain/letras/challengeLetras';
 import { loadDictionary } from '../../domain/letras/dictionaryLetras';
 import { gameReducer, getWord, initialState, isPicked, getSlots, usesAllHints } from '../../domain/letras/gameLetras';
@@ -68,10 +68,11 @@ type Props = {
     leaving?: boolean; // Exit to the home page: the circles grow out of the keys, and then onLeft is called.
     onLeft?: () => void;
     onFinish?: (result: DailyResult<'letras'>) => void;  // Called when the word is sent. The page keeps only the first result of the day.  
-    saved?: DailyResult<'letras'> | null;  // Today's result, if it is already saved: then the game is only practice.          
+    saved?: DailyResult<'letras'> | null;  // Today's result, if it is already saved: then the game is only practice.
+    afterResult?: ReactNode;  // Shown under the result when the word is sent, like the link to the ranking.              
 };
 
-function LettersGame({ loadWords = loadDictionary, intro = false, leaving = false, onLeft, onFinish, saved = null }: Props) {
+function LettersGame({ loadWords = loadDictionary, intro = false, leaving = false, onLeft, onFinish, saved = null, afterResult }: Props) {
     const [playingIntro, setPlayingIntro] = useState(intro);
 
     // When the entrance ends, the circles are removed.
@@ -398,6 +399,7 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
                     <button onClick={playAgain} className={styles.primary}>
                         Volver a jugar
                     </button>
+                    {afterResult}                    
                     <NextChallenge className={styles.next}/>
                 </section>
             )}

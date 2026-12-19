@@ -8,6 +8,7 @@ import ScoreChart from './ScoreChart';
 import StatsCalendar from './StatsCalendar';
 import Flame from '../Flame/Flame';
 import LoadingScreen from '../LoadingScreen/LoadingScreen';
+import Ranking from '../Ranking/Ranking';
 import styles from './StatsPage.module.css';
 
 const GAME_NAMES: Record<Game, string> = { cifras: 'Cifras', letras: 'Letras' };
@@ -103,6 +104,7 @@ function StatsPage({ today }: { today: string }) {
                     <Link to="/login" className={styles.primary}>Iniciar sesión</Link>
                     <Link to="/signup" className={styles.secondary}>Crear cuenta</Link>
                 </section>
+                <Ranking today={today} />
             </div>
         );
     }
@@ -112,6 +114,7 @@ function StatsPage({ today }: { today: string }) {
             <div className={styles.stats}>
                 <h2>Tus estadísticas</h2>
                 <p role="alert" className={styles.empty}>No se han podido cargar tus estadísticas. Recarga la página.</p>
+                <Ranking today={today} />
             </div>
         );
     }
@@ -134,6 +137,7 @@ function StatsPage({ today }: { today: string }) {
                     </>
                 )}
             </div>
+            <Ranking today={today} />
         </div>
     );
 }
