@@ -228,6 +228,36 @@ describe('Ranking', () => {
         expect(screen.queryByRole('list', { name: 'Resto del ranking' })).toBeNull();
     });
 
+    it('says where the other players will be when there are 3 or fewer', () => {
+        withRanking({ status: 'ready', entries: TOP_10.slice(0, 3) });
+        renderRanking();
+
+        expect(screen.getByText('Todavía no hay nadie más.')).toBeTruthy();
+        expect(screen.getByText('Aquí saldrán los jugadores del 4.º al 10.º puesto.')).toBeTruthy();
+    });
+
+    it('tells the player they are alone when nobody else has played', () => {
+        withRanking({ status: 'ready', entries: [entry(1, 'Mateo', 11, true)] });
+        renderRanking();
+
+        expect(screen.getByText('Todavía no hay nadie más, ¡estás solo!')).toBeTruthy();
+        expect(screen.getByText('Aquí saldrán los jugadores del 4.º al 10.º puesto.')).toBeTruthy();
+    });
+
+    it('does not say "estás solo" when the only player is someone else', () => {
+        withRanking({ status: 'ready', entries: [entry(1, 'Lucia', 11)] });
+        renderRanking();
+
+        expect(screen.queryByText('Todavía no hay nadie más, ¡estás solo!')).toBeNull();
+        expect(screen.getByText('Todavía no hay nadie más.')).toBeTruthy();
+    });
+
+    it('does not show the message when there is a list', () => {
+        renderRanking();
+
+        expect(screen.queryByText('Aquí saldrán los jugadores del 4.º al 10.º puesto.')).toBeNull();
+    });
+
     it('says nobody has played yet this month', () => {
         withRanking({ status: 'ready', entries: [] });
         renderRanking();

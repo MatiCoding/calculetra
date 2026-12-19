@@ -73,6 +73,16 @@ function Row({ entry }: { entry: RankingEntry }) {
     );
 }
 
+// The place of the list while there are only 3 players or fewer, so it is not left blank.
+function Waiting({ alone }: { alone: boolean }) {
+    return (
+        <div className={styles.waiting}>
+            <p className={styles.waitingTitle}>{alone ? 'Todavía no hay nadie más, ¡estás solo!' : 'Todavía no hay nadie más.'}</p>
+            <p>Aquí saldrán los jugadores del 4.º al 10.º puesto.</p>
+        </div>
+    );
+}
+
 // What goes under the arrows: the podium and the list, or why there is nothing to show.
 function Results({ entries, current, period }: { entries: RankingEntry[], current: boolean, period: RankingPeriod }) {
     if (entries.length === 0) {
@@ -91,12 +101,14 @@ function Results({ entries, current, period }: { entries: RankingEntry[], curren
     return (
         <>
             <Podium entries={podium} />
-            {(top.length > 0 || me) && (
+            {top.length > 0 || me ? (
                 <ol aria-label="Resto del ranking" className={styles.list}>
                     {top.map((entry) => <Row key={entry.rank} entry={entry} />)}
                     {me && <li aria-hidden="true" className={styles.gap}>···</li>}
                     {me && <Row entry={me} />}
                 </ol>
+            ) : (
+                <Waiting alone={entries.length === 1 && entries[0].isMe} />
             )}
         </>
     );
@@ -126,7 +138,7 @@ function Ranking({ today }: { today: string }) {
     }
 
     return (
-        <section ref={section} id="ranking" aria-labelledby="ranking-title" className={styles.ranking}>
+        <section ref={section} id="ranking" aria-labelledby="ranking-title" data-game={game} className={styles.ranking}>
             <h3 id="ranking-title">Ranking</h3>
             <Choice label="Juego" options={GAMES} selected={game} onSelect={setGame} />
             <Choice label="Periodo" options={PERIODS} selected={period} onSelect={choosePeriod} />
