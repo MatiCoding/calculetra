@@ -3,6 +3,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    margin-bottom: 28px;
     padding: 16px 24px;
     border-bottom: 4px solid #e6e0d2;
     background: var(--color-card);
@@ -83,6 +84,7 @@
 /* On phones there is only room for the avatar and the icon. */
 @media (max-width: 600px) {
     .header {
+        margin-bottom: 20px;        
         padding: 10px 14px;
     }
 
