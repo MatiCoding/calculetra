@@ -64,21 +64,22 @@ describe('Header', () => {
         auth.loading = true;
         renderHeader();
 
-        expect(screen.queryByRole('link', { name: 'Iniciar sesión' })).toBeNull();
-        expect(screen.queryByRole('button', { name: 'Cerrar sesión' })).toBeNull();
-    });
-
-    it('has no "Estadísticas" link when nobody is logged in', () => {
-        renderHeader();
-
         expect(screen.queryByRole('link', { name: 'Estadísticas' })).toBeNull();
+        expect(screen.queryByRole('link', { name: 'Iniciar sesión' })).toBeNull();
+        expect(screen.queryByRole('button')).toBeNull();
     });
 
-    it('links "Iniciar sesión" to the log in page when nobody is logged in', () => {
+    it('links to the stats and to the log in page when nobody is logged in', () => {
         renderHeader();
 
+        expect(screen.getByRole('link', { name: 'Estadísticas' }).getAttribute('href')).toBe('/stats');
         expect(screen.getByRole('link', { name: 'Iniciar sesión' }).getAttribute('href')).toBe('/login');
-        expect(screen.queryByRole('button', { name: 'Cerrar sesión' })).toBeNull();
+    });
+
+    it('has no user menu when nobody is logged in', () => {
+        renderHeader();
+
+        expect(screen.queryByRole('button', { name: /Tu cuenta/ })).toBeNull();
     });
 
     describe('when someone is logged in', () => {
@@ -87,53 +88,43 @@ describe('Header', () => {
             my.profile = fakeProfile({ nickname: 'mateo' });
         });
 
-        it('shows the nickname and the avatar instead of the email', () => {
+        it('shows the avatar and the nickname in the button of the user menu, and not the email', () => {
             renderHeader();
 
-            expect(screen.getByText('mateo')).toBeTruthy();
-            expect(document.querySelector('header img')).toBeTruthy();
+            const button = screen.getByRole('button', { name: 'Tu cuenta, mateo' });
+            expect(button.textContent).toBe('mateo');
+            expect(button.querySelector('img')).toBeTruthy();
             expect(screen.queryByText('ana@example.com')).toBeNull();
         });
 
-        it('links the avatar and the nickname to the account page', () => {
-            renderHeader();
-
-            const link = screen.getByRole('link', { name: 'Tu cuenta, mateo' });
-            expect(link.getAttribute('href')).toBe('/account');
-            expect(link.textContent).toBe('mateo');
-            expect(link.querySelector('img')).toBeTruthy();
-        });
-
-        it('hides the avatar from screen readers, because the link already has a name', () => {
+        it('hides the avatar from screen readers, because the button already has a name', () => {
             renderHeader();
 
             expect(screen.queryByRole('img', { name: 'Avatar de mateo' })).toBeNull();
         });
 
-        it('shows "Cerrar sesión" and not "Iniciar sesión"', () => {
+        it('does not show "Iniciar sesión", and keeps the options inside the closed menu', () => {
             renderHeader();
 
-            expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeTruthy();
             expect(screen.queryByRole('link', { name: 'Iniciar sesión' })).toBeNull();
+            expect(screen.queryByRole('link', { name: 'Estadísticas' })).toBeNull();
+            expect(screen.queryByRole('menu')).toBeNull();
         });
 
-        it('links "Estadísticas" to the stats page', () => {
+        it('opens the menu with links to the account and the stats', () => {
             renderHeader();
 
-            expect(screen.getByRole('link', { name: 'Estadísticas' }).getAttribute('href')).toBe('/stats');
-        });
+            fireEvent.click(screen.getByRole('button', { name: 'Tu cuenta, mateo' }));
 
-        it('keeps the "Estadísticas" link if the profile cannot be loaded', () => {
-            my.failed = true;
-            renderHeader();
-
-            expect(screen.getByRole('link', { name: 'Estadísticas' }).getAttribute('href')).toBe('/stats');
+            expect(screen.getByRole('menuitem', { name: 'Mi cuenta' }).getAttribute('href')).toBe('/account');
+            expect(screen.getByRole('menuitem', { name: 'Estadísticas' }).getAttribute('href')).toBe('/stats');
         });
 
         it('calls logOut when "Cerrar sesión" is clicked', () => {
             renderHeader();
+            fireEvent.click(screen.getByRole('button', { name: 'Tu cuenta, mateo' }));
 
-            fireEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }));
+            fireEvent.click(screen.getByRole('menuitem', { name: 'Cerrar sesión' }));
 
             expect(auth.logOut).toHaveBeenCalledOnce();
         });
@@ -143,18 +134,8 @@ describe('Header', () => {
             renderHeader();
 
             expect(screen.queryByText('ana@example.com')).toBeNull();
-            expect(screen.queryByRole('link', { name: /Tu cuenta/ })).toBeNull();
-            expect(screen.queryByRole('button', { name: 'Cerrar sesión' })).toBeNull();
+            expect(screen.queryByRole('button')).toBeNull();
             expect(screen.queryByRole('link', { name: 'Iniciar sesión' })).toBeNull();
-        });
-
-        it('shows the email linking to the account page if the profile cannot be loaded', () => {
-            my.profile = null;
-            my.failed = true;
-            renderHeader();
-
-            expect(screen.getByRole('link', { name: 'ana@example.com' }).getAttribute('href')).toBe('/account');
-            expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeTruthy();
         });
 
         it('shows the new nickname and avatar after the profile is saved', () => {
@@ -163,9 +144,33 @@ describe('Header', () => {
             my.profile = fakeProfile({ nickname: 'mateo_nuevo' }, { kind: 'text', text: 'MR' });
             rerender(header());
 
-            expect(screen.getByRole('link', { name: 'Tu cuenta, mateo_nuevo' })).toBeTruthy();
+            expect(screen.getByRole('button', { name: 'Tu cuenta, mateo_nuevo' })).toBeTruthy();
             expect(screen.getByText('MR')).toBeTruthy();
             expect(screen.queryByText('mateo')).toBeNull();
+        });
+
+        describe('and the profile cannot be loaded', () => {
+            beforeEach(() => {
+                my.profile = null;
+                my.failed = true;
+            });
+
+            it('shows the email in the button of the user menu', () => {
+                renderHeader();
+
+                const button = screen.getByRole('button', { name: 'Tu cuenta, ana@example.com' });
+                expect(button.textContent).toBe('ana@example.com');
+            });
+
+            it('still lets you go to the account and log out', () => {
+                renderHeader();
+                fireEvent.click(screen.getByRole('button', { name: 'Tu cuenta, ana@example.com' }));
+
+                expect(screen.getByRole('menuitem', { name: 'Mi cuenta' }).getAttribute('href')).toBe('/account');
+
+                fireEvent.click(screen.getByRole('menuitem', { name: 'Cerrar sesión' }));
+                expect(auth.logOut).toHaveBeenCalledOnce();
+            });
         });
     });
 });
