@@ -45,10 +45,19 @@ describe('Header', () => {
 
     afterEach(cleanup);
 
-    it('links the title to the home page', () => {
+    it('links the logo to the home page', () => {
         renderHeader();
 
-        expect(screen.getByRole('link', { name: 'Calculetra' }).getAttribute('href')).toBe('/');
+        expect(screen.getByRole('link', { name: 'Calculetra, inicio' }).getAttribute('href')).toBe('/');
+    });
+
+    it('shows the logo as an image with no text of its own, because the link already has a name', () => {
+        renderHeader();
+
+        const link = screen.getByRole('link', { name: 'Calculetra, inicio' });
+        const image = link.querySelector('img');
+        expect(image).not.toBeNull();
+        expect(image?.getAttribute('alt')).toBe('');
     });
 
     it('shows nothing on the right while the session is loading', () => {

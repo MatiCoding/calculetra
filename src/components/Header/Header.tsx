@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useAuth } from '../../auth/context/useAuth';
 import { useMyProfile } from '../../profile/context/useMyProfile';
 import Avatar from '../Avatar/Avatar';
+import logo from '../../assets/logo/calculetra-horizontal.svg';
 import styles from './Header.module.css';
 
 function Header() {
@@ -12,9 +13,9 @@ function Header() {
 
     return (
         <header className={styles.header}>
-            <h1 className={styles.title}>
-                <Link to="/">Calculetra</Link>
-            </h1>
+            <Link to="/" className={styles.logo} aria-label="Calculetra, inicio">
+                <img src={logo} alt="" width={172} height={44} />
+            </Link>
 
             {/* While the session is being restored we show nothing, so
                 "Iniciar sesión" does not flash before the user's email. */}
