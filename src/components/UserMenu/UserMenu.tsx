@@ -63,9 +63,10 @@ function UserMenu({ label, button, title, subtitle, onLogOut }: Props) {
         }
     }
 
-    // Leaving the menu with Tab closes it too.
+    // Leaving the menu with Tab closes it too. A null relatedTarget means the focus went nowhere: in Safari that is
+    // what happens when you press an option, and closing the menu there would lose the click.
     function onBlur(event: FocusEvent<HTMLDivElement>) {
-        if (open && !wrapperRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
+        if (event.relatedTarget !== null && !wrapperRef.current?.contains(event.relatedTarget)) setOpen(false);
     }
     return (
         <div ref={wrapperRef} className={styles.wrapper} onBlur={onBlur}>
@@ -82,6 +83,8 @@ function UserMenu({ label, button, title, subtitle, onLogOut }: Props) {
                 {button}
                 <span className={styles.chevron}><Chevron direction="down" /></span>
             </button>
+
+            {open && <div className={styles.scrim} aria-hidden="true" onClick={() => close(true)} />}
 
             <div ref={menuRef} id={menuId} role="menu" aria-label={label} hidden={!open} className={styles.menu} onKeyDown={onMenuKeyDown}>
                 <div className={styles.head}>

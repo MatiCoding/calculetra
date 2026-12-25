@@ -138,6 +138,26 @@ describe('UserMenu', () => {
         expect(screen.queryByRole('menu')).toBeNull();
     });
 
+    // In Safari, pressing an option takes the focus nowhere. If the menu closed then, the click would be lost.
+    it('stays open when the focus goes nowhere', () => {
+        renderMenu();
+        openMenu();
+
+        fireEvent.blur(screen.getByRole('menuitem', { name: 'Mi cuenta' }), { relatedTarget: null });
+
+        expect(screen.getByRole('menu')).toBeTruthy();
+    });
+
+    it('has a layer behind the menu on phones that closes it and gives the focus back to the button', () => {
+        renderMenu();
+        const scrim = openMenu().previousElementSibling as HTMLElement;
+
+        fireEvent.click(scrim);
+
+        expect(screen.queryByRole('menu')).toBeNull();
+        expect(document.activeElement).toBe(menuButton());
+    });
+
     it('goes to the account page with "Mi cuenta" and closes', () => {
         renderMenu();
         openMenu();
