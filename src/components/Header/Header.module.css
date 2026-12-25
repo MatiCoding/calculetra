@@ -54,6 +54,18 @@
     color: #ffffff;
 }
 
+/* The same tile as "Iniciar sesión", in the red of "Cerrar sesión" in the user menu. */
+.logOut {
+    composes: logIn;
+    border: none;
+    background: #fbe9e7;
+    box-shadow: 0 3px 0 #f1cdc8;
+    color: var(--color-danger);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
 .logo:focus-visible,
 .stats:focus-visible,
 .logIn:focus-visible {

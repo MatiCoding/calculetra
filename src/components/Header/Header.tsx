@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useMatch } from 'react-router';
 import { useAuth } from '../../auth/context/useAuth';
 import { useMyProfile } from '../../profile/context/useMyProfile';
 import Avatar from '../Avatar/Avatar';
@@ -10,6 +10,7 @@ import styles from './Header.module.css';
 function Header() {
     const { user, loading, logOut } = useAuth();
     const { profile, failed } = useMyProfile();
+    const onAccountPage = useMatch('/account') !== null;
 
     const waiting = loading || (user !== null && profile === null && !failed);
 
@@ -19,20 +20,22 @@ function Header() {
                 <img src={logo} alt="" width={172} height={44} />
             </Link>
 
-            {/* While the session is being restored we show nothing, so
-                "Iniciar sesión" does not flash before the user's avatar. */}
-            {!waiting && user === null && (
+            {!waiting && (user === null || onAccountPage) && (  
                 <div className={styles.actions}>
                     {/* On phones only the icon is shown, so the name goes in aria-label. */}
                     <Link to="/stats" className={styles.stats} aria-label="Estadísticas">
                         <AccountIcon name="summary" />
                         <span className={styles.statsText}>Estadísticas</span>
                     </Link>
-                    <Link to="/login" className={styles.logIn}>Iniciar sesión</Link>
+                    {user === null ? (
+                        <Link to="/login" className={styles.logIn}>Iniciar sesión</Link>
+                    ) : (
+                        <button type="button" className={styles.logOut} onClick={() => logOut()}>Cerrar sesión</button>
+                    )}
                 </div>
             )}
 
-            {!waiting && user !== null && profile !== null && (
+            {!waiting && !onAccountPage && user !== null && profile !== null && (
                 <UserMenu
                     label={`Tu cuenta, ${profile.nickname}`}
                     button={
@@ -49,7 +52,7 @@ function Header() {
             )}
 
             {/* The profile could not be loaded: the menu still works, with the email and a plain icon. */}
-            {!waiting && user !== null && profile === null && (
+            {!waiting && !onAccountPage && user !== null && profile === null && (
                 <UserMenu
                     label={`Tu cuenta, ${user.email}`}
                     button={

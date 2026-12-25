@@ -23,12 +23,12 @@ vi.mock('../../profile/context/useMyProfile', () => ({
     useMyProfile: () => my,
 }));
 
-function header() {
-    return <MemoryRouter><Header /></MemoryRouter>;
+function header(path = '/') {
+    return <MemoryRouter initialEntries={[path]}><Header /></MemoryRouter>;
 }
 
-function renderHeader() {
-    return render(header());
+function renderHeader(path?: string) {
+    return render(header(path));
 }
 
 describe('Header', () => {
@@ -147,6 +147,41 @@ describe('Header', () => {
             expect(screen.getByRole('button', { name: 'Tu cuenta, mateo_nuevo' })).toBeTruthy();
             expect(screen.getByText('MR')).toBeTruthy();
             expect(screen.queryByText('mateo')).toBeNull();
+        });
+
+        describe('and is on the account page', () => {
+            it('does not show the user, because the card of the page already does', () => {
+                renderHeader('/account');
+
+                expect(screen.queryByRole('button', { name: /Tu cuenta/ })).toBeNull();
+                expect(screen.queryByText('mateo')).toBeNull();
+            });
+
+            it('shows "Estadísticas" and "Cerrar sesión" instead', () => {
+                renderHeader('/account');
+
+                expect(screen.getByRole('link', { name: 'Estadísticas' }).getAttribute('href')).toBe('/stats');
+                expect(screen.queryByRole('link', { name: 'Iniciar sesión' })).toBeNull();
+
+                fireEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }));
+                expect(auth.logOut).toHaveBeenCalledOnce();
+            });
+
+            it('does the same in any tab of the page', () => {
+                renderHeader('/account?tab=perfil');
+
+                expect(screen.queryByRole('button', { name: /Tu cuenta/ })).toBeNull();
+                expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeTruthy();
+            });
+
+            it('still lets you log out if the profile cannot be loaded', () => {
+                my.profile = null;
+                my.failed = true;
+                renderHeader('/account');
+
+                expect(screen.queryByText('ana@example.com')).toBeNull();
+                expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeTruthy();
+            });
         });
 
         describe('and the profile cannot be loaded', () => {
