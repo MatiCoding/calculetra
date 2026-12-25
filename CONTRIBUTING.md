@@ -71,7 +71,7 @@ Several merges can go into `main` before a release. The reasons are in [ADR 0005
 
 Only for an urgent bug in production: create the branch from `main` and open the pull request to `main`. After it is merged, `main` is merged into `developer` so both branches have the fix.
 
-A hotfix is a patch release (for example `v0.1.1`): add the fix under `### Fixed` in `CHANGELOG.md`, and add the `chore: release vX.Y.Z` commit (steps 1–3 of [Releases](#releases)) to the hotfix branch itself, so the hotfix pull request is the release. Then tag, publish and merge back as in steps 4–6. The release also includes any unreleased changes already in `main`.
+A hotfix is a patch release (for example `v0.1.1`): add the fix under `### Fixed` in `CHANGELOG.md`, and add the `chore: release vX.Y.Z` commit (steps 1–4 of [Releases](#releases)) to the hotfix branch itself, so the hotfix pull request is the release. Then tag, publish and merge back as in steps 5–7. The release also includes any unreleased changes already in `main`.
 
 ## Releases
 
@@ -102,9 +102,11 @@ A version without a suffix is a normal release and is marked as *Latest* on GitH
    [0.2.0]: https://github.com/MatiCoding/calculetra/compare/v0.1.0...v0.2.0
    ```
 
-3. Commit both files as `chore: release v0.2.0`, push and open a pull request from `developer` to `main` titled `Release v0.2.0`. Merge it when CI is green.
+3. In `src/config/releaseNotes.ts`, add the new version at the top of `RELEASE_NOTES`, with its date and a short summary of the changes in Spanish. It is what players see when they press the version in the footer. A test fails if the version in `package.json` has no notes.
 
-4. Tag the merge on `main` with an annotated tag and push the tag (`git push` does not push tags):
+4. Commit these files as `chore: release v0.2.0`, push and open a pull request from `developer` to `main` titled `Release v0.2.0`. Merge it when CI is green.
+
+5. Tag the merge on `main` with an annotated tag and push the tag (`git push` does not push tags):
 
    ```bash
    git switch main
@@ -113,9 +115,9 @@ A version without a suffix is a normal release and is marked as *Latest* on GitH
    git push origin v0.2.0
    ```
 
-5. On GitHub, go to **Releases → Draft a new release**, choose the tag, use the version as the title and paste only that version's section of the changelog. Leave *Set as a pre-release* unchecked and publish it.
+6. On GitHub, go to **Releases → Draft a new release**, choose the tag, use the version as the title and paste only that version's section of the changelog. Leave *Set as a pre-release* unchecked and publish it.
 
-6. Bring `main` back into `developer`:
+7. Bring `main` back into `developer`:
 
    ```bash
    git switch developer
@@ -123,7 +125,7 @@ A version without a suffix is a normal release and is marked as *Latest* on GitH
    git push
    ```
 
-Publishing the release in step 5 is what deploys it: the **Deploy** workflow builds that tag and deploys it to Cloudflare with Wrangler and the **Docs** workflow publishes the documentation site. Merging into `main` deploys nothing on its own, and pre-releases are never deployed to production.
+Publishing the release in step 6 is what deploys it: the **Deploy** workflow builds that tag and deploys it to Cloudflare with Wrangler and the **Docs** workflow publishes the documentation site. Merging into `main` deploys nothing on its own, and pre-releases are never deployed to production.
 
 ### Deploying an older version
 
