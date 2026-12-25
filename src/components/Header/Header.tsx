@@ -11,16 +11,18 @@ function Header() {
     const { user, loading, logOut } = useAuth();
     const { profile, failed } = useMyProfile();
     const onAccountPage = useMatch('/account') !== null;
+    const onPrivacyPage = useMatch('/privacy') !== null;
 
     const waiting = loading || (user !== null && profile === null && !failed);
+    const showAccount = !waiting && !onPrivacyPage;    
 
     return (
-        <header className={styles.header}>
+        <header className={onPrivacyPage ? styles.plainHeader : styles.header}>
             <Link to="/" className={styles.logo} aria-label="Calculetra, inicio">
                 <img src={logo} alt="" width={172} height={44} />
             </Link>
 
-            {!waiting && (user === null || onAccountPage) && (  
+            {showAccount && (user === null || onAccountPage) && ( 
                 <div className={styles.actions}>
                     {/* On phones only the icon is shown, so the name goes in aria-label. */}
                     <Link to="/stats" className={styles.stats} aria-label="Estadísticas">
@@ -35,7 +37,7 @@ function Header() {
                 </div>
             )}
 
-            {!waiting && !onAccountPage && user !== null && profile !== null && (
+            {showAccount && !onAccountPage && user !== null && profile !== null && (
                 <UserMenu
                     label={`Tu cuenta, ${profile.nickname}`}
                     button={
@@ -51,8 +53,7 @@ function Header() {
                 />
             )}
 
-            {/* The profile could not be loaded: the menu still works, with the email and a plain icon. */}
-            {!waiting && !onAccountPage && user !== null && profile === null && (
+            {showAccount && !onAccountPage && user !== null && profile === null && (
                 <UserMenu
                     label={`Tu cuenta, ${user.email}`}
                     button={

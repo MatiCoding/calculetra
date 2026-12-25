@@ -93,6 +93,13 @@
     color: var(--color-muted);
 }
 
+.plainHeader {
+    composes: header;
+    justify-content: center;
+    border-bottom: none;
+    background: none;
+}
+
 /* On phones there is only room for the avatar and the icon. */
 @media (max-width: 600px) {
     .header {

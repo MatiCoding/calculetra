@@ -82,6 +82,13 @@ describe('Header', () => {
         expect(screen.queryByRole('button', { name: /Tu cuenta/ })).toBeNull();
     });
 
+    it('only shows the logo on the privacy page', () => {
+        renderHeader('/privacy');
+
+        expect(screen.getAllByRole('link').map((link) => link.getAttribute('aria-label'))).toEqual(['Calculetra, inicio']);
+        expect(screen.queryByRole('button')).toBeNull();
+    });
+
     describe('when someone is logged in', () => {
         beforeEach(() => {
             auth.user = fakeUser();
@@ -146,6 +153,14 @@ describe('Header', () => {
 
             expect(screen.getByRole('button', { name: 'Tu cuenta, mateo_nuevo' })).toBeTruthy();
             expect(screen.getByText('MR')).toBeTruthy();
+            expect(screen.queryByText('mateo')).toBeNull();
+        });
+
+        it('only shows the logo on the privacy page', () => {
+            renderHeader('/privacy');
+
+            expect(screen.getByRole('link', { name: 'Calculetra, inicio' })).toBeTruthy();
+            expect(screen.queryByRole('button')).toBeNull();
             expect(screen.queryByText('mateo')).toBeNull();
         });
 
