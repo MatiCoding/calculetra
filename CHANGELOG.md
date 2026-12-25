@@ -6,6 +6,16 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- A menu in the header: press your avatar to go to your account or your stats, or to log out. On phones it slides up from the bottom of the screen.
+- The footer shows the version of the app. Press it to see what is new in that version, with a link to the release on GitHub.
+- The link to the stats page is in the header also without an account.
+
+### Changed
+- The header has a new look, with the Calculetra logo and buttons that look like the tiles of the game, and there is more space under it.
+- The footer is now a single line with the logo symbol, the version and the links to the privacy page and GitHub.
+- On the account page the header shows your stats and log out instead of your avatar, which is already in the card. On the privacy page it is only the logo.
+
 ## [0.9.0] - 2026-12-19
 
 ### Added

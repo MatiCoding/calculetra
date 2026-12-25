@@ -1,72 +1,138 @@
-/* Three columns: an empty one on the left, the title in the middle and the
-   link on the right. The side columns are the same width (1fr), so the
-   title stays centered whatever the link's width. */
-.header{
-    padding: 24px 16px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-}
-
-.title {
-    grid-column: 2;
-    margin: 0;
-    font-size: 2.5rem;
-}
-
-.title a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.authLink {
-    justify-self: end;
+.header {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding: 16px 24px;
+    border-bottom: 4px solid #e6e0d2;
+    background: var(--color-card);
 }
 
-.account {
+.logo {
+    display: inline-flex;
+    flex: none;
+    border-radius: 8px;
+}
+
+.logo img {
+    display: block;
+    height: 42px;
+    width: auto;
+}
+
+/* Logged out: Estadísticas and Iniciar sesión. */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Both look like tiles, like the button of the user menu. */
+.stats,
+.logIn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-width: 0;
-    color: inherit;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
     font-weight: 600;
     text-decoration: none;
-}
-
-.account:hover .nickname,
-.account:focus-visible .nickname {
-    text-decoration: underline;
-}
-
-.nickname {
     white-space: nowrap;
 }
 
-/* On narrow phones the big title leaves no room for the link and stops
-   being centered, so it gets a bit smaller. */
-@media (max-width: 820px) {
+.stats {
+    background: var(--color-bg);
+    box-shadow: 0 3px 0 #ddd6c6;
+    color: var(--color-text);
+}
+
+.logIn {
+    background: var(--color-accent);
+    box-shadow: 0 3px 0 var(--blue-dark);
+    color: #ffffff;
+}
+
+/* The same tile as "Iniciar sesión", in the red of "Cerrar sesión" in the user menu. */
+.logOut {
+    composes: logIn;
+    border: none;
+    background: #fbe9e7;
+    box-shadow: 0 3px 0 #f1cdc8;
+    color: var(--color-danger);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logo:focus-visible,
+.stats:focus-visible,
+.logIn:focus-visible {
+    outline: 3px solid var(--color-number);
+    outline-offset: 2px;
+}
+
+/* A long email is cut with "…". */
+.name {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* In place of the avatar when the profile could not be loaded. */
+.noAvatar {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #dcd6c8;
+    color: var(--color-muted);
+}
+
+.plainHeader {
+    composes: header;
+    justify-content: center;
+    border-bottom: none;
+    background: none;
+}
+
+/* On phones there is only room for the avatar and the icon. */
+@media (max-width: 600px) {
     .header {
-        grid-template-columns: 1fr;
-        gap: 8px;
+        margin-bottom: 20px;        
+        padding: 10px 14px;
     }
 
-    .title {
-        font-size: 2rem;
-        grid-column: 1;
+    /* 32 px high is about 125 px wide, over the minimum of 120 px of the brand guidelines. */
+    .logo img {
+        height: 32px;
     }
 
-    .authLink {
-        justify-self: center;
-        flex-wrap: wrap;
-        justify-content: center;
+    .name,
+    .statsText {
+        display: none;
+    }
+
+    .stats,
+    .logIn {
+        padding: 0 12px;
     }
 }
 
-@media (max-width: 399px) {
-    .nickname {
-        display: none;
+/* The narrowest phones: a bit less space, so the logo keeps its size and nothing goes off the screen. */
+@media (max-width: 360px) {
+    .header,
+    .actions {
+        gap: 6px;
+    }
+
+    .stats,
+    .logIn {
+        padding: 0 10px;
+        font-size: 0.9375rem;
     }
 }

@@ -202,7 +202,7 @@ src/
 │   ├── api/         #   calls to the profiles table
 │   └── context/     #   ProfileProvider and the useMyProfile hook
 ├── components/      # React components, one folder each (Name.tsx, Name.test.tsx, Name.module.css)
-├── config/          # feature flags
+├── config/          # feature flags, the app version and what is new in each one
 ├── hooks/           # React hooks shared by several components
 ├── test/            # fakes shared by the tests
 ├── App.tsx          # pages: / (games), /cifras, /letras, log in and sign up, the account pages, /privacy and the 404 page

@@ -29,3 +29,7 @@ body {
 footer {
     margin-top: auto;
 }
+
+#root > :has(+ footer) {
+    margin-bottom: 24px;
+}

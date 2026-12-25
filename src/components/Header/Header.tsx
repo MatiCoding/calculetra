@@ -1,43 +1,73 @@
-import { Link } from 'react-router';
+import { Link, useMatch } from 'react-router';
 import { useAuth } from '../../auth/context/useAuth';
 import { useMyProfile } from '../../profile/context/useMyProfile';
 import Avatar from '../Avatar/Avatar';
+import AccountIcon from '../AccountIcon/AccountIcon';
+import UserMenu from '../UserMenu/UserMenu';
+import logo from '../../assets/logo/calculetra-horizontal.svg';
 import styles from './Header.module.css';
 
 function Header() {
     const { user, loading, logOut } = useAuth();
     const { profile, failed } = useMyProfile();
+    const onAccountPage = useMatch('/account') !== null;
+    const onPrivacyPage = useMatch('/privacy') !== null;
 
     const waiting = loading || (user !== null && profile === null && !failed);
+    const showAccount = !waiting && !onPrivacyPage;    
 
     return (
-        <header className={styles.header}>
-            <h1 className={styles.title}>
-                <Link to="/">Calculetra</Link>
-            </h1>
+        <header className={onPrivacyPage ? styles.plainHeader : styles.header}>
+            <Link to="/" className={styles.logo} aria-label="Calculetra, inicio">
+                <img src={logo} alt="" width={172} height={44} />
+            </Link>
 
-            {/* While the session is being restored we show nothing, so
-                "Iniciar sesión" does not flash before the user's email. */}
-            {!waiting && (user ? (
-                <div className={styles.authLink}>
-                    {profile ? (
-                        // The link already has a name, so the avatar is decorative.
-                        <Link to="/account" className={styles.account} aria-label={`Tu cuenta, ${profile.nickname}`}>
-                            <Avatar nickname={profile.nickname} avatar={profile.avatar} size={32} decorative />
-                            <span className={styles.nickname}>{profile.nickname}</span>
-                        </Link>
+            {showAccount && (user === null || onAccountPage) && ( 
+                <div className={styles.actions}>
+                    {/* On phones only the icon is shown, so the name goes in aria-label. */}
+                    <Link to="/stats" className={styles.stats} aria-label="Estadísticas">
+                        <AccountIcon name="summary" />
+                        <span className={styles.statsText}>Estadísticas</span>
+                    </Link>
+                    {user === null ? (
+                        <Link to="/login" className={styles.logIn}>Iniciar sesión</Link>
                     ) : (
-                        // The profile could not be loaded: the email still takes the user to their account.
-                        <Link to="/account">{user.email}</Link>
+                        <button type="button" className={styles.logOut} onClick={() => logOut()}>Cerrar sesión</button>
                     )}
-                    <Link to="/stats">Estadísticas</Link>                    
-                    {/* No navigate or setUser here: onAuthChange tells the
-                        AuthProvider and the header updates by itself. */}
-                    <button type="button" onClick={() => logOut()}>Cerrar sesión</button>
                 </div>
-            ) : (
-                <Link to="/login" className={styles.authLink}>Iniciar sesión</Link>
-            ))}
+            )}
+
+            {showAccount && !onAccountPage && user !== null && profile !== null && (
+                <UserMenu
+                    label={`Tu cuenta, ${profile.nickname}`}
+                    button={
+                        <>
+                            {/* The button already has a name, so the avatar is decorative. */}
+                            <Avatar nickname={profile.nickname} avatar={profile.avatar} size={36} decorative />
+                            <span className={styles.name}>{profile.nickname}</span>
+                        </>
+                    }
+                    title={profile.nickname}
+                    subtitle="Avatar y cuenta"
+                    onLogOut={() => logOut()}
+                />
+            )}
+
+            {showAccount && !onAccountPage && user !== null && profile === null && (
+                <UserMenu
+                    label={`Tu cuenta, ${user.email}`}
+                    button={
+                        <>
+                            <span className={styles.noAvatar}><AccountIcon name="profile" /></span>
+                            <span className={styles.name}>{user.email}</span>
+                        </>
+                    }
+                    title="Tu cuenta"
+                    subtitle={user.email ?? ''}
+                    onLogOut={() => logOut()}
+                />
+            )}            
+
         </header>
     );
 }

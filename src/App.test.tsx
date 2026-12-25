@@ -192,10 +192,10 @@ describe('App routes', () => {
     expect(screen.getByRole('heading', { name: 'Crea tu cuenta' })).toBeTruthy();
   });
 
-  it('goes back to the home page from the title link', () => {
+  it('goes back to the home page from the logo', () => {
     renderAt('/cifras');
 
-    fireEvent.click(screen.getByRole('link', { name: 'Calculetra' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Calculetra, inicio' }));
 
     expect(screen.getByText(/Reto nº \d+/)).toBeTruthy();
     expect(screen.queryByText(/Objetivo/)).toBeNull();

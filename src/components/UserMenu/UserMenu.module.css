@@ -1,0 +1,165 @@
+.wrapper {
+    position: relative;
+}
+
+/* The button looks like a tile: light background with a shadow under it. */
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 12px 4px 4px;
+    border: none;
+    border-radius: 12px;
+    background: var(--color-bg);
+    box-shadow: 0 3px 0 #ddd6c6;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chevron {
+    display: inline-flex;
+    transition: transform 0.15s;
+}
+
+/* The arrow points up while the menu is open. */
+.button[aria-expanded='true'] .chevron {
+    transform: rotate(180deg);
+}
+
+.menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 20;
+    min-width: 230px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--color-card);
+    box-shadow: 0 14px 40px rgba(31, 36, 48, 0.18);
+    text-align: left;
+}
+
+.menu[hidden] {
+    display: none;
+}
+
+.head {
+    display: grid;
+    padding: 10px 12px 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.head span {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    margin-bottom: 6px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 10px;
+    background: var(--color-bg);
+    box-shadow: 0 3px 0 #e2dbcb;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.item svg {
+    flex: none;
+    color: var(--color-muted);
+}
+
+.logOut {
+    margin-bottom: 0;
+    background: #fbe9e7;
+    box-shadow: 0 3px 0 #f1cdc8;
+    color: var(--color-danger);
+}
+
+.logOut svg {
+    color: var(--color-danger);
+}
+
+.separator {
+    height: 1px;
+    margin: 4px 6px 10px;
+    background: var(--border);
+}
+
+.button:focus-visible,
+.item:focus-visible {
+    outline: 3px solid var(--color-number);
+    outline-offset: 2px;
+}
+
+/* On wide screens the menu floats under the button, with nothing behind. */
+.scrim {
+    display: none;
+}
+
+/* On phones the menu is a sheet at the bottom of the screen, with a dark layer behind. */
+@media (max-width: 600px) {
+    .button {
+        padding: 4px;
+    }
+
+    .scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 25;
+        background: rgba(31, 36, 48, 0.35);
+    }
+    /* The extra space at the bottom is for the bar that some phones have there. */
+    .menu {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 30;
+        padding: 10px 12px calc(18px + env(safe-area-inset-bottom));
+        border: none;
+        border-radius: 20px 20px 0 0;
+        animation: slideUp 0.2s ease-out;
+    }
+
+    /* The little bar on top of the sheet. */
+    .menu::before {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 4px;
+        margin: 2px auto 8px;
+        border-radius: 4px;
+        background: #d6cfbf;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chevron {
+        transition: none;
+    }
+
+    .menu {
+        animation: none;
+    }
+}
