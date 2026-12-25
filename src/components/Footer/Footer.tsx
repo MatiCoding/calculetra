@@ -4,18 +4,20 @@ import { APP_VERSION } from '../../config/version'
 import symbol from '../../assets/logo/calculetra-symbol.svg'
 import VersionDialog from '../VersionDialog/VersionDialog'
 
+import styles from './Footer.module.css'
+
 function Footer() {
     const [showNotes, setShowNotes] = useState(false);
 
     return (
-        <footer>
-            <div>
+        <footer className={styles.footer}>
+            <div className={styles.brand}>
                 <img src={symbol} alt="Calculetra" width={28} height={28} />
-                <button type="button" aria-haspopup="dialog" onClick={() => setShowNotes(true)}>
+                <button type="button" className={styles.version} aria-haspopup="dialog" onClick={() => setShowNotes(true)}>
                     v{APP_VERSION}
                 </button>
             </div>
-            <nav aria-label="Enlaces del pie">
+            <nav className={styles.links} aria-label="Enlaces del pie">
                 <Link to="/privacy">Privacidad</Link>
                 <a href="https://github.com/MatiCoding/calculetra" target="_blank" rel="noopener noreferrer">GitHub</a>
             </nav>
