@@ -10,6 +10,11 @@ export type Values = Record<string, string | number>;
 // The function t() that useTranslation gives: translate() with the language already chosen.
 export type Translate = (key: TextKey, values?: Values) => string;
 
+// For keys that come from outside, like the state of the navigation, which can be anything.
+export function isTextKey(value: unknown): value is TextKey {
+    return typeof value === 'string' && Object.hasOwn(TEXTS.es, value);
+}
+
 // Picks the form for that number with the rules of the language: 1 -> "one", 5 -> "other".
 function pickPlural(language: Language, text: PluralText, count: number): string {
     const rule = new Intl.PluralRules(language).select(count);

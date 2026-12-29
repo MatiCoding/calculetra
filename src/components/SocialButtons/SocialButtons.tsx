@@ -3,6 +3,8 @@ import formStyles from '../AuthForm.module.css'
 import { SOCIAL_PROVIDERS } from './socialProviders'
 import styles from './SocialButtons.module.css'
 import {useAuth} from '../../auth/context/useAuth';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import type { TextKey } from '../../i18n/texts/types';
 import type { OAuthProvider } from '../../auth/api/auth';
 import ProviderLogo from './ProviderLogo';
 
@@ -14,9 +16,10 @@ type SocialButtonsProps = {
 // Google, Facebook, GitHub and LinkedIn buttons.
 function SocialButtons({ dividerText }: SocialButtonsProps) {
     
+    const { t } = useTranslation();
     const { logInWithProvider } = useAuth();
     const [pending, setPending] = useState(false);
-    const [error, setError] = useState<string | null>(null)
+    const [error, setError] = useState<TextKey | null>(null)
 
     async function handleClick(provider: OAuthProvider) {
         setError(null)
@@ -26,7 +29,7 @@ function SocialButtons({ dividerText }: SocialButtonsProps) {
             // If it works the browser leaves the page, so there is nothing to undo here.
             await logInWithProvider(provider)
         } catch {
-            setError("No se ha podido abrir el inicio de sesión. Revisa tu conexión y vuelve a intentarlo.")
+            setError('error.socialOpen')
             setPending(false)
         }
     }
@@ -39,7 +42,7 @@ function SocialButtons({ dividerText }: SocialButtonsProps) {
                         key={provider.name}
                         type="button"
                         className={styles.button}
-                        aria-label={`Continuar con ${provider.name}`}
+                        aria-label={t('auth.continueWith', { provider: provider.name })}
                         onClick={() => handleClick(provider.id)}
                         disabled={pending}
                     >
@@ -48,7 +51,7 @@ function SocialButtons({ dividerText }: SocialButtonsProps) {
                     </button>
                 ))}
             </div>
-            {error && <p role="alert" className={formStyles.error}>{error}</p>}
+            {error && <p role="alert" className={formStyles.error}>{t(error)}</p>}
             <p className={styles.divider}>{dividerText}</p>
         </>
     )

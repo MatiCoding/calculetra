@@ -210,14 +210,14 @@ describe('App routes', () => {
 
   it('shows the notice left by another page on /', () => {
     render(
-      <MemoryRouter initialEntries={[{ pathname: '/', state: { notice: 'Tu cuenta se ha eliminado.' } }]}>
+      <MemoryRouter initialEntries={[{ pathname: '/', state: { notice: 'account.deleted' } }]}>
         <ProfileProvider>
           <App />
         </ProfileProvider>
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole('dialog', { name: 'Tu cuenta se ha eliminado.' })).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: 'Tu cuenta se ha eliminado. Puedes seguir jugando sin cuenta.' })).toBeTruthy();
     expect(screen.getByText(/Reto nº \d+/)).toBeTruthy();
   });
 

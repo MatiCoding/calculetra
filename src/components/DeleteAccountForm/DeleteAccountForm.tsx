@@ -49,7 +49,7 @@ function DeleteAccountForm() {
         // Leave this page before logging out: once the user is null,
         // RequireAuth would send us to /login. replace, so going back does not
         // open the account page again.
-        navigate('/', { replace: true, state: { notice: 'Tu cuenta se ha eliminado. Puedes seguir jugando sin cuenta.' } });
+        navigate('/', { replace: true, state: { notice: 'account.deleted' } });
         // The account is already deleted, so a failed log out is not shown:
         // the session left in the browser no longer works.
         logOut().catch(() => {});

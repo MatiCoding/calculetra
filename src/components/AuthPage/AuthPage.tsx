@@ -3,9 +3,11 @@ import { useState } from 'react'
 import LanguageMenu from '../LanguageMenu/LanguageMenu'
 import LogInForm from '../LogInForm/LogInForm'
 import SignUpForm from '../SignUpForm/SignUpForm'
+import { useTranslation } from '../../i18n/context/useTranslation'
 import styles from './AuthPage.module.css'
 
 function AuthPage() {
+    const { t } = useTranslation()
     const { pathname } = useLocation()
     const navigate = useNavigate()
     // The URL decides which card is in front, so the browser's back button
@@ -19,8 +21,8 @@ function AuthPage() {
         setAnimate(true)
     }
 
-    const LOG_IN_WORD = 'ENTRA'
-    const SIGN_UP_WORD = 'ÚNETE'
+    const logInWord = t('auth.logInWord')
+    const signUpWord = t('auth.signUpWord')
 
     return (
         <main className={[
@@ -31,14 +33,14 @@ function AuthPage() {
             <Link to="/" className={styles.brand}>Calculetra</Link>
             <div className={styles.language}><LanguageMenu /></div>            
             <div aria-hidden="true" className={styles.word}>
-                {[...LOG_IN_WORD].map((letter, i) => (
+                {[...logInWord].map((letter, i) => (
                     <span key={i} className={styles.tile} style={{ transitionDelay: `${i * 70}ms` }}>
 
                         <span className={styles.tileFront}>
                             {letter}
                         </span>
                         <span className={styles.tileBack}>
-                            {SIGN_UP_WORD[i]}
+                            {signUpWord[i]}
                         </span>
                     </span>
                 ))}
@@ -51,11 +53,11 @@ function AuthPage() {
                     <button 
                         type="button" 
                         inert={front === 'login'} 
-                        aria-label="Ir a iniciar sesión" 
+                        aria-label={t('auth.goToLogIn')} 
                         onClick={() => navigate('/login')}
                         className={styles.spine}
                     >
-                        <span>Iniciar sesión</span>
+                        <span>{t('auth.logIn')}</span>
                     </button>
                 </section>
 
@@ -66,11 +68,11 @@ function AuthPage() {
                     <button 
                         type="button" 
                         inert={front === 'signup'} 
-                        aria-label="Ir a crear cuenta" 
+                        aria-label={t('auth.goToSignUp')} 
                         onClick={() => navigate('/signup')}
                         className={styles.spine}
                     >
-                        <span>Crear cuenta</span>
+                        <span>{t('auth.signUp')}</span>
                     </button>
                 </section>
             </div>

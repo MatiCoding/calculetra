@@ -1,7 +1,9 @@
 import { useState, type SubmitEvent } from 'react';
 import { useAuth } from '../../auth/context/useAuth';
 import { getNewPasswordErrorMessage } from '../../auth/password/passwordErrors';
-import { validateNewPassword } from '../../auth/password/validateNewPassword';
+import { MIN_PASSWORD_LENGTH, validateNewPassword } from '../../auth/password/validateNewPassword';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import type { TextKey } from '../../i18n/texts/types';
 
 import styles from '../AuthForm.module.css';
 import buttons from '../buttons.module.css';
@@ -13,12 +15,13 @@ type NewPasswordFormProps = {
 // Saves a new password for the logged-in user. Used by the reset page and by
 // the account page, so it has no title of its own.
 function NewPasswordForm({ askCurrentPassword = false }: NewPasswordFormProps) {
+    const { t } = useTranslation();
     const { updatePassword } = useAuth();
 
     const [currentPassword, setCurrentPassword] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<TextKey | null>(null);
     const [submitting, setSubmitting] = useState(false);
     const [saved, setSaved] = useState(false);
 
@@ -26,7 +29,7 @@ function NewPasswordForm({ askCurrentPassword = false }: NewPasswordFormProps) {
         event.preventDefault();
         setSaved(false);
         if (askCurrentPassword && currentPassword === '') {
-            setError('Escribe tu contraseña actual.');
+            setError('error.noCurrentPassword');
             return;
         }
         const validationError = validateNewPassword(password, confirmPassword);
@@ -58,7 +61,7 @@ function NewPasswordForm({ askCurrentPassword = false }: NewPasswordFormProps) {
         <form onSubmit={handleSubmit} className={styles.form}>
             {askCurrentPassword && (
                 <>
-                    <label htmlFor="current-password">Contraseña actual</label>
+                    <label htmlFor="current-password">{t('password.current')}</label>
                     <input
                         id="current-password"
                         type="password"
@@ -69,7 +72,7 @@ function NewPasswordForm({ askCurrentPassword = false }: NewPasswordFormProps) {
                 </>
             )}
 
-            <label htmlFor="new-password">Nueva contraseña</label>
+            <label htmlFor="new-password">{t('password.new')}</label>
             <input
                 id="new-password"
                 type="password"
@@ -78,7 +81,7 @@ function NewPasswordForm({ askCurrentPassword = false }: NewPasswordFormProps) {
                 autoComplete="new-password"
             />
 
-            <label htmlFor="new-password-confirm">Repite la nueva contraseña</label>
+            <label htmlFor="new-password-confirm">{t('password.repeatNew')}</label>
             <input
                 id="new-password-confirm"
                 type="password"
@@ -87,9 +90,9 @@ function NewPasswordForm({ askCurrentPassword = false }: NewPasswordFormProps) {
                 autoComplete="new-password"
             />
 
-            {error && <p role="alert" className={styles.error}>{error}</p>}
-            {saved && <p role="status">Tu contraseña se ha cambiado.</p>}
-            <button type="submit" disabled={submitting} className={buttons.primary}>Guardar contraseña</button>
+            {error && <p role="alert" className={styles.error}>{t(error, { min: MIN_PASSWORD_LENGTH })}</p>}
+            {saved && <p role="status">{t('password.saved')}</p>}
+            <button type="submit" disabled={submitting} className={buttons.primary}>{t('password.save')}</button>
         </form>
     );
 }

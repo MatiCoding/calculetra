@@ -1,16 +1,17 @@
 import { isAuthApiError, isAuthRetryableFetchError } from '@supabase/supabase-js'
+import type { TextKey } from '../../i18n/texts/types'
 
-// Errors when asking for an email change.
-export function getChangeEmailErrorMessage(error: unknown): string {
+// Errors when asking for an email change: the key of the text to show.
+export function getChangeEmailErrorMessage(error: unknown): TextKey {
   if (isAuthApiError(error) && error.code === 'email_exists') {
-    return 'Ya existe una cuenta con este correo.'
+    return 'error.newEmailTaken'
   } else if (isAuthApiError(error) && error.code === 'email_address_invalid') {
-    return 'Introduce un email válido.'
+    return 'error.invalidEmail'
   } else if (isAuthApiError(error) && error.code === 'over_email_send_rate_limit') {
-    return 'Demasiados intentos. Espera un rato y vuelve a probar.'
+    return 'error.tooManyAttempts'
   } else if (isAuthRetryableFetchError(error)) {
-    return 'No se ha podido conectar. Revisa tu conexión a internet y vuelve a probar.'
+    return 'error.network'
   } else {
-    return 'Algo ha ido mal al cambiar el correo. Vuelve a probar más tarde.'
+    return 'error.changeEmail'
   }
 }

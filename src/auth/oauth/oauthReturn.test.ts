@@ -25,7 +25,7 @@ describe('readOAuthReturn', () => {
       readOAuthReturn('', '#error=server_error&error_description=Unable+to+exchange+external+code'),
     ).toEqual({
       kind: 'error',
-      message: 'No se ha podido iniciar sesión con tu cuenta externa. Inténtalo de nuevo o entra con tu email.',
+      message: 'error.socialReturn',
     })
   })
 })

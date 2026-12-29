@@ -319,7 +319,7 @@ so you never see one jump over the other. */
     .language {
         top: 12px;
         right: 14px;
-    }    
+    }
 
     .page {
         justify-content: flex-start;
@@ -358,6 +358,14 @@ so you never see one jump over the other. */
 
     .spine span {
         display: none;
+    }
+}
+
+/* On very narrow phones the flag would touch the last tile of the word. */
+@media (max-width: 360px) {
+    .language {
+        top: 4px;
+        right: 6px;
     }
 }
 
