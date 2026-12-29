@@ -44,7 +44,7 @@ function ChangeEmailForm() {
 
     return (
         <form onSubmit={handleSubmit} className={styles.form}>
-            <label htmlFor="new-email">Correo nuevo</label>
+            <label htmlFor="new-email">{t('account.newEmail')}</label>
             <input
                 id="new-email"
                 type="email"
@@ -57,12 +57,9 @@ function ChangeEmailForm() {
             {/* With "Secure email change" on, Supabase asks to confirm from
                 both addresses, and the change only happens after both. */}
             {sent && (
-                <p role="status">
-                    Te hemos enviado un enlace para confirmar el cambio a tu correo nuevo y otro a tu correo actual.
-                    El correo cambiará cuando abras los dos enlaces.
-                </p>
+                <p role="status">{t('account.emailSent')}</p>
             )}
-            <button type="submit" disabled={submitting} className={buttons.primary}>Cambiar correo</button>
+            <button type="submit" disabled={submitting} className={buttons.primary}>{t('account.changeEmail')}</button>
         </form>
     );
 }

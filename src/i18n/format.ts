@@ -26,6 +26,11 @@ export function formatMonth(language: Language, month: string): string {
     return `${writeDate(language, `${month}-01`, { month: 'long' })} ${month.slice(0, 4)}`;
 }
 
+// The month of a moment, to put it in a sentence: 'diciembre de 2026' or 'December 2026'.
+export function formatMonthOf(language: Language, date: Date): string {
+    return date.toLocaleDateString(localeOf(language), { month: 'long', year: 'numeric' });
+}
+
 // With one decimal at most: 6.75 -> '6,8' or '6.8'.
 export function formatNumber(language: Language, value: number): string {
     return new Intl.NumberFormat(localeOf(language), { maximumFractionDigits: 1 }).format(value);

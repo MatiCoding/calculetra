@@ -38,7 +38,7 @@ function toProfile(row: ProfileRow): Profile {
 
 export class NicknameTakenError extends Error {
     constructor() {
-        super('Ese nickname ya está cogido.')
+        super('The nickname is taken.')
         this.name = 'NicknameTakenError'
     }
 }

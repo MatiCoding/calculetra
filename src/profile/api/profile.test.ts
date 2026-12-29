@@ -143,7 +143,7 @@ describe('updateProfile', () => {
     const result = updateProfile('user-1', 'Mateo', newAvatar)
 
     await expect(result).rejects.toBeInstanceOf(NicknameTakenError)
-    await expect(result).rejects.toThrow('Ese nickname ya está cogido.')
+    await expect(result).rejects.toThrow('The nickname is taken.')
   })
 
   it('throws any other Supabase error as it is', async () => {

@@ -1,3 +1,5 @@
+import type { TextKey } from '../i18n/texts/types'
+
 export const MIN_NICKNAME_LENGTH = 3
 export const MAX_NICKNAME_LENGTH = 20
 
@@ -8,18 +10,18 @@ export function normalizeNickname(nickname: string): string {
     return nickname.trim().normalize('NFC')
 }
 
-// Returns the error to show, or null when the nickname is valid. It does not know if the nickname is taken: only the database knows.
-export function validateNickname(nickname: string): string | null {
+// Returns the key of the error to show, or null when the nickname is valid. The texts need the values "min" and "max". It does not know if the nickname is taken: only the database knows.
+export function validateNickname(nickname: string): TextKey | null {
   const clean = normalizeNickname(nickname)
 
   if (clean.length < MIN_NICKNAME_LENGTH) {
-    return `Mínimo ${MIN_NICKNAME_LENGTH} caracteres.`
+    return 'profile.nicknameTooShort'
   }
   if (clean.length > MAX_NICKNAME_LENGTH) {
-    return `Máximo ${MAX_NICKNAME_LENGTH} caracteres.`
+    return 'profile.nicknameTooLong'
   }
   if (!NICKNAME_CHARACTERS.test(clean)) {
-    return 'Solo letras, números y _.'
+    return 'profile.nicknameCharacters'
   }
   return null
 }

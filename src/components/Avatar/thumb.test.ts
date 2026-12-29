@@ -36,17 +36,16 @@ describe('thumbDataUri', () => {
 })
 
 describe('THUMB_EXPRESSIONS_INFO', () => {
-  it('has a Spanish name for every expression', () => {
-    for (const expression of THUMB_EXPRESSIONS) {
-      expect(THUMB_EXPRESSIONS_INFO[expression].name).not.toBe('')
-    }
+  it('has different eyes or mouth for every expression', () => {
+    const faces = THUMB_EXPRESSIONS.map((expression) => Object.values(THUMB_EXPRESSIONS_INFO[expression]).join(' '))
+
+    expect(new Set(faces).size).toBe(THUMB_EXPRESSIONS.length)
   })
 })
 
 describe('AVATAR_PALETTE', () => {
-  it('has a name and colours for every avatar colour', () => {
+  it('has the colours for every avatar colour', () => {
     for (const color of AVATAR_COLORS) {
-      expect(AVATAR_PALETTE[color].name).not.toBe('')
       expect(AVATAR_PALETTE[color].hex).toMatch(/^#[0-9a-f]{6}$/)
       expect(AVATAR_PALETTE[color].dark).toMatch(/^#[0-9a-f]{6}$/)
       expect(AVATAR_PALETTE[color].text).toMatch(/^#[0-9a-f]{6}$/)

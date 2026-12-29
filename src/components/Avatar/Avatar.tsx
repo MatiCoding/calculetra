@@ -1,5 +1,6 @@
 import { useMemo, type CSSProperties } from 'react'
 import type { Avatar as AvatarData } from '../../profile/avatar'
+import { useTranslation } from '../../i18n/context/useTranslation'
 import { AVATAR_PALETTE } from './avatarPalette'
 import { thumbDataUri } from './thumb'
 import styles from './Avatar.module.css'
@@ -17,6 +18,7 @@ function tileText(nickname: string, text: string): string {
 }
 
 function Avatar({ nickname, avatar, size = 58, decorative = false }: AvatarProps) {
+  const { t } = useTranslation()
   const color = AVATAR_PALETTE[avatar.color]
   // Drawing the SVG is not free: only redo it when the expression or the colour change.
   const thumb = useMemo(
@@ -34,7 +36,7 @@ function Avatar({ nickname, avatar, size = 58, decorative = false }: AvatarProps
   return (
     <span
       role={decorative ? undefined : 'img'}
-      aria-label={decorative ? undefined : `Avatar de ${nickname}`}
+      aria-label={decorative ? undefined : t('avatar.name', { nickname })}
       aria-hidden={decorative || undefined}
       className={`${styles.avatar} ${styles[avatar.style]}`}
       style={variables}

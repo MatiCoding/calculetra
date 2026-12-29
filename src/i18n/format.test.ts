@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatDay, formatMonth, formatNumber, formatOptions } from './format';
+import { formatDate, formatDay, formatMonth, formatMonthOf, formatNumber, formatOptions } from './format';
 
 describe('formatDate', () => {
     it('writes the date in each language', () => {
@@ -29,6 +29,15 @@ describe('formatMonth', () => {
     it('does not move the month at the start of the year', () => {
         expect(formatMonth('es', '2027-01')).toBe('enero 2027');
         expect(formatMonth('en', '2027-01')).toBe('January 2027');
+    });
+});
+
+describe('formatMonthOf', () => {
+    // A mid-month date, so the month is the same in every time zone.
+    it('writes the month to put it in a sentence', () => {
+        const date = new Date('2026-10-15T12:00:00Z');
+        expect(formatMonthOf('es', date)).toBe('octubre de 2026');
+        expect(formatMonthOf('en', date)).toBe('October 2026');
     });
 });
 

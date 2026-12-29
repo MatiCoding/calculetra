@@ -1,6 +1,9 @@
 import { useState, type SubmitEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../../auth/context/useAuth';
+import RichText from '../../i18n/RichText';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import type { TextKey } from '../../i18n/texts/types';
 
 import formStyles from '../AuthForm.module.css';
 import styles from './DeleteAccountForm.module.css';
@@ -14,12 +17,13 @@ function normalize(email: string): string {
 // Deletes the logged-in user's account. It asks to type the email first, so
 // the account cannot be deleted with one click by accident.
 function DeleteAccountForm() {
+    const { t } = useTranslation();
     const { user, deleteAccount, logOut } = useAuth();
     const navigate = useNavigate();
 
     const [confirming, setConfirming] = useState(false);
     const [email, setEmail] = useState('');
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<TextKey | null>(null);
     const [submitting, setSubmitting] = useState(false);
 
     function cancel() {
@@ -31,7 +35,7 @@ function DeleteAccountForm() {
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         if (normalize(email) !== normalize(user?.email ?? '')) {
-            setError('El correo no coincide con el de tu cuenta.');
+            setError('error.deleteEmail');
             return;
         }
         setError(null);
@@ -41,7 +45,7 @@ function DeleteAccountForm() {
             await deleteAccount();
         } catch {
             // Nothing was deleted, so the user can try again.
-            setError('No se ha podido eliminar la cuenta. Revisa tu conexión a internet y vuelve a probar.');
+            setError('error.deleteAccount');
             setSubmitting(false);
             return;
         }
@@ -58,9 +62,9 @@ function DeleteAccountForm() {
     if (!confirming) {
         return (
             <>
-                <p>Se borrará tu cuenta para siempre y no podrás volver a entrar con ella.</p>
+                <p>{t('account.deleteText')}</p>
                 <button type="button" className={buttons.danger} onClick={() => setConfirming(true)}>
-                    Eliminar cuenta
+                    {t('account.delete')}
                 </button>
             </>
         );
@@ -69,9 +73,9 @@ function DeleteAccountForm() {
     return (
         <form onSubmit={handleSubmit} className={formStyles.form}>
             <p className={styles.warning}>
-                Esta acción no se puede deshacer. Escribe tu correo (<strong>{user?.email}</strong>) para confirmar.
+                <RichText id="account.deleteWarning" nodes={{ email: <strong>{user?.email}</strong> }} />
             </p>
-            <label htmlFor="delete-email">Tu correo</label>
+            <label htmlFor="delete-email">{t('account.yourEmail')}</label>
             <input
                 id="delete-email"
                 type="email"
@@ -80,12 +84,12 @@ function DeleteAccountForm() {
                 autoComplete="off"
             />
 
-            {error && <p role="alert" className={formStyles.error}>{error}</p>}
+            {error && <p role="alert" className={formStyles.error}>{t(error)}</p>}
 
             <div className={styles.actions}>
-                <button type="button" onClick={cancel} disabled={submitting} className={buttons.secondary}>Cancelar</button>
+                <button type="button" onClick={cancel} disabled={submitting} className={buttons.secondary}>{t('common.cancel')}</button>
                 <button type="submit" className={buttons.danger} disabled={submitting}>
-                    Eliminar definitivamente
+                    {t('account.deleteForever')}
                 </button>
             </div>
         </form>

@@ -36,17 +36,17 @@ describe('validateNickname', () => {
   })
 
   it.each(['', 'a', 'ab'])('rejects the short nickname "%s"', (nickname) => {
-    expect(validateNickname(nickname)).toBe(`Mínimo ${MIN_NICKNAME_LENGTH} caracteres.`)
+    expect(validateNickname(nickname)).toBe('profile.nicknameTooShort')
   })
 
   it('rejects a nickname one character longer than the maximum', () => {
     expect(validateNickname('a'.repeat(MAX_NICKNAME_LENGTH + 1))).toBe(
-      `Máximo ${MAX_NICKNAME_LENGTH} caracteres.`,
+      'profile.nicknameTooLong',
     )
   })
 
   it('does not count the spaces around the nickname', () => {
-    expect(validateNickname('  ab  ')).toBe(`Mínimo ${MIN_NICKNAME_LENGTH} caracteres.`)
+    expect(validateNickname('  ab  ')).toBe('profile.nicknameTooShort')
     expect(validateNickname('  abc  ')).toBeNull()
   })
 
@@ -59,11 +59,11 @@ describe('validateNickname', () => {
   it.each(['mateo garcía', 'mateo-23', 'mateo.23', 'mateo!', 'ma@teo', 'çaça', 'mateo😀'])(
     'rejects "%s" because of its characters',
     (nickname) => {
-      expect(validateNickname(nickname)).toBe('Solo letras, números y _.')
+      expect(validateNickname(nickname)).toBe('profile.nicknameCharacters')
     },
   )
 
   it('reports the length before the characters', () => {
-    expect(validateNickname('a!')).toBe(`Mínimo ${MIN_NICKNAME_LENGTH} caracteres.`)
+    expect(validateNickname('a!')).toBe('profile.nicknameTooShort')
   })
 })
