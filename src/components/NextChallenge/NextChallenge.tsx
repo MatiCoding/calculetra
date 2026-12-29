@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { formatCountdown, msUntilNextChallenge } from '../../domain/shared/date';
+import RichText from '../../i18n/RichText';
 
 type Props = {
     className?: string;
@@ -16,7 +17,7 @@ function NextChallenge({ className }: Props) {
 
     return (
         <p className={className}>
-            Nuevas letras en <b>{formatCountdown(msUntilNextChallenge(now))}</b>
+            <RichText id="game.nextLetters" nodes={{ time: <b>{formatCountdown(msUntilNextChallenge(now))}</b> }} />
         </p>
     );
 }

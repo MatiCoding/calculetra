@@ -26,6 +26,11 @@ async function buildJs(flag: string): Promise<string> {
         .join('\n');
 }
 
+// The texts of every page are always in the bundle, in src/i18n/texts. So the tests look for
+// something that is written only in the code of each page.
+const CONSTRUCTION_PAGE = '🚧';
+const GAME = 'intro-magnet';
+
 describe('production build', () => {
     afterEach(() => {
         delete process.env.VITE_UNDER_CONSTRUCTION;
@@ -36,14 +41,15 @@ describe('production build', () => {
     it('ships only the under construction page when the flag is on', async () => {
         const js = await buildJs('true');
 
-        expect(js).toContain('Estamos preparando el reto diario');
-        expect(js).not.toContain('Objetivo');
+        // Not toContain: if it fails, it prints the whole bundle.
+        expect(js.includes(CONSTRUCTION_PAGE)).toBe(true);
+        expect(js.includes(GAME)).toBe(false);
     }, 30_000);
 
     it('ships only the game when the flag is off', async () => {
         const js = await buildJs('false');
 
-        expect(js).toContain('Objetivo');
-        expect(js).not.toContain('Estamos preparando el reto diario');
+        expect(js.includes(GAME)).toBe(true);
+        expect(js.includes(CONSTRUCTION_PAGE)).toBe(false);
     }, 30_000);
 });

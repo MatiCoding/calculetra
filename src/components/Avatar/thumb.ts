@@ -7,15 +7,16 @@ type Eyes = NonNullable<thumbs.Options['eyes']>[number]
 type Mouth = NonNullable<thumbs.Options['mouth']>[number]
 
 // Each expression is a pair of eyes and mouth from the Thumbs style of DiceBear.
-export const THUMB_EXPRESSIONS_INFO: Record<ThumbExpression, { name: string; eyes: Eyes; mouth: Mouth }> = {
-  happy: { name: 'Feliz', eyes: 'variant6W12', mouth: 'variant1' },
-  laugh: { name: 'Risa', eyes: 'variant3W12', mouth: 'variant2' },
-  in_love: { name: 'Enamorado', eyes: 'variant1W12', mouth: 'variant2' },
-  calm: { name: 'Tranquilo', eyes: 'variant2W12', mouth: 'variant3' },
-  wink: { name: 'Guiño', eyes: 'variant9W12', mouth: 'variant1' },
-  kiss: { name: 'Beso', eyes: 'variant2W12', mouth: 'variant5' },
-  excited: { name: 'Ilusionado', eyes: 'variant4W12', mouth: 'variant2' },
-  cool: { name: 'Chulito', eyes: 'variant7W12', mouth: 'variant4' },
+// Their names are in the texts of each language, like 'avatar.expression.happy'.
+export const THUMB_EXPRESSIONS_INFO: Record<ThumbExpression, { eyes: Eyes; mouth: Mouth }> = {
+  happy: { eyes: 'variant6W12', mouth: 'variant1' },
+  laugh: { eyes: 'variant3W12', mouth: 'variant2' },
+  in_love: { eyes: 'variant1W12', mouth: 'variant2' },
+  calm: { eyes: 'variant2W12', mouth: 'variant3' },
+  wink: { eyes: 'variant9W12', mouth: 'variant1' },
+  kiss: { eyes: 'variant2W12', mouth: 'variant5' },
+  excited: { eyes: 'variant4W12', mouth: 'variant2' },
+  cool: { eyes: 'variant7W12', mouth: 'variant4' },
 }
 
 // DiceBear wants colours without "#".

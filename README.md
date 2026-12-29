@@ -37,6 +37,7 @@ A daily numbers-and-letters puzzle inspired by the Spanish TV show *Cifras y Let
 | **Daily result**: your first game of each day is the one that counts and is saved; you can keep playing for practice | ✅ Available |
 | **Stats**: your streak, average, a calendar of your scores and how they are spread, for each game | ✅ Available |
 | **Ranking**: a podium and the top 10 of the month or the year, for Cifras, Letras or both added up | ✅ Available |
+| **Two languages**: Spanish and English, with a menu in the header; Letras in English is only for practice | ✅ Available |
 | **More games**: new daily mini-games, coming to the "Más retos" card on the home page | 🗓️ Planned |
 
 You can play without an account: then today's result stays only in your browser, and it moves to your account if you log in the same day.
@@ -56,6 +57,8 @@ The full rules (how the challenge is generated, which operations are allowed and
 You get nine letters (between three and five of them vowels). Build the longest Spanish word you can with them: each letter can be used once, and the word needs at least three letters. Accents do not matter. You only get one answer: if the word is in the dictionary you score one point per letter, and a word with all nine letters scores 18. If it is not, you score 0.
 
 You can click the letters or type them, delete with Backspace and send with Enter. The full rules are in [`docs/rules/letras.md`](docs/rules/letras.md), and the dictionary is explained in [ADR 0008](docs/decisions/0008-letras-dictionary.md).
+
+With the app in English, Letras has its own letters and an English dictionary, and it is only for practice: it is not saved and does not count for the streak or the ranking.
 
 ### Hints
 
@@ -170,7 +173,7 @@ npm run docs:build # builds the documentation site and fails on broken links
 | Command                | What it does                                              |
 | ---------------------- | --------------------------------------------------------- |
 | `npm run dev`          | Starts the development server with live reload            |
-| `npm run words`        | Builds the Letras dictionary (`public/letras/words.txt`); `dev` and `build` run it first |
+| `npm run words`        | Builds the Letras dictionaries, one for each language (`public/letras/`); `dev` and `build` run it first |
 | `npm test`             | Runs the tests once                                       |
 | `npm run test:watch`   | Runs the tests and re-runs them on every change           |
 | `npm run lint`         | Runs ESLint                                               |
@@ -201,6 +204,9 @@ src/
 ├── profile/         # nickname and avatar rules, and the useProfile hook
 │   ├── api/         #   calls to the profiles table
 │   └── context/     #   ProfileProvider and the useMyProfile hook
+├── i18n/            # the languages of the app
+│   ├── texts/       #   every text the player sees, one file for each language
+│   └── context/     #   LanguageProvider and the useTranslation hook
 ├── components/      # React components, one folder each (Name.tsx, Name.test.tsx, Name.module.css)
 ├── config/          # feature flags, the app version and what is new in each one
 ├── hooks/           # React hooks shared by several components
@@ -210,13 +216,15 @@ src/
 ├── main.tsx         # entry point
 └── index.css        # global styles and colour tokens
 public/              # icons, link preview image and security headers
-scripts/             # builds the Letras dictionary
+scripts/             # builds the Letras dictionaries
 supabase/            # database migrations and the account email templates
 tests/               # tests that build the whole app
 docs/                # game rules, architecture, decisions and brand
 .github/             # CI and deploy workflows, issue forms and pull request template
 wrangler.jsonc       # Cloudflare Workers configuration
 ```
+
+Every text the player sees is in `src/i18n/texts`, in Spanish (`es.ts`) and in English (`en.ts`), never in the components. To add or change one, see [Texts and languages](CONTRIBUTING.md#texts-and-languages).
 
 Game logic lives in `src/domain` and is kept separate from the UI, so it can be tested on its own. The [architecture document](docs/architecture.md#5-building-blocks) explains how these folders depend on each other.
 

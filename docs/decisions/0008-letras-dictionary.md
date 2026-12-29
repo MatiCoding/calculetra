@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-10-30
+- Update (2026-12-29): there is now one word list for each language, `words-es.txt` and `words-en.txt`, instead of `words.txt`. See [ADR 0015](0015-translations.md).
 
 ## Context
 

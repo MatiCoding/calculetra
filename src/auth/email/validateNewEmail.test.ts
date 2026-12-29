@@ -11,17 +11,17 @@ describe('validateNewEmail', () => {
   it.each(['', 'ana', 'ana@', 'ana@example', '@example.com', 'ana @example.com'])(
     'rejects the email "%s"',
     (email) => {
-      expect(validateNewEmail(email, CURRENT)).toBe('Introduce un email válido.')
+      expect(validateNewEmail(email, CURRENT)).toBe('error.invalidEmail')
     },
   )
 
   it('rejects the current email', () => {
-    expect(validateNewEmail(CURRENT, CURRENT)).toBe('El correo nuevo tiene que ser distinto del actual.')
+    expect(validateNewEmail(CURRENT, CURRENT)).toBe('error.sameEmail')
   })
 
   it('rejects the current email with other capital letters or spaces', () => {
     expect(validateNewEmail('  Ana@Example.com ', CURRENT)).toBe(
-      'El correo nuevo tiene que ser distinto del actual.',
+      'error.sameEmail',
     )
   })
 })

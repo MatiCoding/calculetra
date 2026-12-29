@@ -2,6 +2,9 @@ import { useState, type SubmitEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../../auth/context/useAuth';
 import { getLogInErrorMessage } from '../../auth/logIn/logInErrors';
+import RichText from '../../i18n/RichText';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import type { TextKey } from '../../i18n/texts/types';
 
 import PasswordInput from '../PasswordInput/PasswordInput';
 import SocialButtons from '../SocialButtons/SocialButtons';
@@ -9,18 +12,19 @@ import SocialButtons from '../SocialButtons/SocialButtons';
 import styles from '../AuthForm.module.css';
 
 function LogInForm() {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const { logIn } = useAuth();
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<TextKey | null>(null);
     const [submitting, setSubmitting] = useState(false);
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         if (email.trim() === '' || password === '') {
-            setError('Introduce tu email y tu contraseña.');
+            setError('error.emailAndPassword');
             return;
         }
         setError(null);
@@ -38,11 +42,11 @@ function LogInForm() {
 
     return (
         <>
-            <h2>Hola de nuevo</h2>
-            <p>Inicia sesión para jugar al reto de hoy.</p>
-            <SocialButtons dividerText="o entra con tu email"/>
+            <h2>{t('auth.logInTitle')}</h2>
+            <p>{t('auth.logInText')}</p>
+            <SocialButtons dividerText={t('auth.orLogInWithEmail')}/>
             <form onSubmit={handleSubmit} className={styles.form}>
-                <label htmlFor="login-email">Email</label>
+                <label htmlFor="login-email">{t('auth.email')}</label>
                 <input
                     id="login-email"
                     type="email"
@@ -51,7 +55,7 @@ function LogInForm() {
                     autoComplete="email"
                 />
 
-                <label htmlFor="login-password">Contraseña</label>
+                <label htmlFor="login-password">{t('auth.password')}</label>
                 <PasswordInput
                     id="login-password"
                     value={password}
@@ -59,11 +63,11 @@ function LogInForm() {
                     autoComplete="current-password"
                 />
 
-                {error && <p role="alert" className={styles.error}>{error}</p>}
-                <button type="submit" disabled={submitting}>Iniciar sesión</button>
+                {error && <p role="alert" className={styles.error}>{t(error)}</p>}
+                <button type="submit" disabled={submitting}>{t('auth.logIn')}</button>
             </form>
-            <p><Link to="/forgot-password">¿Has olvidado tu contraseña?</Link></p>
-            <p>¿No tienes cuenta? <Link to="/signup">Crear cuenta</Link></p>
+            <p><Link to="/forgot-password">{t('auth.forgot')}</Link></p>
+            <p><RichText id="auth.noAccount" nodes={{ link: <Link to="/signup">{t('auth.signUp')}</Link> }} /></p>
         </>
     );
 }

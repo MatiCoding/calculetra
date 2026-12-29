@@ -1,14 +1,27 @@
 import { useState } from 'react';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import type { TextKey } from '../../i18n/texts/types';
 import styles from './GameList.module.css';
 
+type Card = {
+    name: string;           // The name of the game. It is the same in every language.
+    title?: TextKey;        // The title of a card that is not a game yet.
+    className: string;
+    mini: string;
+    badge: TextKey;
+    text: TextKey;
+    tiles: string[];
+    playable: boolean;
+};
+
 // The games in the order they appear in the list. Only one card is open.
-const GAMES = [
+const GAMES: Card[] = [
     {
         name: 'Cifras',
         className: styles.cifras,
         mini: '75',
-        badge: 'Hoy',
-        text: 'Seis números, cuatro operaciones y un objetivo de tres cifras.',
+        badge: 'home.today',
+        text: 'home.cifrasText',
         tiles: ['75', '8', '6', '25', '3'],
         playable: true,
     },
@@ -16,17 +29,18 @@ const GAMES = [
         name: 'Letras',
         className: styles.letras,
         mini: 'L',
-        badge: 'Hoy',
-        text: 'Nueve letras para la palabra más larga.',
+        badge: 'home.today',
+        text: 'home.letrasText',
         tiles: ['L', 'E', 'T', 'R', 'A'],
         playable: true,
     },
     {
-        name: 'Más retos',
+        name: 'more',
+        title: 'home.more',
         className: styles.more,
         mini: '+',
-        badge: 'Pronto',
-        text: 'Estadísticas, rachas y clasificación llegarán con las cuentas.',
+        badge: 'home.soon',
+        text: 'home.moreText',
         tiles: [],
         playable: false,
     },
@@ -40,6 +54,7 @@ type GameListProps = {
 };
 
 function GameList({ onPlay, arrival = null }: GameListProps) {
+    const { t } = useTranslation();
     const [open, setOpen] = useState(() => Math.max(0, GAMES.findIndex((game) => game.name === arrival)));
 
     return (
@@ -58,13 +73,13 @@ function GameList({ onPlay, arrival = null }: GameListProps) {
                                 onClick={() => setOpen(i)}
                             >
                                 <span className={styles.mini} aria-hidden="true">{game.mini}</span>
-                                {game.name}{' '}
-                                <span className={styles.badge}>{game.badge}</span>
+                                {game.title ? t(game.title) : game.name}{' '}
+                                <span className={styles.badge}>{t(game.badge)}</span>
                             </button>
                         </h2>
                         <div id={bodyId} className={styles.body} inert={!isOpen}>
                             <div className={styles.inner}>
-                                <p>{game.text}</p>
+                                <p>{t(game.text)}</p>
                                 {game.tiles.length > 0 && (
                                     <div className={styles.tiles} aria-hidden="true">
                                         {game.tiles.map((tile) => <span key={tile}>{tile}</span>)}
@@ -76,10 +91,10 @@ function GameList({ onPlay, arrival = null }: GameListProps) {
                                         className={styles.go}
                                         onClick={(event) => onPlay(game.name, event.currentTarget.closest('section')!)}
                                     >
-                                        Jugar el reto <b aria-hidden="true">🡆</b>
+                                        {t('home.play')} <b aria-hidden="true">🡆</b>
                                     </button>
                                 ) : (
-                                    <span className={styles.soon}>Próximamente</span>
+                                    <span className={styles.soon}>{t('home.comingSoon')}</span>
                                 )}
                             </div>
                         </div>

@@ -3,6 +3,7 @@ import { useEffect, useCallback, useState } from 'react'
 import { useUploadLocalResults } from './results/useUploadLocalResults'
 import { getDateKey } from './domain/shared/date'
 import { useDailyScreen } from './results/useDailyScreen'
+import { useTranslation } from './i18n/context/useTranslation'
 
 import Header from './components/Header/Header'
 import NumbersGame from './components/NumbersGame/NumbersGame'
@@ -88,7 +89,8 @@ function CifrasPage() {
   )
 }
 
-function LetrasPage() {
+// Letras in Spanish: the first game of the day is saved and goes to the ranking.
+function DailyLetras() {
   const exit = useExit('Letras')
   const intro = useIntro()
   const daily = useDailyScreen('letras', useToday())
@@ -114,6 +116,25 @@ function LetrasPage() {
       <LettersGame intro={intro && daily.result === null} leaving={exit.leaving} onLeft={exit.leave} onFinish={daily.save} saved={daily.result} afterResult={<RankingLink />}/>
     </>
   )
+}
+
+// Letras in the other languages: other letters and other words, so it is only for practice.
+function PracticeLetras() {
+  const exit = useExit('Letras')
+  const intro = useIntro()
+
+  return (
+    <>
+      <BackToGames game="Letras" onLeave={exit.start} />
+      <LettersGame onlyPractice intro={intro} leaving={exit.leaving} onLeft={exit.leave} />
+    </>
+  )
+}
+
+function LetrasPage() {
+  const { language } = useTranslation()
+  // The key opens another game when the language changes.
+  return language === 'es' ? <DailyLetras /> : <PracticeLetras key={language} />
 }
 
 function WithHeader() {

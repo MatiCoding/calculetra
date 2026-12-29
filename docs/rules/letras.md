@@ -2,6 +2,8 @@
 
 Letras is a daily letters challenge. You get 9 letters and you build the longest Spanish word you can with them. You only get one answer.
 
+These are the rules in Spanish, the language in which Letras counts. With the app in English there are other letters and other words: see [Letras in English](#letras-in-english).
+
 ## The daily challenge
 
 - The 9 letters are drawn from two weighted bags, one of vowels and one of consonants. Common letters like E, A, S or N come up more often than rare ones like Q, X or Z. K and W are not in the bags, and Ñ is.
@@ -61,6 +63,16 @@ A new hint also puts back the hint letters you took off.
 | All 9 letters                 | 18 (double)           |
 
 Each hint costs one point more than the one before: 1 point for the first, 2 for the second and 3 for the third (6 in total). The points are taken from the score of the word, and it never goes below 0. The result shows them as "−N por pistas".
+
+## Letras in English
+
+With the app in English, the buttons, the hints and the score are the same, but the game is different:
+
+- **Only practice.** The result is not saved and does not count for the streak or the ranking. A tag above the board says so, and so does the result. You can play as many times as you want.
+- **Its own letters.** They also change every day at midnight Madrid time and are the same for everyone, but they are not the Spanish ones. The bags have the 26 letters of the English alphabet, with K and W and without Ñ. E, S, R and T are the ones that come up the most, so there is almost always a long word to find.
+- **Its own dictionary**, the word list of [an-array-of-english-words](https://www.npmjs.com/package/an-array-of-english-words) (MIT), with every word of 3 to 9 letters.
+
+Changing the language in the middle of a game opens another one. If you had already played in Spanish today, that result is still there when you go back to Spanish. The reasons are in [ADR 0015](../decisions/0015-translations.md).
 
 ## Worked example
 

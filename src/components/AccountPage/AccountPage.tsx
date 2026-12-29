@@ -10,6 +10,8 @@ import AccountIcon, { type AccountIconName } from '../AccountIcon/AccountIcon';
 import AccountSummary from '../AccountSummary/AccountSummary';
 import ProfileForm from '../ProfileForm/ProfileForm';
 import { useMyProfile } from '../../profile/context/useMyProfile';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import type { TextKey } from '../../i18n/texts/types';
 
 import styles from './AccountPage.module.css';
 
@@ -17,15 +19,15 @@ type TabId = 'resumen' | 'perfil' | 'contrasena' | 'correo' | 'eliminar';
 
 type Tab = {
     id: TabId;
-    label: string;
+    label: TextKey;
     icon: AccountIconName;
 };
 
-const SUMMARY: Tab = { id: 'resumen', label: 'Resumen', icon: 'summary' };
-const PROFILE: Tab = {id: 'perfil', label: 'Perfil', icon: 'profile'};
-const PASSWORD: Tab = { id: 'contrasena', label: 'Contraseña', icon: 'password' };
-const EMAIL: Tab = { id: 'correo', label: 'Correo', icon: 'email' };
-const DELETE: Tab = { id: 'eliminar', label: 'Eliminar cuenta', icon: 'delete' };
+const SUMMARY: Tab = { id: 'resumen', label: 'account.summary', icon: 'summary' };
+const PROFILE: Tab = {id: 'perfil', label: 'account.profile', icon: 'profile'};
+const PASSWORD: Tab = { id: 'contrasena', label: 'account.password', icon: 'password' };
+const EMAIL: Tab = { id: 'correo', label: 'account.email', icon: 'email' };
+const DELETE: Tab = { id: 'eliminar', label: 'account.delete', icon: 'delete' };
 
 // Users who log in with Google or GitHub have no password and cannot change
 // their email here, so they do not get those tabs.
@@ -34,6 +36,7 @@ function tabsFor(hasPassword: boolean): Tab[] {
 }
 
 function AccountPage() {
+    const { t } = useTranslation();
     const {user} = useAuth();
     const { profile, setProfile, failed } = useMyProfile();    
     const [searchParams, setSearchParams] = useSearchParams();
@@ -72,13 +75,13 @@ function AccountPage() {
     return (
         <div className={styles.account}>
             <BackToGames />
-            <h2>Mi cuenta</h2>
+            <h2>{t('account.title')}</h2>
 
             <div className={styles.layout}>
                 <div className={styles.side}>
                     {user && <ProfileCard user={user} profile={profile} />}
 
-                    <div role="tablist" aria-label="Opciones de la cuenta" className={styles.tabs} onKeyDown={handleKeyDown}>
+                    <div role="tablist" aria-label={t('account.options')} className={styles.tabs} onKeyDown={handleKeyDown}>
                         {tabs.map((tab) => (
                             <button
                                 key={tab.id}
@@ -92,7 +95,7 @@ function AccountPage() {
                                 className={tab.id === 'eliminar' ? styles.dangerTab : undefined}
                             >
                                 <AccountIcon name={tab.icon} />
-                                {tab.label}
+                                {t(tab.label)}
                             </button>
                         ))}
                     </div>
@@ -108,12 +111,12 @@ function AccountPage() {
 
                     {selected === 'perfil' && (
                         <>
-                            <h3>Perfil</h3>
+                            <h3>{t('account.profile')}</h3>
                             {profile ? (
                                 <ProfileForm profile={profile} onSaved={setProfile} />
                             ) : (
                                 <p role={failed ? 'alert' : 'status'}>
-                                    {failed ? 'No se ha podido cargar tu perfil. Recarga la página.' : 'Cargando tu perfil…'}
+                                    {t(failed ? 'profile.loadFailed' : 'profile.loading')}
                                 </p>
                             )}
                         </>
@@ -121,19 +124,19 @@ function AccountPage() {
 
                     {selected === 'contrasena' && (
                         <>
-                            <h3>Cambiar contraseña</h3>
+                            <h3>{t('account.changePassword')}</h3>
                             <NewPasswordForm askCurrentPassword />
                         </>
                     )}
                     {selected === 'correo' && (
                         <>
-                            <h3>Cambiar correo</h3>
+                            <h3>{t('account.changeEmail')}</h3>
                             <ChangeEmailForm />
                         </>
                     )}
                     {selected === 'eliminar' && (
                         <>
-                            <h3>Eliminar cuenta</h3>
+                            <h3>{t('account.delete')}</h3>
                             <DeleteAccountForm />
                         </>
                     )}

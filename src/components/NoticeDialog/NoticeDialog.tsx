@@ -1,17 +1,21 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import { isTextKey } from '../../i18n/translate';
 import styles from './NoticeDialog.module.css';
 
 // Shows, in a dialog, a message that another page left when it navigated here,
-// for example navigate('/', { state: { notice: 'Tu cuenta se ha eliminado.' } }).
+// for example navigate('/', { state: { notice: 'account.deleted' } }). It is the key of the text,
+// so the message is in the language of the app.
 function NoticeDialog() {
+    const { t } = useTranslation();
     const { pathname, state } = useLocation();
     const navigate = useNavigate();
     const dialogRef = useRef<HTMLDialogElement>(null);
 
-    // state can be anything (or null), so check that notice is really a string.
+    // state can be anything (or null), so check that notice is really the key of a text.
     const notice: unknown = state?.notice;
-    const hasNotice = typeof notice === 'string';
+    const hasNotice = isTextKey(notice);
 
     // showModal() is what makes it modal: the page behind can not be used,
     // focus goes inside the dialog and Escape closes it. React can only call
@@ -30,8 +34,8 @@ function NoticeDialog() {
 
     return (
         <dialog ref={dialogRef} onClose={handleClose} aria-labelledby="notice-text" className={styles.dialog}>
-            <p id="notice-text">{notice}</p>
-            <button type="button" onClick={() => dialogRef.current?.close()}>Aceptar</button>
+            <p id="notice-text">{t(notice)}</p>
+            <button type="button" onClick={() => dialogRef.current?.close()}>{t('common.accept')}</button>
         </dialog>
     );
 }

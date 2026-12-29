@@ -2,14 +2,14 @@ import { AuthApiError, AuthRetryableFetchError } from '@supabase/supabase-js'
 import { describe, expect, it } from 'vitest'
 import { getLogInErrorMessage } from './logInErrors'
 
-const GENERIC = 'Error desconocido. Por favor, inténtalo de nuevo más tarde.'
+const GENERIC = 'error.logIn'
 
 describe('getLogInErrorMessage', () => {
   it('explains wrong email or password', () => {
     const error = new AuthApiError('Invalid login credentials', 400, 'invalid_credentials')
 
     expect(getLogInErrorMessage(error)).toBe(
-      'Correo electrónico o contraseña incorrectos. Vuelve a intentarlo.',
+      'error.wrongLogIn',
     )
   })
 
@@ -17,7 +17,7 @@ describe('getLogInErrorMessage', () => {
     const error = new AuthApiError('Email not confirmed', 400, 'email_not_confirmed')
 
     expect(getLogInErrorMessage(error)).toBe(
-      'La cuenta existe pero no ha confirmado el email. Revisa tu correo y confirma la cuenta antes de iniciar sesión.',
+      'error.emailNotConfirmed',
     )
   })
 
@@ -25,7 +25,7 @@ describe('getLogInErrorMessage', () => {
     const error = new AuthRetryableFetchError('Failed to fetch', 0)
 
     expect(getLogInErrorMessage(error)).toBe(
-      'Se ha producido un error de red. Revisa tu conexión a internet y vuelve a intentarlo.',
+      'error.logInNetwork',
     )
   })
 

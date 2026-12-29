@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="{{ if eq .Data.lang "en" }}en{{ else }}es{{ end }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Confirma tu cuenta de Calculetra</title>
+    <title>{{ if eq .Data.lang "en" }}Confirm your Calculetra account{{ else }}Confirma tu cuenta de Calculetra{{ end }}</title>
   </head>
   <body style="margin:0; padding:0; background-color:#f4f1ea;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f1ea;">
@@ -18,20 +18,31 @@
             </tr>
             <tr>
               <td style="padding:8px 24px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#1f2430;">
+                {{ if eq .Data.lang "en" }}
+                <h1 style="margin:0 0 12px; font-size:20px;">Confirm your account</h1>
+                <p style="margin:0 0 12px;">Hi! Someone has created a Calculetra account with the email <strong>{{ .Email }}</strong>.</p>
+                <p style="margin:0 0 20px;">If it was you, press the button to confirm it and start playing.</p>
+                {{ else }}
                 <h1 style="margin:0 0 12px; font-size:20px;">Confirma tu cuenta</h1>
                 <p style="margin:0 0 12px;">¡Hola! Alguien ha creado una cuenta en Calculetra con el correo <strong>{{ .Email }}</strong>.</p>
                 <p style="margin:0 0 20px;">Si has sido tú, pulsa el botón para confirmarla y empezar a jugar.</p>
+                {{ end }}
               </td>
             </tr>
             <tr>
               <td align="center" style="padding:0 24px 20px;">
-                <a href="{{ .ConfirmationURL }}" style="display:inline-block; padding:12px 24px; background-color:#1e5aa8; color:#ffffff; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; text-decoration:none; border-radius:8px;">Confirmar mi cuenta</a>
+                <a href="{{ .ConfirmationURL }}" style="display:inline-block; padding:12px 24px; background-color:#1e5aa8; color:#ffffff; font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; text-decoration:none; border-radius:8px;">{{ if eq .Data.lang "en" }}Confirm my account{{ else }}Confirmar mi cuenta{{ end }}</a>
               </td>
             </tr>
             <tr>
               <td style="padding:0 24px 24px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#5c6370;">
+                {{ if eq .Data.lang "en" }}
+                <p style="margin:0 0 8px;">If the button does not work, copy this link into your browser:<br /><a href="{{ .ConfirmationURL }}" style="color:#1e5aa8; word-break:break-all;">{{ .ConfirmationURL }}</a></p>
+                <p style="margin:0;">If it was not you, ignore this email: no account will be created.</p>
+                {{ else }}
                 <p style="margin:0 0 8px;">Si el botón no funciona, copia este enlace en tu navegador:<br /><a href="{{ .ConfirmationURL }}" style="color:#1e5aa8; word-break:break-all;">{{ .ConfirmationURL }}</a></p>
                 <p style="margin:0;">Si no has sido tú, ignora este correo: no se creará ninguna cuenta.</p>
+                {{ end }}
               </td>
             </tr>
           </table>

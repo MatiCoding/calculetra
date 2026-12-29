@@ -1,15 +1,17 @@
 import {isAuthWeakPasswordError, isAuthApiError, isAuthRetryableFetchError} from '@supabase/supabase-js'
+import type { TextKey } from '../../i18n/texts/types'
 
-export function getSignUpErrorMessage(error: unknown): string {
+// Errors when creating an account: the key of the text to show.
+export function getSignUpErrorMessage(error: unknown): TextKey {
   if (isAuthWeakPasswordError(error)) {
-    return 'La contraseña es demasiado débil. Elige una más segura.'
+    return 'error.weakPassword'
   } else if (isAuthApiError(error) && (error.code === 'user_already_exists' || error.code === 'email_exists')) {
-    return 'Ya existe una cuenta con este email. Inicia sesión o usa otro email.'
+    return 'error.emailTaken'
   } else if (isAuthApiError(error) && error.code === 'over_email_send_rate_limit') {
-    return 'Demasiados intentos. Espera un rato y vuelve a probar.'
+    return 'error.tooManyAttempts'
   } else if (isAuthRetryableFetchError(error)) {
-    return 'No se ha podido conectar. Revisa tu conexión a internet y vuelve a probar.'
+    return 'error.network'
   } else {
-    return 'Algo ha ido mal al crear la cuenta. Vuelve a probar más tarde.'
+    return 'error.signUp'
   }
 }

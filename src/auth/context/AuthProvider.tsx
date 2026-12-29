@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { getCurrentUser, logIn, onAuthChange, signUp, type AuthUser, logOut, resetPassword, updatePassword, changeEmail, deleteAccount, logInWithProvider } from '../api/auth'
 import { AuthContext } from './AuthContext'
+import { useAccountLanguage } from '../useAccountLanguage'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null)
@@ -19,6 +20,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return onAuthChange(setUser)
   }, [])
 
+  useAccountLanguage(user)
+  
   return (
     <AuthContext.Provider value={{ user, loading, signUp, logIn, logOut, resetPassword, updatePassword, changeEmail, deleteAccount, logInWithProvider }}>
       {children}

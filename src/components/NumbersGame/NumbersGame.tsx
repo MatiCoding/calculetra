@@ -12,6 +12,9 @@ import { MAX_HINTS_CIFRAS, nextHint } from '../../domain/cifras/hintsCifras';
 import { MAGNET_GAP_MS, MAGNET_MS, magnetTime } from '../magnet';
 import { getDateKey } from '../../domain/shared/date';
 import type { DailyResult } from '../../results/storedResult';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import type { TextKey } from '../../i18n/texts/types';
+import type { Translate } from '../../i18n/translate';
 import ConfirmDialog from '../ConfirmDialog/ConfirmDialog';
 import PracticeChip from '../Practice/PracticeChip';
 import CountedResult from '../Practice/CountedResult';
@@ -19,43 +22,49 @@ import CountedResult from '../Practice/CountedResult';
 import SolutionTree from '../SolutionTree/SolutionTree';
 import styles from './NumbersGame.module.css';
 
-const OPERATORS: Array<{ operator: Operator; label: string; symbol: string }> = [
-    { operator: '+', label: 'Sumar', symbol: '+' },
-    { operator: '-', label: 'Restar', symbol: '−' },
-    { operator: '×', label: 'Multiplicar', symbol: '×' },
-    { operator: '÷', label: 'Dividir', symbol: '÷' },
+const OPERATORS: Array<{ operator: Operator; label: TextKey; symbol: string }> = [
+    { operator: '+', label: 'cifras.add', symbol: '+' },
+    { operator: '-', label: 'cifras.subtract', symbol: '−' },
+    { operator: '×', label: 'cifras.multiply', symbol: '×' },
+    { operator: '÷', label: 'cifras.divide', symbol: '÷' },
 ];
 
-const ERROR_MESSAGES: Record<OperationError, string> = {
-    'not-positive': 'El resultado tiene que ser mayor que 0.',
-    'not-exact': 'La división tiene que ser exacta.',
+const ERROR_MESSAGES: Record<OperationError, TextKey> = {
+    'not-positive': 'cifras.notPositive',
+    'not-exact': 'cifras.notExact',
+};
+
+// The same mistakes when they come from swapping a number of the tree.
+const SWAP_ERROR_MESSAGES: Record<OperationError, TextKey> = {
+    'not-positive': 'cifras.swapNotPositive',
+    'not-exact': 'cifras.swapNotExact',
 };
 
 // What the player can do now, shown under the target.
-function hintText(state: GameState, swapTile: Tile | null): string {
+function hintText(state: GameState, swapTile: Tile | null, t: Translate): string {
     if (state.finished) {
         return '';
     }
     const selected = state.tiles.find((tile) => tile.id === state.selectedId);
     if (selected === undefined) {
-        return 'Elige un número.';
+        return t('cifras.chooseNumber');
     }
     if (state.operator !== null) {
-        return 'Encima de cada número ves lo que daría. Toca uno.';
+        return t('cifras.chooseSecond');
     }
     if (swapTile !== null) {
-        return `Elige qué hacer con ${selected.value}, o toca un número del árbol para cambiarlo por ${selected.value}.`;
+        return t('cifras.chooseActionOrSwap', { value: selected.value });
     }
-    return `Elige qué hacer con ${selected.value}.`;
+    return t('cifras.chooseAction', { value: selected.value });
 }
 
 // The message of the last mistake, if there is one.
-function errorText(state: GameState): string | null {
+function errorText(state: GameState, t: Translate): string | null {
     if (state.substituteError !== null) {
         const { value, reason } = state.substituteError;
-        return `Con ${value} no sale: ${ERROR_MESSAGES[reason].toLowerCase()}`;
+        return t(SWAP_ERROR_MESSAGES[reason], { value });
     }
-    return state.error === null ? null : ERROR_MESSAGES[state.error];
+    return state.error === null ? null : t(ERROR_MESSAGES[state.error]);
 }
 
 // How long the entrance from the home page lasts: the orange shrinks onto the tiles and their numbers appear.
@@ -71,6 +80,7 @@ type Props = {
 };
 
 function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved = null, afterResult }: Props) {
+    const { t } = useTranslation();
     const [playingIntro, setPlayingIntro] = useState(intro);
 
     // When the entrance ends, the circles are removed.
@@ -128,7 +138,7 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved =
     const hintsHidden = state.hintsUsed > 0 && lastHint === undefined;    
 
     const swapTile = swapCandidate(state);
-    const error = errorText(state);
+    const error = errorText(state, t);
     const { drag, startPress, wasDragged } = useDragToSwap((oldTileId, newTileId) =>
         dispatch({ type: 'substitute', oldTileId, newTileId }),
     );
@@ -172,8 +182,8 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved =
     }
 
     function dialogDetail(): string | undefined {
-        if (confirming?.kind === 'show' || (confirming?.undo && hintsHidden)) return 'Se desharán tus operaciones.';
-        if (confirming?.undo) return 'Tus operaciones ya no llegan al mejor resultado: se desharán.';
+        if (confirming?.kind === 'show' || (confirming?.undo && hintsHidden)) return t('cifras.hintUndoes');
+        if (confirming?.undo) return t('cifras.hintUnreachable');
         return undefined;
     }
 
@@ -181,19 +191,19 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved =
         <div className={`${styles.container} ${playingIntro ? styles.intro : ''} ${leaving ? styles.leaving : ''}`} inert={leaving}>
             <div className={styles.top}>
                 {counted !== null && <PracticeChip />}                
-                <p className={styles.eyebrow}>Reto nº {getChallengeNumber(new Date())} · objetivo</p>
-                <h2 className={styles.target} aria-label={`Objetivo: ${state.challenge.target}`}>
+                <p className={styles.eyebrow}>{t('cifras.challenge', { number: getChallengeNumber(new Date()) })}</p>
+                <h2 className={styles.target} aria-label={t('cifras.target', { target: state.challenge.target })}>
                     {state.challenge.target}
                 </h2>
-                <p role="status" className={styles.hint}>{hintText(state, swapTile)}</p>
-                <ul aria-label="Números" className={styles.numbersUl}>
+                <p role="status" className={styles.hint}>{hintText(state, swapTile, t)}</p>
+                <ul aria-label={t('cifras.numbers')} className={styles.numbersUl}>
                     {state.tiles.map((tile, index) => {
                         const preview = previewOperation(state, tile.id);
                         return (
                             <li key={tile.id} className={styles.tileItem}>
                                 {preview !== null && (
                                     <span className={styles.preview} data-kind={previewKind(preview, state.challenge.target)}>
-                                        {preview.ok ? `= ${preview.value}` : 'no vale'}
+                                        {preview.ok ? `= ${preview.value}` : t('cifras.notValid')}
                                     </span>
                                 )}
                                 <button
@@ -226,11 +236,11 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved =
                         );
                     })}
                 </ul>
-                <div role="group" aria-label="Operaciones" className={styles.operators}>
+                <div role="group" aria-label={t('cifras.operations')} className={styles.operators}>
                     {OPERATORS.map(({ operator, label, symbol }) => (
                         <button
                             key={operator}
-                            aria-label={label}
+                            aria-label={t(label)}
                             aria-pressed={operator === state.operator}
                             onClick={() => dispatch({ type: 'selectOperator', operator })}
                             disabled={state.finished}
@@ -272,13 +282,13 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved =
             <div className={styles.bottom}>
                 <div className={styles.actions}>
                     <button onClick={() => dispatch({ type: 'undo' })} disabled={state.steps.length === 0 || state.finished} className={styles.secondary}>
-                        Deshacer
+                        {t('cifras.undo')}
                     </button>
                     <button onClick={() => dispatch({ type: 'finish' })} disabled={state.finished} className={styles.primary}>
-                        Terminar
+                        {t('game.finish')}
                     </button>
                     <button onClick={restart} className={styles.secondary}>
-                        Reiniciar
+                        {t('cifras.restart')}
                     </button>                 
                 </div>
 
@@ -292,7 +302,7 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved =
                             <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z" />
                             <path d="M9 21h6" />
                         </svg>
-                        Pista · quedan {hintsLeft}
+                        {t('hint.button', { left: hintsLeft })}
                     </button> 
                     {state.hintsUsed > 0 && (
                         <button
@@ -300,24 +310,24 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved =
                             disabled={state.finished}
                             className={styles.secondary}
                         >
-                            {hintsHidden ? 'Ver pistas' : 'Quitar pistas'}
+                            {t(hintsHidden ? 'hint.show' : 'hint.hide')}
                         </button>
                     )}
                 </div>
 
                 {state.finished && (
-                    <section aria-label="Resultado" className={styles.result} data-practice={counted !== null}>
-                        {counted !== null && <h3 className={styles.resultHead}>Práctica</h3>}
+                    <section aria-label={t('game.result')} className={styles.result} data-practice={counted !== null}>
+                        {counted !== null && <h3 className={styles.resultHead}>{t('game.practice')}</h3>}
                         <dl>
-                            <dt>Puntos</dt>
+                            <dt>{t('game.points')}</dt>
                             <dd className={styles.score}>{score}</dd>
-                            <dt>Mejor número</dt>
+                            <dt>{t('cifras.best')}</dt>
                             <dd>{bestValue}</dd>
-                            <dt>Distancia</dt>
+                            <dt>{t('cifras.distance')}</dt>
                             <dd>{Math.abs(bestValue - state.challenge.target)}</dd>
                             {state.hintsUsed > 0 && (
                                 <>
-                                    <dt>Por pistas</dt>
+                                    <dt>{t('cifras.forHints')}</dt>
                                     <dd className={styles.penalty}>−{hintPenalty(state.hintsUsed)}</dd>
                                 </>
                             )}                            
@@ -331,16 +341,16 @@ function NumbersGame({ intro = false, leaving = false, onLeft, onFinish, saved =
             <p aria-live="polite" className={styles.srOnly}>
                 {lastHint === undefined
                     ? ''
-                    : `Pista: ${lastHint.left.value} ${lastHint.operator} ${lastHint.right.value} = ${lastHint.result.value}`}
+                    : t('cifras.hint', { operation: `${lastHint.left.value} ${lastHint.operator} ${lastHint.right.value} = ${lastHint.result.value}` })}
             </p>                
 
             <ConfirmDialog
                 open={confirming !== null}
                 message={
-                    confirming?.kind === 'show' ? '¿Volver a poner las pistas?' : `¿Usar una pista? Te restará ${nextCost} ${nextCost === 1 ? 'punto' : 'puntos'}.`
+                    confirming?.kind === 'show' ? t('hint.askShow') : t('hint.ask', { count: nextCost })
                 }
                 detail={dialogDetail()}
-                confirmLabel={confirming?.kind === 'show' ? 'Poner pistas' : 'Usar pista'}
+                confirmLabel={t(confirming?.kind === 'show' ? 'hint.putBack' : 'hint.use')}
                 onConfirm={confirm}
                 onCancel={() => setConfirming(null)}
             />          

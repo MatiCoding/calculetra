@@ -1,77 +1,61 @@
 import { Link } from 'react-router'
+import RichText from '../../i18n/RichText'
+import { useTranslation } from '../../i18n/context/useTranslation'
+import { formatDate } from '../../i18n/format'
 import styles from './PrivacyPage.module.css'
 
+// The day of the last change of these texts. Change it when they change.
+const LAST_UPDATED = '2026-12-29'
+const CONTACT_EMAIL = 'calculetra.game@gmail.com'
+
 function PrivacyPage() {
+    const { t, language } = useTranslation()
+
     return (
         <main className={styles.privacy}>
             <div className={styles.intro}>
-                <p className={styles.badge}>Privacidad</p>
+                <p className={styles.badge}>{t('privacy.badge')}</p>
                 <div className={styles.tiles} aria-hidden="true">
-                    <span className={styles.letterTile}>D</span>
-                    <span className={styles.letterTile}>A</span>
-                    <span className={styles.letterTile}>T</span>
-                    <span className={styles.letterTile}>O</span>
-                    <span className={styles.letterTile}>S</span>
+                    {[...t('privacy.tiles')].map((letter, index) => <span key={index} className={styles.letterTile}>{letter}</span>)}
                 </div>
-                <h1 className={styles.title}>Política de privacidad</h1>
-                <p className={styles.updated}>Última actualización: 19 de diciembre de 2026.</p>
+                <h1 className={styles.title}>{t('privacy.title')}</h1>
+                <p className={styles.updated}>{t('privacy.updated', { date: formatDate(language, LAST_UPDATED) })}</p>
             </div>
 
             <section className={styles.section}>
-                <h2>Qué datos guardamos</h2>
-                <p>
-                    Cuando creas una cuenta guardamos tu correo electrónico.
-                    Si entras con Google o GitHub, ellos nos pasan también tu nombre
-                    y tu foto de perfil.
-                </p>
-                <p>
-                    Con cuenta también guardamos el primer resultado de cada día en Cifras
-                    y en Letras: los puntos, tu mejor número o tu palabra y las pistas que
-                    usaste. El detalle de tus partidas solo puedes verlo tú.
-                </p>
-                <p>
-                    En el ranking salen tu nickname, tu avatar y la suma de tus puntos de cada
-                    mes y de cada año. El ranking lo puede ver cualquiera, también sin cuenta.
-                    Nunca se ven tu correo ni el detalle de tus partidas.
-                </p>                
-                <p>
-                    Si juegas sin cuenta, ese resultado se queda solo en tu navegador, en su
-                    almacenamiento local, y nunca nos llega. Al día siguiente deja de valer.
-                    Si inicias sesión ese mismo día, lo pasamos a tu cuenta y se borra del navegador.
-                </p>                
+                <h2>{t('privacy.dataTitle')}</h2>
+                <p>{t('privacy.dataAccount')}</p>
+                <p>{t('privacy.dataResults')}</p>
+                <p>{t('privacy.dataRanking')}</p>
+                <p>{t('privacy.dataBrowser')}</p>
+                <p>{t('privacy.dataLanguage')}</p>                
             </section>
 
             <section className={styles.section}>
-                <h2>Para qué los usamos</h2>
-                <p>
-                    Solo para que puedas iniciar sesión y guardar tus partidas.
-                    No mostramos anuncios, no vendemos tus datos y no te rastreamos.
-                </p>
+                <h2>{t('privacy.useTitle')}</h2>
+                <p>{t('privacy.useText')}</p>
             </section>
 
             <section className={styles.section}>
-                <h2>Quién los trata</h2>
+                <h2>{t('privacy.whoTitle')}</h2>
+                <p>{t('privacy.whoText')}</p>
+            </section>
+
+            <section className={styles.section}>
+                <h2>{t('privacy.deleteTitle')}</h2>
                 <p>
-                    Tus datos se guardan en Supabase, que nos da la base de datos y el
-                    inicio de sesión. La web está alojada en Cloudflare. No los compartimos
-                    con nadie más.
+                    <RichText
+                        id="privacy.deleteText"
+                        values={{ button: t('account.delete') }}
+                        nodes={{ link: <Link to="/account">{t('account.title')}</Link> }}
+                    />
                 </p>
             </section>
 
             <section className={styles.section}>
-                <h2>Cómo borrar tus datos</h2>
+                <h2>{t('privacy.contactTitle')}</h2>
                 <p>
-                    Puedes borrar tu cuenta cuando quieras desde{' '}
-                    <Link to="/account">Mi cuenta</Link>, con el botón "Eliminar cuenta".
-                    Se borran tu cuenta y todos sus datos, también tus resultados.
-                </p>
-            </section>
-
-            <section className={styles.section}>
-                <h2>Contacto</h2>
-                <p>
-                    Si tienes cualquier duda sobre tus datos, escríbeme a{' '}
-                    <a href="mailto:calculetra.game@gmail.com">calculetra.game@gmail.com</a>.
+                    <RichText id="privacy.contactText" nodes={{ email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> }} />
                 </p>
             </section>
         </main>

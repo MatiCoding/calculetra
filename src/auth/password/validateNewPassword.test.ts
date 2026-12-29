@@ -12,17 +12,17 @@ describe('validateNewPassword', () => {
     const short = 'a'.repeat(MIN_PASSWORD_LENGTH - 1)
 
     expect(validateNewPassword(short, short)).toBe(
-      `La contraseña debe tener al menos ${MIN_PASSWORD_LENGTH} caracteres.`,
+      'error.passwordTooShort',
     )
   })
 
   it('rejects passwords that do not match', () => {
-    expect(validateNewPassword(PASSWORD, PASSWORD + 'b')).toBe('Las contraseñas no coinciden.')
+    expect(validateNewPassword(PASSWORD, PASSWORD + 'b')).toBe('error.passwordsDoNotMatch')
   })
 
   it('reports the length before the mismatch', () => {
     expect(validateNewPassword('a', 'b')).toBe(
-      `La contraseña debe tener al menos ${MIN_PASSWORD_LENGTH} caracteres.`,
+      'error.passwordTooShort',
     )
   })
 })

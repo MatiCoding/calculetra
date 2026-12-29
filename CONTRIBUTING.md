@@ -102,7 +102,7 @@ A version without a suffix is a normal release and is marked as *Latest* on GitH
    [0.2.0]: https://github.com/MatiCoding/calculetra/compare/v0.1.0...v0.2.0
    ```
 
-3. In `src/config/releaseNotes.ts`, add the new version at the top of `RELEASE_NOTES`, with its date and a short summary of the changes in Spanish. It is what players see when they press the version in the footer. A test fails if the version in `package.json` has no notes.
+3. In `src/config/releaseNotes.ts`, add the new version at the top of `RELEASE_NOTES`, with its date and a short summary of the changes, each line in Spanish and in English (`{ es: '…', en: '…' }`). It is what players see when they press the version in the footer. A test fails if the version in `package.json` has no notes.
 
 4. Commit these files as `chore: release v0.2.0`, push and open a pull request from `developer` to `main` titled `Release v0.2.0`. Merge it when CI is green.
 
@@ -169,6 +169,40 @@ If any of them fails, CI will fail too. See [Available scripts](README.md#availa
 - **New components** go in their own folder, `src/components/Name/`, with `Name.tsx`, a test in `Name.test.tsx` and its styles in a CSS Module, `Name.module.css`.
 - Tests use [Vitest](https://vitest.dev), and components are tested with [Testing Library](https://testing-library.com).
 - For testing, accessibility and styling details, see [Cross-cutting concepts](docs/architecture.md#8-cross-cutting-concepts) in the architecture document.
+
+## Texts and languages
+
+The app is in Spanish and English. Every text the player sees is in [`src/i18n/texts/`](src/i18n/texts/), one file for each language, and never in a component. That includes buttons, errors, titles and the names for screen readers (`aria-label`). The only exception is the notes of each version, which are in `src/config/releaseNotes.ts`, also in both languages. The reasons are in [ADR 0015](docs/decisions/0015-translations.md).
+
+**To change a text**, find it in `es.ts` and change it there and in `en.ts`, under the same key.
+
+**To add a text:**
+
+1. Add its key to `es.ts`, in the group of its page, and to `en.ts`. If you forget one, TypeScript does not compile.
+
+   ```ts
+   'home.challenge': 'Reto nº {number}',
+   ```
+
+2. Use it in the component:
+
+   ```tsx
+   const { t } = useTranslation();
+   // ...
+   <p>{t('home.challenge', { number: 74 })}</p>
+   ```
+
+Some texts need a bit more:
+
+- **A value inside the text** goes in a gap, `{number}`.
+- **A text that changes with a number** has one form for each case, and `t()` chooses it with `count`: `{ one: '{count} punto', other: '{count} puntos' }`.
+- **A link or a bold word inside the text** goes in a gap too, and the component uses `RichText` instead of `t()`.
+- **Dates and decimals** are written with the functions of `src/i18n/format.ts`.
+- **Functions that return an error** return its key (the type `TextKey`), and the component translates it.
+
+Tests are in Spanish. To test a component in English, wrap it in `InEnglish` from `src/test/inEnglish.tsx`. `src/AppEnglish.test.tsx` opens the pages in English and fails if it finds a Spanish text.
+
+**To add a language**, add it to `src/i18n/languages.ts` and follow the errors of TypeScript: its texts, its letters for Letras (`LETTER_BAGS`) and its notes of each version. Then add its flag to `LanguageMenu`, its word list to `scripts/build-words.js` and its texts to the [email templates](#2-templates).
 
 ## Working without Supabase keys
 
@@ -258,11 +292,11 @@ In **Authentication → Emails → Templates**, for each template set the subjec
 
 | Template | Subject | File |
 | --- | --- | --- |
-| Confirm signup | Confirma tu cuenta de Calculetra | `confirmation.html` |
-| Reset password | Restablece tu contraseña de Calculetra | `recovery.html` |
-| Change email address | Confirma tu nuevo correo en Calculetra | `email_change.html` |
+| Confirm signup | `{{ if eq .Data.lang "en" }}Confirm your Calculetra account{{ else }}Confirma tu cuenta de Calculetra{{ end }}` | `confirmation.html` |
+| Reset password | `{{ if eq .Data.lang "en" }}Reset your Calculetra password{{ else }}Restablece tu contraseña de Calculetra{{ end }}` | `recovery.html` |
+| Change email address | `{{ if eq .Data.lang "en" }}Confirm your new email in Calculetra{{ else }}Confirma tu nuevo correo en Calculetra{{ end }}` | `email_change.html` |
 
-The templates use Supabase's variables: `{{ .ConfirmationURL }}` (the link), `{{ .Email }}` and, in the change email template, `{{ .NewEmail }}`. Email clients ignore most CSS, so keep the layout in tables with inline styles and the title as text, not as an image.
+The templates use Supabase's variables: `{{ .ConfirmationURL }}` (the link), `{{ .Email }}` and, in the change email template, `{{ .NewEmail }}`. Every text is in Spanish and in English, chosen with `{{ if eq .Data.lang "en" }}`: `lang` is the language that the app saves in the account, and without it the email is in Spanish. Email clients ignore most CSS, so keep the layout in tables with inline styles and the title as text, not as an image.
 
 ### 3. Links
 

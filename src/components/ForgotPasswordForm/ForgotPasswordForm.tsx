@@ -2,21 +2,24 @@ import { useState, type SubmitEvent } from 'react';
 import { Link } from 'react-router';
 import { useAuth } from '../../auth/context/useAuth';
 import { getResetPasswordErrorMessage } from '../../auth/password/passwordErrors';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import type { TextKey } from '../../i18n/texts/types';
 
 import styles from '../AuthForm.module.css';
 
 function ForgotPasswordForm() {
+    const { t } = useTranslation();
     const { resetPassword } = useAuth();
 
     const [email, setEmail] = useState('');
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<TextKey | null>(null);
     const [submitting, setSubmitting] = useState(false);
     const [sent, setSent] = useState(false);
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         if (email.trim() === '') {
-            setError('Introduce tu email.');
+            setError('error.noEmail');
             return;
         }
         setError(null);
@@ -42,20 +45,20 @@ function ForgotPasswordForm() {
     if (sent) {
         return (
             <>
-                <h2>Revisa tu correo</h2>
+                <h2>{t('auth.checkInbox')}</h2>
                 <p role="status">
-                    Si existe una cuenta con {email.trim()}, te llegará un enlace para elegir una contraseña nueva.
+                    {t('password.linkSent', { email: email.trim() })}
                 </p>
-                <p><Link to="/login">Volver a iniciar sesión</Link></p>
+                <p><Link to="/login">{t('password.backToLogIn')}</Link></p>
             </>
         );
     }
 
     return (
         <>
-            <h2>Recuperar contraseña</h2>
+            <h2>{t('password.forgotTitle')}</h2>
             <form onSubmit={handleSubmit} className={styles.form}>
-                <label htmlFor="forgot-email">Email</label>
+                <label htmlFor="forgot-email">{t('auth.email')}</label>
                 <input
                     id="forgot-email"
                     type="email"
@@ -64,10 +67,10 @@ function ForgotPasswordForm() {
                     autoComplete="email"
                 />
 
-                {error && <p role="alert" className={styles.error}>{error}</p>}
-                <button type="submit" disabled={submitting}>Enviar enlace</button>
+                {error && <p role="alert" className={styles.error}>{t(error)}</p>}
+                <button type="submit" disabled={submitting}>{t('password.sendLink')}</button>
             </form>
-            <p><Link to="/login">Volver a iniciar sesión</Link></p>
+            <p><Link to="/login">{t('password.backToLogIn')}</Link></p>
         </>
     );
 }

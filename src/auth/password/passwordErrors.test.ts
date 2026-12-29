@@ -2,7 +2,7 @@ import { AuthApiError, AuthRetryableFetchError, AuthWeakPasswordError } from '@s
 import { describe, expect, it } from 'vitest'
 import { getNewPasswordErrorMessage, getResetPasswordErrorMessage } from './passwordErrors'
 
-const NETWORK_MESSAGE = 'No se ha podido conectar. Revisa tu conexión a internet y vuelve a probar.'
+const NETWORK_MESSAGE = 'error.network'
 
 describe('getResetPasswordErrorMessage', () => {
   it('explains a network error', () => {
@@ -23,19 +23,19 @@ describe('getNewPasswordErrorMessage', () => {
   it('explains a weak password', () => {
     const error = new AuthWeakPasswordError('Password is too weak', 422, ['length'])
 
-    expect(getNewPasswordErrorMessage(error)).toBe('La contraseña es demasiado débil. Elige una más segura.')
+    expect(getNewPasswordErrorMessage(error)).toBe('error.weakPassword')
   })
 
   it('explains that the password is the same as before', () => {
     const error = new AuthApiError('New password should be different', 422, 'same_password')
 
-    expect(getNewPasswordErrorMessage(error)).toBe('La nueva contraseña tiene que ser distinta de la actual.')
+    expect(getNewPasswordErrorMessage(error)).toBe('error.samePassword')
   })
 
   it('explains that the current password is wrong', () => {
     const error = new AuthApiError('Current password required when setting new password.', 400, 'current_password_invalid')
 
-    expect(getNewPasswordErrorMessage(error)).toBe('La contraseña actual no es correcta.')
+    expect(getNewPasswordErrorMessage(error)).toBe('error.wrongCurrentPassword')
   })
 
   it('explains a network error', () => {
@@ -48,7 +48,7 @@ describe('getNewPasswordErrorMessage', () => {
     ['something that is not an error', 'boom'],
   ])('uses the generic message for %s', (_name, error) => {
     expect(getNewPasswordErrorMessage(error)).toBe(
-      'Algo ha ido mal al guardar la contraseña. Vuelve a probar más tarde.',
+      'error.newPassword',
     )
   })
 })

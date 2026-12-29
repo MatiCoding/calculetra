@@ -164,7 +164,7 @@ describe('DeleteAccountForm', () => {
         confirm();
 
         expect((await screen.findByText(/Inicio:/)).textContent).toBe(
-            'Inicio: Tu cuenta se ha eliminado. Puedes seguir jugando sin cuenta.',
+            'Inicio: account.deleted',
         );
     });
 

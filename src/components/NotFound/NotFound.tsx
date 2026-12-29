@@ -1,4 +1,7 @@
 import {Link, useLocation, useNavigate} from 'react-router'
+import LanguageMenu from '../LanguageMenu/LanguageMenu'
+import RichText from '../../i18n/RichText'
+import { useTranslation } from '../../i18n/context/useTranslation'
 import styles from './NotFound.module.css'
 
 type BackgroundTile = {
@@ -17,6 +20,7 @@ const BACKGROUND_TILES: BackgroundTile[] = [
 ]
 
 function NotFound() {
+    const { t } = useTranslation()
     const {pathname, key} = useLocation()
     const navigate = useNavigate()
 
@@ -33,32 +37,32 @@ function NotFound() {
                 </span>
             ))}
 
-
+            <div className={styles.language}><LanguageMenu /></div>
             <div className={styles.content}>
-                <title>Página no encontrada - Calculetra</title>
+                <title>{t('notFound.pageTitle')}</title>
                 <meta name="robots" content="noindex" />
 
-                <p className={styles.badge}>Error 404</p>
+                <p className={styles.badge}>{t('notFound.error')}</p>
                 <div className={styles.tiles} aria-hidden="true">
                     <span className={styles.letterTile}>4</span>
                     <span className={styles.numberTile}>0</span>
                     <span className={`${styles.letterTile} ${styles.tilted}`}>4</span>  
                 </div>
 
-                <h2  className={styles.title}>Esta página no existe</h2>
+                <h2  className={styles.title}>{t('notFound.title')}</h2>
                 <p className={styles.equation}>
                     <span>100 × 4 + 4 = 404</span>
-                    <span>cuenta exacta, pero sin página</span>
+                    <span>{t('notFound.joke')}</span>
                 </p>
 
                 <p className={styles.text}>
-                    La ruta <code>{pathname}</code> no lleva a ningún sitio. Puede que el enlace esté mal escrito o que la página se haya movido.
+                    <RichText id="notFound.text" nodes={{ path: <code>{pathname}</code> }} />
                 </p>
 
                 <div className={styles.actions}>
-                    <Link to="/cifras" className={styles.primary}>Ir al reto de hoy</Link>
+                    <Link to="/cifras" className={styles.primary}>{t('notFound.play')}</Link>
                     {key !== 'default' && (
-                        <button type="button" className={styles.secondary} onClick={() => navigate(-1)}>Volver atrás</button>
+                        <button type="button" className={styles.secondary} onClick={() => navigate(-1)}>{t('notFound.back')}</button>
                     )}
                 </div>
             </div>

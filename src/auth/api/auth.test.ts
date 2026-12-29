@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { getCurrentUser, logIn, onAuthChange, signUp, logOut, resetPassword, updatePassword, changeEmail, deleteAccount, logInWithProvider } from './auth'
+import { getCurrentUser, logIn, onAuthChange, signUp, logOut, resetPassword, updatePassword, changeEmail, saveAccountLanguage, deleteAccount, logInWithProvider } from './auth'
 import { supabase } from './supabaseClient'
 import { AuthSessionMissingError } from '@supabase/supabase-js'
 
@@ -22,7 +22,7 @@ vi.mock('./supabaseClient', () => ({
 }))
 
 const supabaseUser = { id: '1', email: 'a@b.com', app_metadata: {}, created_at: '2026-10-01T09:30:00Z' }
-const authUser = { id: '1', email: 'a@b.com', hasPassword: false, providers: [], createdAt: '2026-10-01T09:30:00Z' }
+const authUser = { id: '1', email: 'a@b.com', hasPassword: false, providers: [], createdAt: '2026-10-01T09:30:00Z', language: null }
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -44,7 +44,7 @@ describe('signUp', () => {
       error: null,
     } as never)
 
-    await expect(signUp('a@b.com', 'secret123')).resolves.toEqual(authUser)
+    await expect(signUp('a@b.com', 'secret123', 'es')).resolves.toEqual(authUser)
   })
 
   it('asks Supabase for a confirmation email that opens the home page of this site', async () => {
@@ -53,13 +53,24 @@ describe('signUp', () => {
       error: null,
     } as never)
 
-    await signUp('a@b.com', 'secret123')
+    await signUp('a@b.com', 'secret123', 'es')
 
     expect(supabase.auth.signUp).toHaveBeenCalledWith({
       email: 'a@b.com',
       password: 'secret123',
-      options: { emailRedirectTo: 'https://calculetra.test/' },
+      options: { emailRedirectTo: 'https://calculetra.test/', data: { lang: 'es' } },
     })
+  })
+
+  it('saves the language in the account, so the email is written in it', async () => {
+    vi.mocked(supabase.auth.signUp).mockResolvedValue({
+      data: { user: supabaseUser, session: null },
+      error: null,
+    } as never)
+
+    await signUp('a@b.com', 'secret123', 'en')
+
+    expect(vi.mocked(supabase.auth.signUp).mock.calls[0][0].options?.data).toEqual({ lang: 'en' })
   })
 
   it('returns null when email confirmation is pending', async () => {
@@ -68,7 +79,7 @@ describe('signUp', () => {
       error: null,
     } as never)
 
-    await expect(signUp('a@b.com', 'secret123')).resolves.toBeNull()
+    await expect(signUp('a@b.com', 'secret123', 'es')).resolves.toBeNull()
   })
 
   it('throws the Supabase error', async () => {
@@ -77,7 +88,7 @@ describe('signUp', () => {
       error: new Error('User already registered'),
     } as never)
 
-    await expect(signUp('a@b.com', 'secret123')).rejects.toThrow('User already registered')
+    await expect(signUp('a@b.com', 'secret123', 'es')).rejects.toThrow('User already registered')
   })
 
   it('throws "user already exists" when the email is already registered', async () => {
@@ -87,7 +98,7 @@ describe('signUp', () => {
       error: null,
     } as never)
 
-    await expect(signUp('a@b.com', 'secret123')).rejects.toMatchObject({
+    await expect(signUp('a@b.com', 'secret123', 'es')).rejects.toMatchObject({
       code: 'user_already_exists',
     })
   })
@@ -176,6 +187,26 @@ describe('getCurrentUser', () => {
     } as never)
 
     await expect(getCurrentUser()).resolves.toMatchObject({ createdAt: '2026-10-01T09:30:00Z' })
+  })
+})
+
+describe('language of the user', () => {
+  it('returns the language saved in the account', async () => {
+    vi.mocked(supabase.auth.getUser).mockResolvedValue({
+      data: { user: { ...supabaseUser, user_metadata: { lang: 'en' } } },
+      error: null,
+    } as never)
+
+    expect((await getCurrentUser())?.language).toBe('en')
+  })
+
+  it('is null when it was never saved', async () => {
+    vi.mocked(supabase.auth.getUser).mockResolvedValue({
+      data: { user: { ...supabaseUser, user_metadata: { name: 'Ana' } } },
+      error: null,
+    } as never)
+
+    expect((await getCurrentUser())?.language).toBeNull()
   })
 })
 
@@ -349,6 +380,22 @@ describe('changeEmail', () => {
     } as never)
 
     await expect(changeEmail('new@b.com')).rejects.toThrow('Email address already registered')
+  })
+})
+
+describe('saveAccountLanguage', () => {
+  it('saves the language where the email templates read it', async () => {
+    vi.mocked(supabase.auth.updateUser).mockResolvedValue({ data: {}, error: null } as never)
+
+    await saveAccountLanguage('en')
+
+    expect(supabase.auth.updateUser).toHaveBeenCalledWith({ data: { lang: 'en' } })
+  })
+
+  it('throws the Supabase error', async () => {
+    vi.mocked(supabase.auth.updateUser).mockResolvedValue({ data: {}, error: new Error('Network error') } as never)
+
+    await expect(saveAccountLanguage('en')).rejects.toThrow('Network error')
   })
 })
 

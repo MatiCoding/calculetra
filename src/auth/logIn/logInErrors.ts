@@ -1,13 +1,15 @@
 import { isAuthApiError, isAuthRetryableFetchError } from "@supabase/supabase-js";
+import type { TextKey } from "../../i18n/texts/types";
 
-export function getLogInErrorMessage(error: unknown): string {
+// Errors when logging in: the key of the text to show.
+export function getLogInErrorMessage(error: unknown): TextKey {
     if(isAuthApiError(error) && error.code === "invalid_credentials") {
-        return "Correo electrónico o contraseña incorrectos. Vuelve a intentarlo.";
+        return "error.wrongLogIn";
     } else if (isAuthApiError(error) && error.code === "email_not_confirmed") {
-        return "La cuenta existe pero no ha confirmado el email. Revisa tu correo y confirma la cuenta antes de iniciar sesión.";
+        return "error.emailNotConfirmed";
     } else if (isAuthRetryableFetchError(error)){
-        return "Se ha producido un error de red. Revisa tu conexión a internet y vuelve a intentarlo.";
+        return "error.logInNetwork";
     } else {
-        return "Error desconocido. Por favor, inténtalo de nuevo más tarde.";
+        return "error.logIn";
     }
 }

@@ -2,6 +2,8 @@ import { useState, type SubmitEvent } from 'react';
 import { useAuth } from '../../auth/context/useAuth';
 import { getChangeEmailErrorMessage } from '../../auth/email/emailErrors';
 import { validateNewEmail } from '../../auth/email/validateNewEmail';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import type { TextKey } from '../../i18n/texts/types';
 
 import styles from '../AuthForm.module.css';
 import buttons from '../buttons.module.css';
@@ -10,10 +12,11 @@ import buttons from '../buttons.module.css';
 // change here: Supabase sends confirmation links and changes it when they are
 // opened. The header updates by itself then, through onAuthChange.
 function ChangeEmailForm() {
+    const { t } = useTranslation();
     const { user, changeEmail } = useAuth();
 
     const [email, setEmail] = useState('');
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<TextKey | null>(null);
     const [submitting, setSubmitting] = useState(false);
     const [sent, setSent] = useState(false);
 
@@ -41,7 +44,7 @@ function ChangeEmailForm() {
 
     return (
         <form onSubmit={handleSubmit} className={styles.form}>
-            <label htmlFor="new-email">Correo nuevo</label>
+            <label htmlFor="new-email">{t('account.newEmail')}</label>
             <input
                 id="new-email"
                 type="email"
@@ -50,16 +53,13 @@ function ChangeEmailForm() {
                 autoComplete="email"
             />
 
-            {error && <p role="alert" className={styles.error}>{error}</p>}
+            {error && <p role="alert" className={styles.error}>{t(error)}</p>}
             {/* With "Secure email change" on, Supabase asks to confirm from
                 both addresses, and the change only happens after both. */}
             {sent && (
-                <p role="status">
-                    Te hemos enviado un enlace para confirmar el cambio a tu correo nuevo y otro a tu correo actual.
-                    El correo cambiará cuando abras los dos enlaces.
-                </p>
+                <p role="status">{t('account.emailSent')}</p>
             )}
-            <button type="submit" disabled={submitting} className={buttons.primary}>Cambiar correo</button>
+            <button type="submit" disabled={submitting} className={buttons.primary}>{t('account.changeEmail')}</button>
         </form>
     );
 }

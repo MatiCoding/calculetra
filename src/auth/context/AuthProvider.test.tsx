@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { getCurrentUser, onAuthChange, logInWithProvider, type AuthUser } from '../api/auth'
+import { getCurrentUser, onAuthChange, logInWithProvider, saveAccountLanguage, type AuthUser } from '../api/auth'
 import { AuthProvider } from './AuthProvider'
 import { useAuth } from './useAuth'
 import { fakeUser } from '../../test/fakeUser'
@@ -15,6 +15,7 @@ vi.mock('../api/auth', () => ({
   resetPassword: vi.fn(),
   updatePassword: vi.fn(),
   changeEmail: vi.fn(),
+  saveAccountLanguage: vi.fn(async () => {}),
   deleteAccount: vi.fn(),
   logInWithProvider: vi.fn(),
 }))
@@ -53,6 +54,14 @@ describe('AuthProvider', () => {
     render(<AuthProvider><ShowUser /></AuthProvider>)
 
     expect(await screen.findByText('userT@example.com')).toBeTruthy()
+  })
+
+  it('saves the language of the app in the accounts that do not have one', async () => {
+    vi.mocked(getCurrentUser).mockResolvedValue(fakeUser({ language: null }))
+
+    render(<AuthProvider><ShowUser /></AuthProvider>)
+
+    await waitFor(() => expect(saveAccountLanguage).toHaveBeenCalledWith('es'))
   })
 
   it('updates the user when onAuthChange reports a login or logout', async () => {

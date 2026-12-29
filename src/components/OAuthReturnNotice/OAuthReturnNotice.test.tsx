@@ -47,7 +47,7 @@ describe('OAuthReturnNotice', () => {
 
         await waitFor(() => expect(screen.getByTestId('url').textContent).toBe('/'));
         expect(screen.getByTestId('notice').textContent).toBe(
-            'No se ha podido iniciar sesión con tu cuenta externa. Inténtalo de nuevo o entra con tu email.',
+            'error.socialReturn',
         );
     });
 });

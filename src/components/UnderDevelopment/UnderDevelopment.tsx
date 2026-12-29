@@ -1,13 +1,16 @@
+import { useTranslation } from '../../i18n/context/useTranslation';
 import styles from './UnderDevelopment.module.css';
 
 const NUMBER_TILES = [100, 75, 50, 25, 8, 3];
 const LETTER_TILES = ['C', 'A', 'L', 'C', 'U', 'L', 'E', 'T', 'R', 'A'];
 
 function UnderConstruction() {
+    const { t } = useTranslation();
+
     return (
         <main className={styles.page}>
             <section className={styles.card}>
-                <p className={styles.badge}>🚧 En construcción</p>
+                <p className={styles.badge}>🚧 {t('construction.badge')}</p>
 
                 <h1 className={styles.title} aria-label="Calculetra">
                     {LETTER_TILES.map((letter, index) => (
@@ -35,10 +38,10 @@ function UnderConstruction() {
                 </ul>
 
                 <p className={styles.subtitle}>
-                    Estamos preparando el reto diario de cifras y letras.
+                    {t('construction.title')}
                 </p>
                 <p className={styles.text}>
-                    Cada día, un nuevo desafío igual para todos. Vuelve pronto para jugar.
+                    {t('construction.text')}
                 </p>
 
                 <a
@@ -47,7 +50,7 @@ function UnderConstruction() {
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Sigue el desarrollo en GitHub
+                    {t('construction.link')}
                 </a>
             </section>
         </main>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type AccountIconName = 'summary' | 'profile' | 'password' | 'email' | 'delete' | 'logout'
+export type AccountIconName = 'summary' | 'profile' | 'password' | 'email' | 'delete' | 'logout' | 'check'
 
 // The inside of each 24×24 icon. They are drawn with lines, so they take the color of the text (currentColor) like the rest of the tab.
 const SHAPES: Record<AccountIconName, ReactNode> = {
@@ -38,7 +38,10 @@ const SHAPES: Record<AccountIconName, ReactNode> = {
     delete: <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" />,
     
     // A door with an arrow going out.
-    logout: <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11" />,    
+    logout: <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11" />,
+    
+    // The option that is chosen in a menu.
+    check: <path d="M5 13l4 4L19 7" />,        
 }
 
 function AccountIcon({ name }: { name: AccountIconName }) {

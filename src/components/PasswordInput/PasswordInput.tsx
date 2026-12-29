@@ -1,9 +1,11 @@
 import { useState, type ComponentProps } from 'react'
+import { useTranslation } from '../../i18n/context/useTranslation'
 import styles from './PasswordInput.module.css'
 
 type PasswordInputProps = Omit<ComponentProps<'input'>, 'type'>
 
 function PasswordInput(props: PasswordInputProps){
+    const { t } = useTranslation()
     const[visible, setVisible] = useState(false)
 
     return (
@@ -12,7 +14,7 @@ function PasswordInput(props: PasswordInputProps){
             <button 
                 type="button" 
                 className={styles.toggle} 
-                aria-label={visible? "Ocultar contraseña": "Mostrar contraseña"}
+                aria-label={t(visible ? 'auth.hidePassword' : 'auth.showPassword')}
                 onClick={() => setVisible(!visible)}
             >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
