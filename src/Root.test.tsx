@@ -45,6 +45,12 @@ vi.mock('./results/api/ranking', () => ({
 // The home page asks the screen width, and jsdom has no matchMedia.
 beforeAll(() => fakeMatchMedia(false));
 
+// The first import of the app is slow, above all when all the tests run at the same time.
+// It is done here, with more time, so it does not use up the 5 seconds of the first test.
+beforeAll(async () => {
+  await import('./Root');
+}, 30_000);
+
 async function renderRoot(flag: string | undefined) {
   vi.stubEnv('VITE_UNDER_CONSTRUCTION', flag);
   vi.resetModules();
