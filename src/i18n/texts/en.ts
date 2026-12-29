@@ -133,6 +133,7 @@ export const en: Texts = {
     'letras.hintErases': 'What you have written will be deleted.',
     'letras.loading': 'Loading dictionary...',
     'letras.loadFailed': 'The dictionary could not be loaded. Reload the page to play.',
+    'letras.onlySpanishCounts': 'Letras only counts in Spanish. In the other languages it is for practice, so it is not saved.',    
 
     // Log in and sign up. The two words of the tiles have the same number of letters.
     'auth.logInWord': 'ENTER',

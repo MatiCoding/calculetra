@@ -1,5 +1,4 @@
 import { useEffect, useReducer, useState, useMemo, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { getDailyLetters } from '../../domain/letras/challengeLetras';
 import { loadDictionary } from '../../domain/letras/dictionaryLetras';
 import { gameReducer, getWord, initialState, isPicked, getSlots, usesAllHints } from '../../domain/letras/gameLetras';
 import { canSubmit } from '../../domain/letras/wordLetras';
@@ -11,6 +10,9 @@ import { MAGNET_GAP_MS, magnetTime } from '../magnet';
 import type { DailyResult } from '../../results/storedResult';
 import RichText from '../../i18n/RichText';
 import { useTranslation } from '../../i18n/context/useTranslation';
+import { getAlphabet, getDailyLetters } from '../../domain/letras/challengeLetras';
+import type { Language } from '../../i18n/languages';
+import OnlySpanishCounts from '../Practice/OnlySpanishCounts';
 import NextChallenge from '../NextChallenge/NextChallenge';
 import PracticeChip from '../Practice/PracticeChip';
 import CountedResult from '../Practice/CountedResult';
@@ -25,7 +27,13 @@ const HOP_END = 700;    // Extra time after the last hop before the result appea
 // The day's letters spin like slot-machine reels: all start together and stop left to right.
 const SPIN_BASE = 650;  // How long the first reel spins, in ms.
 const SPIN_STEP = 190;  // How much longer each next reel spins, in ms.
-const REEL_ALPHABET = 'ABCDEFGHIJLMNÑOPQRSTUVXYZ';  // Same letters as the Letter's bag (no K and W).
+
+function createReel(letter: string, index: number, language: Language): Array<string> {
+    const length = 9 + index * 5;
+    const alphabet = getAlphabet(language);
+    const random = Array.from({length}, () => alphabet[Math.floor(Math.random()*alphabet.length)]);
+    return [...random, letter];
+}
 
 type BoardStatus = 'playing' | 'valid' | 'full' | 'invalid';
 
@@ -48,13 +56,6 @@ function spinTime(index: number): number {
     return SPIN_BASE + index * SPIN_STEP;
 }
 
-// The letters that pass through a key while it spins: random ones, and the real one at the end.
-function createReel(letter: string, index: number): Array<string> {
-    const length = 9 + index * 5;
-    const random = Array.from({length}, () => REEL_ALPHABET[Math.floor(Math.random()*REEL_ALPHABET.length)]);
-    return [...random, letter];
-}
-
 // Gives the CSS the length of the reel (--n) and how long it spins (--t).
 function reelStyle(reel: Array<string>, index: number) : CSSProperties {
     return {'--n': reel.length, '--t': `${spinTime(index)}ms`} as CSSProperties;
@@ -65,7 +66,8 @@ function reelStyle(reel: Array<string>, index: number) : CSSProperties {
 const INTRO_MS = magnetTime(SLOTS);
 
 type Props = {
-    loadWords?: () => Promise<Set<string>>;
+    loadWords?: (language: Language) => Promise<Set<string>>;
+    onlyPractice?: boolean;  // The game never counts, like in the languages without a ranking.
     intro?: boolean;
     leaving?: boolean; // Exit to the home page: the circles grow out of the keys, and then onLeft is called.
     onLeft?: () => void;
@@ -74,8 +76,8 @@ type Props = {
     afterResult?: ReactNode;  // Shown under the result when the word is sent, like the link to the ranking.              
 };
 
-function LettersGame({ loadWords = loadDictionary, intro = false, leaving = false, onLeft, onFinish, saved = null, afterResult }: Props) {
-    const { t } = useTranslation();
+function LettersGame({ loadWords = loadDictionary, intro = false, leaving = false, onLeft, onFinish, saved = null, onlyPractice = false, afterResult }: Props) {
+    const { t, language } = useTranslation();
     const [playingIntro, setPlayingIntro] = useState(intro);
 
     // When the entrance ends, the circles are removed.
@@ -94,7 +96,7 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
 
     // The day is fixed when the game opens, so the letters and the hints are from the same day.
     const [today] = useState(() => new Date());
-    const [dailyLetters] = useState(() => getDailyLetters(today));
+    const [dailyLetters] = useState(() => getDailyLetters(today, language));   // The page opens another game when the language changes, so the letters are always from this language.
     const [state, dispatch] = useReducer(gameReducer, dailyLetters, initialState);
     const [dictionary, setDictionary] = useState<Set<string> | null>(null);
     const [loadFailed, setLoadFailed] = useState(false);
@@ -110,7 +112,7 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
         [longestWord, today],
     )
 
-    const[reels, setReels] = useState(() => state.tiles.map((tile, index) => createReel(tile.letter, index)));
+    const[reels, setReels] = useState(() => state.tiles.map((tile, index) => createReel(tile.letter, index, language)));
     const [landed, setLanded] = useState(() => (prefersReducedMotion() ? state.tiles.length : 0));  // How many keys have stopped spinning. They stop from left to right.
     const spinning = landed < state.tiles.length;
 
@@ -125,7 +127,7 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
 
     useEffect(() => {
         let ignore = false;
-        loadWords()
+        loadWords(language)
             .then((words) => {
                 if (!ignore) setDictionary(words);
             })
@@ -135,7 +137,7 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
         return () => {
             ignore = true;
         };
-    }, [loadWords]);
+    }, [loadWords, language]);
 
     // Physical keyboard:.
     useEffect(() => {
@@ -177,7 +179,8 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
     // A game is practice if today's result was already saved when it started.
     // The first game of the day keeps counting after it saves its own result.
     const [practice, setPractice] = useState(saved !== null);
-    const counted = practice ? saved : null;    
+    const counted = practice ? saved : null;
+    const isPractice = onlyPractice || counted !== null;        
 
     // Shows the result sectoin once the tiles have finished hopping.
     useEffect(() => {
@@ -238,7 +241,7 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
         setRevealed(false);
         setPoints(0);
         setLanded(prefersReducedMotion() ? state.tiles.length: 0);
-        setReels(state.tiles.map((tile, index) => createReel(tile.letter, index)));
+        setReels(state.tiles.map((tile, index) => createReel(tile.letter, index, language)));
     }
 
     // Puts the next letter of the longest word in its slot.
@@ -266,7 +269,7 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
 
     return (
         <div className={`${styles.container} ${playingIntro ? styles.intro : ''} ${leaving ? styles.leaving : ''}`} inert={leaving}>
-            {counted !== null && <PracticeChip />}            
+            {isPractice && <PracticeChip />}            
             <h2 className={styles.title}>{t('letras.title')}</h2>
 
             <output aria-label={t('letras.yourWord')} data-status={status} className={styles.board}>
@@ -386,16 +389,17 @@ function LettersGame({ loadWords = loadDictionary, intro = false, leaving = fals
             {result !== null && revealed && (
                 <section aria-label={t('game.result')} className={styles.result}>
                     <p className={styles.resultHead} data-valid={result.isValid}>
-                        {t(counted !== null ? 'game.practice' : !result.isValid ? 'letras.notInDictionary' : result.word.length === SLOTS ? 'letras.allNine' : 'letras.valid')}
+                        {t(isPractice ? 'game.practice' : !result.isValid ? 'letras.notInDictionary' : result.word.length === SLOTS ? 'letras.allNine' : 'letras.valid')}
                     </p>
-                    <p className={styles.score} data-valid={result.isValid} data-practice={counted !== null}>{result.score}</p>
+                    <p className={styles.score} data-valid={result.isValid} data-practice={isPractice}>{result.score}</p>
                     <p className={styles.resultWord}>
                         <RichText id="game.pointsWith" values={{ count: result.score }} nodes={{ word: <b>{result.word}</b> }} />
                     </p>
                     {result.hintPenalty > 0 && (
                         <p className={styles.penalty}>{t('letras.forHints', { points: result.hintPenalty })}</p>
                     )}
-                    {counted !== null && <CountedResult game="letras" result={counted} />}                    
+                    {counted !== null && <CountedResult game="letras" result={counted} />}
+                    {onlyPractice && <OnlySpanishCounts />}                                        
                     <button onClick={playAgain} className={styles.primary}>
                         {t('game.playAgain')}
                     </button>

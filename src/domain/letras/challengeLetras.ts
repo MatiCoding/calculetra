@@ -23,6 +23,12 @@ export const LETTER_BAGS: Record<Language, { vowels: Bag; consonants: Bag }> = {
     },
 };
 
+// Every letter that can come out in a language.
+export function getAlphabet(language: Language): Array<string> {
+    const { vowels, consonants } = LETTER_BAGS[language];
+    return [...Object.keys(vowels), ...Object.keys(consonants)];
+}
+
 export const LETTERS_PER_CHALLENGE = 9;
 const MIN_VOWELS = 3;
 const MAX_VOWELS = 5;

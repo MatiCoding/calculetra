@@ -135,6 +135,7 @@ export const es = {
     'letras.hintErases': 'Se borrará lo que has escrito.',
     'letras.loading': 'Cargando diccionario...',
     'letras.loadFailed': 'No se ha podido cargar el diccionario. Recarga la página para jugar.',
+    'letras.onlySpanishCounts': 'Letras solo cuenta en español. En los demás idiomas es de práctica, así que no se guarda.',    
 
     // Log in and sign up. The two words of the tiles have the same number of letters.
     'auth.logInWord': 'ENTRA',
