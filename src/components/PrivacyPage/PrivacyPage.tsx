@@ -5,7 +5,7 @@ import { formatDate } from '../../i18n/format'
 import styles from './PrivacyPage.module.css'
 
 // The day of the last change of these texts. Change it when they change.
-const LAST_UPDATED = '2026-12-19'
+const LAST_UPDATED = '2026-12-29'
 const CONTACT_EMAIL = 'calculetra.game@gmail.com'
 
 function PrivacyPage() {
@@ -28,6 +28,7 @@ function PrivacyPage() {
                 <p>{t('privacy.dataResults')}</p>
                 <p>{t('privacy.dataRanking')}</p>
                 <p>{t('privacy.dataBrowser')}</p>
+                <p>{t('privacy.dataLanguage')}</p>                
             </section>
 
             <section className={styles.section}>

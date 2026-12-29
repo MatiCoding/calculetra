@@ -343,6 +343,7 @@ export const es = {
     'privacy.dataResults': 'Con cuenta también guardamos el primer resultado de cada día en Cifras y en Letras: los puntos, tu mejor número o tu palabra y las pistas que usaste. El detalle de tus partidas solo puedes verlo tú.',
     'privacy.dataRanking': 'En el ranking salen tu nickname, tu avatar y la suma de tus puntos de cada mes y de cada año. El ranking lo puede ver cualquiera, también sin cuenta. Nunca se ven tu correo ni el detalle de tus partidas.',
     'privacy.dataBrowser': 'Si juegas sin cuenta, ese resultado se queda solo en tu navegador, en su almacenamiento local, y nunca nos llega. Al día siguiente deja de valer. Si inicias sesión ese mismo día, lo pasamos a tu cuenta y se borra del navegador.',
+    'privacy.dataLanguage': 'También guardamos en tu navegador el idioma que eliges. Con cuenta lo guardamos además en ella, para escribirte los correos en ese idioma.',    
     'privacy.useTitle': 'Para qué los usamos',
     'privacy.useText': 'Solo para que puedas iniciar sesión y guardar tus partidas. No mostramos anuncios, no vendemos tus datos y no te rastreamos.',
     'privacy.whoTitle': 'Quién los trata',

@@ -8,6 +8,7 @@ export function fakeUser(overrides: Partial<AuthUser> = {}): AuthUser {
         hasPassword: true,
         providers: ['email'],
         createdAt: '2026-10-01T09:30:00Z',
+        language: 'es',        
         ...overrides,
     }
 }

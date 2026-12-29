@@ -14,7 +14,7 @@ import SocialButtons from '../SocialButtons/SocialButtons';
 import  {MIN_PASSWORD_LENGTH} from '../../auth/password/validateNewPassword';
 
 function SignUpForm() {
-    const { t } = useTranslation();
+    const { t, language } = useTranslation();
     const navigate = useNavigate();
     const [checkInbox, setCheckInbox] = useState(false)
 
@@ -37,7 +37,7 @@ function SignUpForm() {
         setSubmitting(true);
 
         try { 
-            const user = await signUp(email.trim(), password) 
+            const user = await signUp(email.trim(), password, language)
             if (user === null){
                 setCheckInbox(true);
             } else {

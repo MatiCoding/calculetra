@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import SignUpForm from './SignUpForm';
 import { MIN_PASSWORD_LENGTH } from '../../auth/password/validateNewPassword';
+import { InEnglish } from '../../test/inEnglish';
 
 // vi.mock is moved to the top of the file before anything else runs, so the
 // fake signUp has to be created with vi.hoisted to exist by then.
@@ -48,14 +49,32 @@ describe('SignUpForm', () => {
 
     afterEach(cleanup);
 
-    it('calls signUp with the trimmed email and the password', async () => {
+    it('calls signUp with the trimmed email, the password and the language', async () => {
         signUp.mockResolvedValue(null);
         renderForm();
 
         fillForm(`  ${EMAIL} `, PASSWORD, PASSWORD);
         submit();
 
-        await waitFor(() => expect(signUp).toHaveBeenCalledWith(EMAIL, PASSWORD));
+        await waitFor(() => expect(signUp).toHaveBeenCalledWith(EMAIL, PASSWORD, 'es'));
+    });
+
+    it('sends the language of the app, so the email is written in it', async () => {
+        signUp.mockResolvedValue(null);
+        render(
+            <InEnglish>
+                <MemoryRouter>
+                    <SignUpForm />
+                </MemoryRouter>
+            </InEnglish>,
+        );
+
+        fireEvent.change(screen.getByLabelText('Email'), { target: { value: EMAIL } });
+        fireEvent.change(screen.getByLabelText('Password'), { target: { value: PASSWORD } });
+        fireEvent.change(screen.getByLabelText('Repeat the password'), { target: { value: PASSWORD } });
+        fireEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+
+        await waitFor(() => expect(signUp).toHaveBeenCalledWith(EMAIL, PASSWORD, 'en'));
     });
 
     it('shows an error and does not call signUp when the passwords do not match', () => {

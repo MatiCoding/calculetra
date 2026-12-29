@@ -341,6 +341,7 @@ export const en: Texts = {
     'privacy.dataResults': 'With an account we also store your first result of each day in Cifras and in Letras: the points, your best number or your word, and the hints you used. Only you can see the details of your games.',
     'privacy.dataRanking': 'The ranking shows your nickname, your avatar and your total points of each month and each year. Anyone can see the ranking, even without an account. It never shows your email or the details of your games.',
     'privacy.dataBrowser': 'If you play without an account, that result stays only in your browser, in its local storage, and never reaches us. The next day it is no longer valid. If you log in that same day, we move it to your account and it is deleted from the browser.',
+    'privacy.dataLanguage': 'We also store in your browser the language you choose. With an account we store it there too, so we can write our emails to you in that language.',    
     'privacy.useTitle': 'What we use it for',
     'privacy.useText': 'Only so you can log in and save your games. We do not show ads, we do not sell your data and we do not track you.',
     'privacy.whoTitle': 'Who processes it',

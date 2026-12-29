@@ -36,6 +36,15 @@ describe('PrivacyPage', () => {
         expect(screen.getByText(/Si juegas sin cuenta/).textContent).toMatch(/navegador/);
     });
 
+    it('says that the language is saved, in the browser and in the account', () => {
+        renderPrivacyPage();
+
+        const paragraph = screen.getByText(/el idioma que eliges/);
+        expect(paragraph.textContent).toMatch(/navegador/);
+        expect(paragraph.textContent).toMatch(/Con cuenta/);
+        expect(paragraph.textContent).toMatch(/correos/);
+    });
+
     it('says what the ranking shows to everyone', () => {
         renderPrivacyPage();
 
@@ -55,7 +64,7 @@ describe('PrivacyPage', () => {
     it('shows the date of the last change', () => {
         renderPrivacyPage();
 
-        expect(screen.getByText('Última actualización: 19 de diciembre de 2026.')).toBeTruthy();
+        expect(screen.getByText('Última actualización: 29 de diciembre de 2026.')).toBeTruthy();
     });
 
     it('says that deleting the account deletes the results too', () => {

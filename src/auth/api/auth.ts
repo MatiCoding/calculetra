@@ -1,4 +1,5 @@
 import type { User } from '@supabase/supabase-js'
+import type { Language } from '../../i18n/languages'
 import { AuthApiError, isAuthSessionMissingError } from '@supabase/supabase-js'
 import { supabase } from './supabaseClient'
 
@@ -10,7 +11,7 @@ export type AuthUser = {
   hasPassword: boolean
   providers: LoginMethod[]  // How the user can log in.
   createdAt: string
-
+  language: string | null   // The one of their emails, or null if it was never saved.
 }
 
 export type OAuthProvider = 'google' | 'github'
@@ -31,6 +32,7 @@ function toAuthUser(user: User): AuthUser {
     // Other providers (phone, ...) are not used in Calculetra.
     providers: providers.filter(isLoginMethod),
     createdAt: user.created_at,
+    language: user.user_metadata?.lang ?? null,
   }
 }
 
@@ -40,13 +42,13 @@ export async function logIn(email: string, password: string): Promise<AuthUser> 
   return toAuthUser(data.user)
 }
 
-// Returns null if the aacount is created but not yet confirmed (email confirmation pending).
-export async function signUp(email: string, password: string): Promise<AuthUser | null> {
+// The email templates read the language as {{ .Data.lang }}.
+export async function signUp(email: string, password: string, language: Language): Promise<AuthUser | null> {
     const {data, error} = await supabase.auth.signUp({
       email,
       password,
       // The current site: localhost with npm run dev, the real domain in production.
-      options: { emailRedirectTo: `${window.location.origin}/` },
+      options: { emailRedirectTo: `${window.location.origin}/`, data: { lang: language } },
     })
     if (error) throw error
     if (data.user !== null && data.user.identities?.length === 0) throw new AuthApiError('Usuario ya registrado', 422, 'user_already_exists')
@@ -82,6 +84,12 @@ export async function changeEmail(email: string) : Promise<void> {
     emailRedirectTo: `${window.location.origin}/account`,
   })
 
+  if (error) throw error
+}
+
+// The language of the emails for the logged-in user. onAuthChange gives the user back with it.
+export async function saveAccountLanguage(language: Language): Promise<void> {
+  const { error } = await supabase.auth.updateUser({ data: { lang: language } })
   if (error) throw error
 }
 
