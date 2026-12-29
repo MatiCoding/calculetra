@@ -7,7 +7,11 @@ export const en: Texts = {
     'header.logIn': 'Log in',
     'header.logInShort': 'Log in',    
     'header.logOut': 'Log out',
+    'header.logOutShort': 'Log out',
     'header.account': 'Your account, {name}',
+    'header.yourAccount': 'Your account',
+    'header.avatarAndAccount': 'Avatar and account',
+    'header.myAccount': 'My account',
 
     //Language menu
     'language.button': 'Language: {name}',
@@ -17,6 +21,14 @@ export const en: Texts = {
     'footer.links': 'Footer links',
     'footer.privacy': 'Privacy',
 
-    // Shared by the games and the stats
+    // What is new in this version
+    'version.title': 'What’s new in v{version}',
+    'version.added': 'New',
+    'version.changed': 'Changed',
+    'version.fixed': 'Fixed',
+    'version.release': 'See the release on GitHub',
+
+    // Shared by several pages
+    'common.close': 'Close',
     'common.points': { one: '{count} point', other: '{count} points' },
 };

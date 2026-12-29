@@ -213,6 +213,14 @@ describe('Header', () => {
                 expect(auth.logOut).toHaveBeenCalledOnce();
             });
 
+            it('says "Salir" on phones, where "Cerrar sesión" does not fit', () => {
+                fakeMatchMedia(true);
+                renderHeader('/account');
+
+                expect(screen.getByRole('button', { name: 'Salir' })).toBeTruthy();
+                expect(screen.queryByRole('button', { name: 'Cerrar sesión' })).toBeNull();
+            });
+
             it('does the same in any tab of the page', () => {
                 renderHeader('/account?tab=perfil');
 

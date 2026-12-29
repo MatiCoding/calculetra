@@ -23,7 +23,7 @@ function Header() {
 
     return (
         <header className={onPrivacyPage ? styles.plainHeader : styles.header}>
-            <Link to="/" className={styles.logo} aria-label="Calculetra, inicio">
+            <Link to="/" className={styles.logo} aria-label={t('header.home')}>
                 <img src={logo} alt="" width={172} height={44} />
             </Link>
 
@@ -34,21 +34,21 @@ function Header() {
                     {showAccount && (user === null || onAccountPage) && ( 
                         <div className={styles.actions}>
                             {/* On phones only the icon is shown, so the name goes in aria-label. */}
-                            <Link to="/stats" className={styles.stats} aria-label="Estadísticas">
+                            <Link to="/stats" className={styles.stats} aria-label={t('header.stats')}>
                                 <AccountIcon name="summary" />
-                                <span className={styles.statsText}>Estadísticas</span>
+                                <span className={styles.statsText}>{t('header.stats')}</span>
                             </Link>
                             {user === null ? (
                                 <Link to="/login" className={styles.logIn}>{t(onPhone ? 'header.logInShort' : 'header.logIn')}</Link>
                             ) : (
-                                <button type="button" className={styles.logOut} onClick={() => logOut()}>Cerrar sesión</button>
+                                <button type="button" className={styles.logOut} onClick={() => logOut()}>{t(onPhone ? 'header.logOutShort' : 'header.logOut')}</button>
                             )}
                         </div>
                     )}
 
                     {showAccount && !onAccountPage && user !== null && profile !== null && (
                         <UserMenu
-                            label={`Tu cuenta, ${profile.nickname}`}
+                            label={t('header.account', { name: profile.nickname })}
                             button={
                                 <>
                                     {/* The button already has a name, so the avatar is decorative. */}
@@ -57,21 +57,21 @@ function Header() {
                                 </>
                             }
                             title={profile.nickname}
-                            subtitle="Avatar y cuenta"
+                            subtitle={t('header.avatarAndAccount')}
                             onLogOut={() => logOut()}
                         />
                     )}
 
                     {showAccount && !onAccountPage && user !== null && profile === null && (
                         <UserMenu
-                            label={`Tu cuenta, ${user.email}`}
+                            label={t('header.account', { name: user.email })}
                             button={
                                 <>
                                     <span className={styles.noAvatar}><AccountIcon name="profile" /></span>
                                     <span className={styles.name}>{user.email}</span>
                                 </>
                             }
-                            title="Tu cuenta"
+                            title={t('header.yourAccount')}
                             subtitle={user.email ?? ''}
                             onLogOut={() => logOut()}
                         />

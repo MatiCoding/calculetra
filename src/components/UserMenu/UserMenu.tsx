@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useMenu } from '../../hooks/useMenu';
+import { useTranslation } from '../../i18n/context/useTranslation';
 import AccountIcon from '../AccountIcon/AccountIcon';
 import Chevron from '../Chevron/Chevron';
 import styles from './UserMenu.module.css';
@@ -15,6 +16,7 @@ type Props = {
 
 // The button of the header that opens the account options: Mi cuenta, Estadísticas and Cerrar sesión.
 function UserMenu({ label, button, title, subtitle, onLogOut }: Props) {
+    const { t } = useTranslation();
     const { open, setOpen, close, menuId, wrapperRef, buttonRef, menuRef, onMenuKeyDown, onBlur } = useMenu();
     return (
         <div ref={wrapperRef} className={styles.wrapper} onBlur={onBlur}>
@@ -40,14 +42,14 @@ function UserMenu({ label, button, title, subtitle, onLogOut }: Props) {
                     <span>{subtitle}</span>
                 </div>
                 <Link to="/account" role="menuitem" className={styles.item} onClick={() => close(false)}>
-                    <AccountIcon name="profile" />Mi cuenta
+                    <AccountIcon name="profile" />{t('header.myAccount')}
                 </Link>
                 <Link to="/stats" role="menuitem" className={styles.item} onClick={() => close(false)}>
-                    <AccountIcon name="summary" />Estadísticas
+                    <AccountIcon name="summary" />{t('header.stats')}
                 </Link>
                 <div role="separator" className={styles.separator} />
                 <button type="button" role="menuitem" className={`${styles.item} ${styles.logOut}`} onClick={() => { close(false); onLogOut(); }}>
-                    <AccountIcon name="logout" />Cerrar sesión
+                    <AccountIcon name="logout" />{t('header.logOut')}
                 </button>
             </div>
         </div>

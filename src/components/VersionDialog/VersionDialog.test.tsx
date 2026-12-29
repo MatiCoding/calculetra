@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { fakeDialog } from '../../test/fakeDialog';
+import { InEnglish } from '../../test/inEnglish';
 import { RELEASE_NOTES, type ReleaseNotes } from '../../config/releaseNotes';
 import VersionDialog from './VersionDialog';
 
@@ -9,8 +10,11 @@ import VersionDialog from './VersionDialog';
 const TEST_NOTES: ReleaseNotes = {
     version: '9.9.9',
     date: '2026-12-19',
-    added: ['Una cosa nueva.', 'Otra cosa nueva.'],
-    changed: ['Algo que cambia.'],
+    added: [
+        { es: 'Una cosa nueva.', en: 'A new thing.' },
+        { es: 'Otra cosa nueva.', en: 'Another new thing.' },
+    ],
+    changed: [{ es: 'Algo que cambia.', en: 'Something that changes.' }],
     fixed: [],
 };
 
@@ -33,6 +37,16 @@ describe('VersionDialog', () => {
 
         const dialog = screen.getByRole('dialog', { name: 'Novedades de la v9.9.9' });
         expect(dialog.hasAttribute('open')).toBe(true);
+    });
+
+    it('is in the language of the app', () => {
+        render(<InEnglish><VersionDialog open version="9.9.9" onClose={vi.fn()} /></InEnglish>);
+
+        expect(screen.getByRole('dialog', { name: 'What’s new in v9.9.9' })).toBeTruthy();
+        expect(screen.getByText('19 December 2026')).toBeTruthy();
+        const added = screen.getByRole('region', { name: 'New' });
+        expect(within(added).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['A new thing.', 'Another new thing.']);
+        expect(screen.getByRole('link', { name: 'See the release on GitHub' })).toBeTruthy();
     });
 
     it('is closed when open is false', () => {

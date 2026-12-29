@@ -9,7 +9,11 @@ export const es = {
     'header.logIn': 'Iniciar sesión',
     'header.logInShort': 'Entrar',
     'header.logOut': 'Cerrar sesión',
+    'header.logOutShort': 'Salir',
     'header.account': 'Tu cuenta, {name}',
+    'header.yourAccount': 'Tu cuenta',
+    'header.avatarAndAccount': 'Avatar y cuenta',
+    'header.myAccount': 'Mi cuenta',
 
     //Language menu
     'language.button': 'Idioma: {name}',
@@ -19,6 +23,14 @@ export const es = {
     'footer.links': 'Enlaces del pie',
     'footer.privacy': 'Privacidad',
 
-    // Shared by the games and the stats
+    // What is new in this version
+    'version.title': 'Novedades de la v{version}',
+    'version.added': 'Nuevo',
+    'version.changed': 'Cambiado',
+    'version.fixed': 'Arreglado',
+    'version.release': 'Ver la release en GitHub',
+
+    // Shared by several pages
+    'common.close': 'Cerrar',
     'common.points': { one: '{count} punto', other: '{count} puntos' },
 } satisfies Record<string, string | PluralText>;
