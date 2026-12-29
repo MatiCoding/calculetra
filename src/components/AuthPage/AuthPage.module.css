@@ -23,6 +23,15 @@
     text-decoration: none;
 }
 
+/* The language, in the corner. It is above the rest so its menu is not covered. */
+.language {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    z-index: 5;
+    --tile: var(--color-card);
+}
+
 /* -- Deck -- */
 
 .deck {
@@ -306,6 +315,11 @@ so you never see one jump over the other. */
         position: static;
         margin-bottom: 16px;
     }
+
+    .language {
+        top: 12px;
+        right: 14px;
+    }    
 
     .page {
         justify-content: flex-start;

@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useState } from 'react'
+import LanguageMenu from '../LanguageMenu/LanguageMenu'
 import LogInForm from '../LogInForm/LogInForm'
 import SignUpForm from '../SignUpForm/SignUpForm'
 import styles from './AuthPage.module.css'
@@ -28,6 +29,7 @@ function AuthPage() {
                 animate && styles.animate,
             ].filter(Boolean).join(' ')}>
             <Link to="/" className={styles.brand}>Calculetra</Link>
+            <div className={styles.language}><LanguageMenu /></div>            
             <div aria-hidden="true" className={styles.word}>
                 {[...LOG_IN_WORD].map((letter, i) => (
                     <span key={i} className={styles.tile} style={{ transitionDelay: `${i * 70}ms` }}>

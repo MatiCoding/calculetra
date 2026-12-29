@@ -1,4 +1,5 @@
 import {Link, useLocation, useNavigate} from 'react-router'
+import LanguageMenu from '../LanguageMenu/LanguageMenu'
 import styles from './NotFound.module.css'
 
 type BackgroundTile = {
@@ -33,7 +34,7 @@ function NotFound() {
                 </span>
             ))}
 
-
+            <div className={styles.language}><LanguageMenu /></div>
             <div className={styles.content}>
                 <title>Página no encontrada - Calculetra</title>
                 <meta name="robots" content="noindex" />

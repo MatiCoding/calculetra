@@ -21,6 +21,13 @@
     width: auto;
 }
 
+/* The language and, next to it, the account. */
+.right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 /* Logged out: Estadísticas and Iniciar sesión. */
 .actions {
     display: flex;
@@ -93,11 +100,18 @@
     color: var(--color-muted);
 }
 
+/* Only the logo in the centre, and the language in the corner. */
 .plainHeader {
     composes: header;
+    position: relative;
     justify-content: center;
     border-bottom: none;
     background: none;
+}
+
+.plainHeader .right {
+    position: absolute;
+    right: 24px;
 }
 
 /* On phones there is only room for the avatar and the icon. */
@@ -106,6 +120,10 @@
         margin-bottom: 20px;        
         padding: 10px 14px;
     }
+
+    .plainHeader .right {
+        right: 14px;
+    }    
 
     /* 32 px high is about 125 px wide, over the minimum of 120 px of the brand guidelines. */
     .logo img {
@@ -126,6 +144,7 @@
 /* The narrowest phones: a bit less space, so the logo keeps its size and nothing goes off the screen. */
 @media (max-width: 360px) {
     .header,
+    .right,
     .actions {
         gap: 6px;
     }

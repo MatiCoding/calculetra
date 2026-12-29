@@ -6,6 +6,7 @@ import type { AuthContextValue } from '../../auth/context/AuthContext';
 import type { ProfileContextValue } from '../../profile/context/ProfileContext';
 import { fakeUser } from '../../test/fakeUser';
 import { fakeProfile } from '../../test/fakeProfile';
+import { fakeMatchMedia } from '../../test/fakeMatchMedia';
 import Header from './Header';
 
 // Each test changes `auth` and `my` before rendering, so the fake hooks return
@@ -33,6 +34,8 @@ function renderHeader(path?: string) {
 
 describe('Header', () => {
     beforeEach(() => {
+        // A computer. The tests of phones call it again with true.
+        fakeMatchMedia(false);
         auth.user = null;
         auth.loading = false;
         auth.signUp = vi.fn();
@@ -82,11 +85,32 @@ describe('Header', () => {
         expect(screen.queryByRole('button', { name: /Tu cuenta/ })).toBeNull();
     });
 
-    it('only shows the logo on the privacy page', () => {
+    it('says "Entrar" on phones, where "Iniciar sesión" does not fit', () => {
+        fakeMatchMedia(true);
+        renderHeader();
+
+        expect(screen.getByRole('link', { name: 'Entrar' }).getAttribute('href')).toBe('/login');
+        expect(screen.queryByRole('link', { name: 'Iniciar sesión' })).toBeNull();
+    });
+
+    it('has the language menu', () => {
+        renderHeader();
+
+        expect(screen.getByRole('button', { name: 'Idioma: Español' })).toBeTruthy();
+    });
+
+    it('only shows the logo and the language on the privacy page', () => {
         renderHeader('/privacy');
 
         expect(screen.getAllByRole('link').map((link) => link.getAttribute('aria-label'))).toEqual(['Calculetra, inicio']);
-        expect(screen.queryByRole('button')).toBeNull();
+        expect(screen.getAllByRole('button').map((button) => button.getAttribute('aria-label'))).toEqual(['Idioma: Español']);
+    });
+
+    it('shows the language on the privacy page without waiting for the session', () => {
+        auth.loading = true;
+        renderHeader('/privacy');
+
+        expect(screen.getByRole('button', { name: 'Idioma: Español' })).toBeTruthy();
     });
 
     describe('when someone is logged in', () => {
@@ -156,11 +180,18 @@ describe('Header', () => {
             expect(screen.queryByText('mateo')).toBeNull();
         });
 
-        it('only shows the logo on the privacy page', () => {
+        it('has the language menu next to the user menu', () => {
+            renderHeader();
+
+            const names = screen.getAllByRole('button').map((button) => button.getAttribute('aria-label'));
+            expect(names).toEqual(['Idioma: Español', 'Tu cuenta, mateo']);
+        });
+
+        it('only shows the logo and the language on the privacy page', () => {
             renderHeader('/privacy');
 
             expect(screen.getByRole('link', { name: 'Calculetra, inicio' })).toBeTruthy();
-            expect(screen.queryByRole('button')).toBeNull();
+            expect(screen.getAllByRole('button').map((button) => button.getAttribute('aria-label'))).toEqual(['Idioma: Español']);
             expect(screen.queryByText('mateo')).toBeNull();
         });
 
