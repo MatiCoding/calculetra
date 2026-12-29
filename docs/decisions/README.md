@@ -70,3 +70,4 @@ What becomes easier or harder, risks, and follow-up work.
 | 0012 | [Save only the first result of each day](0012-first-daily-result.md) | Accepted |
 | 0013 | [Work out the stats in the browser](0013-stats-in-the-browser.md) | Accepted |
 | 0014 | [Rank players with a database function, by month and year](0014-ranking.md) | Accepted |
+| 0015 | [Translate the app with our own t() function](0015-translations.md) | Accepted |

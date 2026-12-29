@@ -50,6 +50,7 @@ export default withMermaid(
             { text: '0012. Save only the first result of each day', link: '/decisions/0012-first-daily-result' },
             { text: '0013. Work out the stats in the browser', link: '/decisions/0013-stats-in-the-browser' },
             { text: '0014. Rank players with a database function', link: '/decisions/0014-ranking' },
+            { text: '0015. Translate the app with our own t() function', link: '/decisions/0015-translations' },
           ],
         },
       ],

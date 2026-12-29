@@ -10,11 +10,16 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - A menu in the header: press your avatar to go to your account or your stats, or to log out. On phones it slides up from the bottom of the screen.
 - The footer shows the version of the app. Press it to see what is new in that version, with a link to the release on GitHub.
 - The link to the stats page is in the header also without an account.
+- Calculetra is now in English too. The first time, it opens in the language of your browser (Spanish if it is not one of the two), and a menu with flags in the header changes it on any page without reloading. On the log in, sign up and 404 pages the menu is in the corner. Your choice is remembered.
+- Letras in English, with its own letters and an English dictionary. It is only for practice: it is not saved and does not count for your streak or the ranking, which are for the Spanish one. Cifras counts in both languages.
+- The account emails arrive in the language in which you last used Calculetra with your account.
 
 ### Changed
 - The header has a new look, with the Calculetra logo and buttons that look like the tiles of the game, and there is more space under it.
 - The footer is now a single line with the logo symbol, the version and the links to the privacy page and GitHub.
-- On the account page the header shows your stats and log out instead of your avatar, which is already in the card. On the privacy page it is only the logo.
+- On the account page the header shows your stats and log out instead of your avatar, which is already in the card. On the privacy page it is only the logo and the language menu.
+- On phones the header says "Entrar" and "Salir" instead of "Iniciar sesión" and "Cerrar sesión", so the language menu fits.
+- The privacy page explains that your language is saved in your browser and in your account.
 
 ## [0.9.0] - 2026-12-19
 
