@@ -29,6 +29,7 @@ export const en: Texts = {
     'version.release': 'See the release on GitHub',
 
     // Shared by several pages
+    'common.loading': 'Loading…',
     'common.accept': 'OK',
     'common.close': 'Close',
     'common.cancel': 'Cancel',
@@ -328,4 +329,38 @@ export const en: Texts = {
     'ranking.loadFailed': 'The ranking could not be loaded. Reload the page.',
     'ranking.logIn': '{link} to be in the ranking.',
     'ranking.logInLink': 'Log in',
+
+    // Privacy page
+    'privacy.badge': 'Privacy',
+    'privacy.tiles': 'DATA',
+    'privacy.title': 'Privacy policy',
+    'privacy.updated': 'Last updated: {date}.',
+    'privacy.dataTitle': 'What data we store',
+    'privacy.dataAccount': 'When you create an account we store your email address. If you log in with Google or GitHub, they also give us your name and your profile picture.',
+    'privacy.dataResults': 'With an account we also store your first result of each day in Cifras and in Letras: the points, your best number or your word, and the hints you used. Only you can see the details of your games.',
+    'privacy.dataRanking': 'The ranking shows your nickname, your avatar and your total points of each month and each year. Anyone can see the ranking, even without an account. It never shows your email or the details of your games.',
+    'privacy.dataBrowser': 'If you play without an account, that result stays only in your browser, in its local storage, and never reaches us. The next day it is no longer valid. If you log in that same day, we move it to your account and it is deleted from the browser.',
+    'privacy.useTitle': 'What we use it for',
+    'privacy.useText': 'Only so you can log in and save your games. We do not show ads, we do not sell your data and we do not track you.',
+    'privacy.whoTitle': 'Who processes it',
+    'privacy.whoText': 'Your data is stored in Supabase, which gives us the database and the login. The website is hosted on Cloudflare. We do not share it with anyone else.',
+    'privacy.deleteTitle': 'How to delete your data',
+    'privacy.deleteText': 'You can delete your account whenever you want from {link}, with the "{button}" button. Your account and all its data are deleted, including your results.',
+    'privacy.contactTitle': 'Contact',
+    'privacy.contactText': 'If you have any questions about your data, write to me at {email}.',
+
+    // Page not found
+    'notFound.pageTitle': 'Page not found - Calculetra',
+    'notFound.error': 'Error 404',
+    'notFound.title': 'This page does not exist',
+    'notFound.joke': 'the sum is right, but there is no page',
+    'notFound.text': 'The path {path} does not lead anywhere. The link may be misspelled, or the page may have moved.',
+    'notFound.play': 'Go to today’s challenge',
+    'notFound.back': 'Go back',
+
+    // The page shown while the app is not open yet
+    'construction.badge': 'Under construction',
+    'construction.title': 'We are preparing the daily numbers and letters challenge.',
+    'construction.text': 'Every day, a new challenge, the same for everyone. Come back soon to play.',
+    'construction.link': 'Follow the development on GitHub',
 };

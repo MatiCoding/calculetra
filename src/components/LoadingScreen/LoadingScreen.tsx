@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from '../../i18n/context/useTranslation';
 import styles from './LoadingScreen.module.css';
 
 // It only shows up if loading takes longer than this, so fast loads don't flash.
@@ -6,6 +7,7 @@ const DELAY_MS = 300;
 
 // Shown while the session is being restored.
 function LoadingScreen() {
+    const { t } = useTranslation();
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
@@ -25,7 +27,7 @@ function LoadingScreen() {
                 <span>7</span>
                 <span>1</span>
             </div>
-            <p>Cargando…</p>
+            <p>{t('common.loading')}</p>
         </div>
     );
 }

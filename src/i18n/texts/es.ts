@@ -31,6 +31,7 @@ export const es = {
     'version.release': 'Ver la release en GitHub',
 
     // Shared by several pages
+    'common.loading': 'Cargando…',
     'common.accept': 'Aceptar',
     'common.close': 'Cerrar',
     'common.cancel': 'Cancelar',
@@ -330,4 +331,38 @@ export const es = {
     'ranking.loadFailed': 'No se ha podido cargar el ranking. Recarga la página.',
     'ranking.logIn': '{link} para salir en el ranking.',
     'ranking.logInLink': 'Inicia sesión',
+
+    // Privacy page
+    'privacy.badge': 'Privacidad',
+    'privacy.tiles': 'DATOS',
+    'privacy.title': 'Política de privacidad',
+    'privacy.updated': 'Última actualización: {date}.',
+    'privacy.dataTitle': 'Qué datos guardamos',
+    'privacy.dataAccount': 'Cuando creas una cuenta guardamos tu correo electrónico. Si entras con Google o GitHub, ellos nos pasan también tu nombre y tu foto de perfil.',
+    'privacy.dataResults': 'Con cuenta también guardamos el primer resultado de cada día en Cifras y en Letras: los puntos, tu mejor número o tu palabra y las pistas que usaste. El detalle de tus partidas solo puedes verlo tú.',
+    'privacy.dataRanking': 'En el ranking salen tu nickname, tu avatar y la suma de tus puntos de cada mes y de cada año. El ranking lo puede ver cualquiera, también sin cuenta. Nunca se ven tu correo ni el detalle de tus partidas.',
+    'privacy.dataBrowser': 'Si juegas sin cuenta, ese resultado se queda solo en tu navegador, en su almacenamiento local, y nunca nos llega. Al día siguiente deja de valer. Si inicias sesión ese mismo día, lo pasamos a tu cuenta y se borra del navegador.',
+    'privacy.useTitle': 'Para qué los usamos',
+    'privacy.useText': 'Solo para que puedas iniciar sesión y guardar tus partidas. No mostramos anuncios, no vendemos tus datos y no te rastreamos.',
+    'privacy.whoTitle': 'Quién los trata',
+    'privacy.whoText': 'Tus datos se guardan en Supabase, que nos da la base de datos y el inicio de sesión. La web está alojada en Cloudflare. No los compartimos con nadie más.',
+    'privacy.deleteTitle': 'Cómo borrar tus datos',
+    'privacy.deleteText': 'Puedes borrar tu cuenta cuando quieras desde {link}, con el botón "{button}". Se borran tu cuenta y todos sus datos, también tus resultados.',
+    'privacy.contactTitle': 'Contacto',
+    'privacy.contactText': 'Si tienes cualquier duda sobre tus datos, escríbeme a {email}.',
+
+    // Page not found
+    'notFound.pageTitle': 'Página no encontrada - Calculetra',
+    'notFound.error': 'Error 404',
+    'notFound.title': 'Esta página no existe',
+    'notFound.joke': 'cuenta exacta, pero sin página',
+    'notFound.text': 'La ruta {path} no lleva a ningún sitio. Puede que el enlace esté mal escrito o que la página se haya movido.',
+    'notFound.play': 'Ir al reto de hoy',
+    'notFound.back': 'Volver atrás',
+
+    // The page shown while the app is not open yet
+    'construction.badge': 'En construcción',
+    'construction.title': 'Estamos preparando el reto diario de cifras y letras.',
+    'construction.text': 'Cada día, un nuevo desafío igual para todos. Vuelve pronto para jugar.',
+    'construction.link': 'Sigue el desarrollo en GitHub',
 } satisfies Record<string, string | PluralText>;
