@@ -66,15 +66,20 @@ describe('firstDayOf', () => {
 
 describe('periodLabel', () => {
     it('writes the month in Spanish with its year', () => {
-        expect(periodLabel('month', '2026-12')).toBe('diciembre 2026');
+        expect(periodLabel('es', 'month', '2026-12')).toBe('diciembre 2026');
     });
 
     it('writes January and other months', () => {
-        expect(periodLabel('month', '2027-01')).toBe('enero 2027');
-        expect(periodLabel('month', '2026-10')).toBe('octubre 2026');
+        expect(periodLabel('es', 'month', '2027-01')).toBe('enero 2027');
+        expect(periodLabel('es', 'month', '2026-10')).toBe('octubre 2026');
     });
 
     it('writes only the year for a year', () => {
-        expect(periodLabel('year', '2026')).toBe('2026');
+        expect(periodLabel('es', 'year', '2026')).toBe('2026');
+    });
+
+    it('is in the language of the app', () => {
+        expect(periodLabel('en', 'month', '2026-12')).toBe('December 2026');
+        expect(periodLabel('en', 'year', '2026')).toBe('2026');
     });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatDay, formatMonth, formatMonthOf, formatNumber, formatOptions } from './format';
+import { formatDate, formatDay, formatMonth, formatMonthOf, formatNumber, formatOptions, weekdayLetters } from './format';
 
 describe('formatDate', () => {
     it('writes the date in each language', () => {
@@ -29,6 +29,13 @@ describe('formatMonth', () => {
     it('does not move the month at the start of the year', () => {
         expect(formatMonth('es', '2027-01')).toBe('enero 2027');
         expect(formatMonth('en', '2027-01')).toBe('January 2027');
+    });
+});
+
+describe('weekdayLetters', () => {
+    it('starts on Monday', () => {
+        expect(weekdayLetters('es')).toEqual(['L', 'M', 'X', 'J', 'V', 'S', 'D']);
+        expect(weekdayLetters('en')).toEqual(['M', 'T', 'W', 'T', 'F', 'S', 'S']);
     });
 });
 

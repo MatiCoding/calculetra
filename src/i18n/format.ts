@@ -26,6 +26,12 @@ export function formatMonth(language: Language, month: string): string {
     return `${writeDate(language, `${month}-01`, { month: 'long' })} ${month.slice(0, 4)}`;
 }
 
+// The first letter of each day of the week, from Monday: L M X J V S D or M T W T F S S.
+export function weekdayLetters(language: Language): string[] {
+    // 7 December 2026 is a Monday.
+    return [7, 8, 9, 10, 11, 12, 13].map((day) => writeDate(language, `2026-12-${String(day).padStart(2, '0')}`, { weekday: 'narrow' }));
+}
+
 // The month of a moment, to put it in a sentence: 'diciembre de 2026' or 'December 2026'.
 export function formatMonthOf(language: Language, date: Date): string {
     return date.toLocaleDateString(localeOf(language), { month: 'long', year: 'numeric' });

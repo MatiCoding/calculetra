@@ -1,26 +1,13 @@
 import { useState, type CSSProperties } from 'react';
-import { addMonths, calendarMonth, monthOf, MONTH_NAMES, type CalendarDay } from '../../domain/shared/calendar';
+import { addMonths, calendarMonth, monthOf } from '../../domain/shared/calendar';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import { formatDay, formatMonth, weekdayLetters } from '../../i18n/format';
 import type { Game } from '../../results/storedResult';
 import Chevron from '../Chevron/Chevron';
 import styles from './StatsPage.module.css';
 
-const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-
 // The most points a day can give: the box with this score has the strongest colour.
 const MAX_SCORE: Record<Game, number> = { cifras: 10, letras: 18 };
-
-// '2026-12' -> { name: 'diciembre', year: '2026' }
-function monthName(month: string) {
-    const [year, monthNumber] = month.split('-');
-    return { name: MONTH_NAMES[Number(monthNumber) - 1], year };
-}
-
-// What a screen reader says for a box: '17 de diciembre: 10 puntos' or '18 de diciembre: sin jugar'.
-function dayLabel(day: CalendarDay, month: string) {
-    const date = `${day.day} de ${monthName(month).name}`;
-    if (day.score === null) return `${date}: sin jugar`;
-    return `${date}: ${day.score} ${day.score === 1 ? 'punto' : 'puntos'}`;
-}
 
 type Props = {
     game: Game
@@ -30,29 +17,34 @@ type Props = {
 
 // The month with the score of each day. It opens on the month of today.
 function StatsCalendar({ game, scores, today }: Props) {
+    const { t, language } = useTranslation();
     const [month, setMonth] = useState(() => monthOf(today));
     const { blanks, days } = calendarMonth(month, scores, today);
 
     // No going past the month of today, nor before the first month played.
     const firstMonth = Object.keys(scores).reduce((first, dateKey) => (monthOf(dateKey) < first ? monthOf(dateKey) : first), monthOf(today));
-    const { name, year } = monthName(month);
+
+    // What a screen reader says for a box: '17 de diciembre: 10 puntos' or '18 de diciembre: sin jugar'.
+    function dayLabel(dateKey: string, score: number | null) {
+        return `${formatDay(language, dateKey)}: ${score === null ? t('calendar.notPlayed') : t('common.points', { count: score })}`;
+    }
     return (
-        <section aria-label="Historial" className={`${styles.card} ${styles.calendar} ${styles[game]}`}>
-            <h3>Historial</h3>
+        <section aria-label={t('calendar.title')} className={`${styles.card} ${styles.calendar} ${styles[game]}`}>
+            <h3>{t('calendar.title')}</h3>
             <div className={styles.monthNav}>
-                <button type="button" aria-label="Mes anterior" disabled={month <= firstMonth} onClick={() => setMonth(addMonths(month, -1))}><Chevron direction="left" /></button>
-                <p aria-live="polite" className={styles.monthName}>{name} {year}</p>
-                <button type="button" aria-label="Mes siguiente" disabled={month >= monthOf(today)} onClick={() => setMonth(addMonths(month, 1))}><Chevron direction="right" /></button>
+                <button type="button" aria-label={t('calendar.previousMonth')} disabled={month <= firstMonth} onClick={() => setMonth(addMonths(month, -1))}><Chevron direction="left" /></button>
+                <p aria-live="polite" className={styles.monthName}>{formatMonth(language, month)}</p>
+                <button type="button" aria-label={t('calendar.nextMonth')} disabled={month >= monthOf(today)} onClick={() => setMonth(addMonths(month, 1))}><Chevron direction="right" /></button>
             </div>
             <ol className={styles.weekdays} aria-hidden="true">
-                {WEEKDAYS.map((weekday) => <li key={weekday}>{weekday}</li>)}
+                {weekdayLetters(language).map((letter, index) => <li key={index}>{letter}</li>)}
             </ol>
             <ol className={styles.days}>
                 {Array.from({ length: blanks }, (_, index) => <li key={`blank-${index}`} aria-hidden="true" />)}
                 {days.map((day) => (
                     <li
                         key={day.dateKey}
-                        aria-label={dayLabel(day, month)}
+                        aria-label={dayLabel(day.dateKey, day.score)}
                         aria-current={day.isToday ? 'date' : undefined}
                         data-played={day.score !== null}
                         data-future={day.isFuture}

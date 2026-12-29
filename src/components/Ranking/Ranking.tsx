@@ -3,20 +3,17 @@ import { Link, useLocation } from 'react-router';
 import { useAuth } from '../../auth/context/useAuth';
 import type { RankingEntry, RankingGame, RankingPeriod } from '../../results/api/ranking';
 import { useRanking } from '../../results/useRanking';
+import RichText from '../../i18n/RichText';
+import { useTranslation } from '../../i18n/context/useTranslation';
+import type { TextKey } from '../../i18n/texts/types';
 import { addPeriods, FIRST_DAY, firstDayOf, periodLabel, periodOf } from '../../stats/rankingPeriod';
 import Avatar from '../Avatar/Avatar';
 import Chevron from '../Chevron/Chevron';
 import styles from './Ranking.module.css';
 
-const GAMES: { value: RankingGame, name: string }[] = [
-    { value: 'cifras', name: 'Cifras' },
-    { value: 'letras', name: 'Letras' },
-    { value: 'all', name: 'Ambos' },
-];
-
-const PERIODS: { value: RankingPeriod, name: string }[] = [
-    { value: 'month', name: 'Mes' },
-    { value: 'year', name: 'Año' },
+const PERIODS: { value: RankingPeriod, name: TextKey }[] = [
+    { value: 'month', name: 'ranking.month' },
+    { value: 'year', name: 'ranking.year' },
 ];
 
 // A row of buttons where one is chosen, like Cifras / Letras / Ambos.
@@ -44,15 +41,17 @@ function Choice<T extends string>({ label, options, selected, onSelect }: {
 
 // The top 3. They are in order in the page (1, 2, 3); the CSS puts the 1st in the middle.
 function Podium({ entries }: { entries: RankingEntry[] }) {
+    const { t } = useTranslation();
+
     return (
-        <ol aria-label="Podio" className={styles.podium}>
+        <ol aria-label={t('ranking.podium')} className={styles.podium}>
             {entries.map((entry) => (
                 <li key={entry.rank} data-rank={entry.rank} data-me={entry.isMe}>
                     <Avatar nickname={entry.nickname} avatar={entry.avatar} size={entry.rank === 1 ? 52 : 44} decorative />
-                    <span className={styles.podiumName}>{entry.nickname}{entry.isMe && ' (tú)'}</span>
+                    <span className={styles.podiumName}>{entry.isMe ? t('ranking.me', { nickname: entry.nickname }) : entry.nickname}</span>
                     <span className={styles.step}>
                         <strong>{entry.rank}</strong>
-                        <span>{entry.score} pts</span>
+                        <span>{t('ranking.points', { points: entry.score })}</span>
                     </span>
                 </li>
             ))}
@@ -62,12 +61,14 @@ function Podium({ entries }: { entries: RankingEntry[] }) {
 
 // One row of the list: position, avatar, nickname and points.
 function Row({ entry }: { entry: RankingEntry }) {
+    const { t } = useTranslation();
+
     return (
         <li value={entry.rank} data-me={entry.isMe} className={styles.row}>
             <span className={styles.rank}>{entry.rank}</span>
             <Avatar nickname={entry.nickname} avatar={entry.avatar} size={28} decorative />
             <span className={styles.nickname}>{entry.nickname}</span>
-            {entry.isMe && <span className={styles.you}>Tú</span>}
+            {entry.isMe && <span className={styles.you}>{t('ranking.you')}</span>}
             <strong className={styles.score}>{entry.score}</strong>
         </li>
     );
@@ -75,22 +76,24 @@ function Row({ entry }: { entry: RankingEntry }) {
 
 // The place of the list while there are only 3 players or fewer, so it is not left blank.
 function Waiting({ alone }: { alone: boolean }) {
+    const { t } = useTranslation();
+
     return (
         <div className={styles.waiting}>
-            <p className={styles.waitingTitle}>{alone ? 'Todavía no hay nadie más, ¡estás solo!' : 'Todavía no hay nadie más.'}</p>
-            <p>Aquí saldrán los jugadores del 4.º al 10.º puesto.</p>
+            <p className={styles.waitingTitle}>{t(alone ? 'ranking.alone' : 'ranking.nobodyElse')}</p>
+            <p>{t('ranking.placesText')}</p>
         </div>
     );
 }
 
 // What goes under the arrows: the podium and the list, or why there is nothing to show.
 function Results({ entries, current, period }: { entries: RankingEntry[], current: boolean, period: RankingPeriod }) {
+    const { t } = useTranslation();
+
     if (entries.length === 0) {
         return (
             <p className={styles.message}>
-                {current
-                    ? `Todavía no ha jugado nadie ${period === 'month' ? 'este mes' : 'este año'}. ¡Puedes ser el primero!`
-                    : 'Nadie jugó en esas fechas.'}
+                {t(!current ? 'ranking.emptyPast' : period === 'month' ? 'ranking.emptyMonth' : 'ranking.emptyYear')}
             </p>
         );
     }
@@ -102,7 +105,7 @@ function Results({ entries, current, period }: { entries: RankingEntry[], curren
         <>
             <Podium entries={podium} />
             {top.length > 0 || me ? (
-                <ol aria-label="Resto del ranking" className={styles.list}>
+                <ol aria-label={t('ranking.rest')} className={styles.list}>
                     {top.map((entry) => <Row key={entry.rank} entry={entry} />)}
                     {me && <li aria-hidden="true" className={styles.gap}>···</li>}
                     {me && <Row entry={me} />}
@@ -116,6 +119,7 @@ function Results({ entries, current, period }: { entries: RankingEntry[], curren
 
 // The ranking of the players by total points in a month or a year, for one game or both.
 function Ranking({ today }: { today: string }) {
+    const { t, language } = useTranslation();
     const { user } = useAuth();
     const { hash } = useLocation();
     const section = useRef<HTMLElement>(null);    
@@ -124,6 +128,13 @@ function Ranking({ today }: { today: string }) {
     // The month 'YYYY-MM' or year 'YYYY' shown. It starts on the one of today.
     const [value, setValue] = useState(() => periodOf('month', today));
     const ranking = useRanking(game, period, firstDayOf(period, value));
+
+    const games: { value: RankingGame, name: string }[] = [
+        { value: 'cifras', name: 'Cifras' },
+        { value: 'letras', name: 'Letras' },
+        { value: 'all', name: t('ranking.both') },
+    ];
+    const periods = PERIODS.map(({ value, name }) => ({ value, name: t(name) }));
 
     const current = periodOf(period, today);
     const first = periodOf(period, FIRST_DAY);
@@ -139,31 +150,31 @@ function Ranking({ today }: { today: string }) {
 
     return (
         <section ref={section} id="ranking" aria-labelledby="ranking-title" data-game={game} className={styles.ranking}>
-            <h3 id="ranking-title">Ranking</h3>
-            <Choice label="Juego" options={GAMES} selected={game} onSelect={setGame} />
-            <Choice label="Periodo" options={PERIODS} selected={period} onSelect={choosePeriod} />
+            <h3 id="ranking-title">{t('ranking.title')}</h3>
+            <Choice label={t('stats.game')} options={games} selected={game} onSelect={setGame} />
+            <Choice label={t('ranking.period')} options={periods} selected={period} onSelect={choosePeriod} />
             <div className={styles.nav}>
-                <button type="button" aria-label={period === 'month' ? 'Mes anterior' : 'Año anterior'} disabled={value <= first} onClick={() => setValue(addPeriods(period, value, -1))}>
+                <button type="button" aria-label={t(period === 'month' ? 'calendar.previousMonth' : 'calendar.previousYear')} disabled={value <= first} onClick={() => setValue(addPeriods(period, value, -1))}>
                     <Chevron direction="left" />
                 </button>
-                <p aria-live="polite" className={styles.period}>{periodLabel(period, value)}</p>
-                <button type="button" aria-label={period === 'month' ? 'Mes siguiente' : 'Año siguiente'} disabled={value >= current} onClick={() => setValue(addPeriods(period, value, 1))}>
+                <p aria-live="polite" className={styles.period}>{periodLabel(language, period, value)}</p>
+                <button type="button" aria-label={t(period === 'month' ? 'calendar.nextMonth' : 'calendar.nextYear')} disabled={value >= current} onClick={() => setValue(addPeriods(period, value, 1))}>
                     <Chevron direction="right" />
                 </button>
             </div>
 
             {ranking.status === 'loading' && (
-                <ol aria-label="Cargando el ranking" className={styles.list}>
+                <ol aria-label={t('ranking.loading')} className={styles.list}>
                     {[1, 2, 3, 4].map((n) => <li key={n} className={styles.skeleton} />)}
                 </ol>
             )}
             {ranking.status === 'failed' && (
-                <p role="alert" className={styles.message}>No se ha podido cargar el ranking. Recarga la página.</p>
+                <p role="alert" className={styles.message}>{t('ranking.loadFailed')}</p>
             )}
             {ranking.status === 'ready' && <Results entries={ranking.entries} current={value === current} period={period} />}
 
             {!user && (
-                <p className={styles.note}><Link to="/login">Inicia sesión</Link> para salir en el ranking.</p>
+                <p className={styles.note}><RichText id="ranking.logIn" nodes={{ link: <Link to="/login">{t('ranking.logInLink')}</Link> }} /></p>
             )}
         </section>
     );

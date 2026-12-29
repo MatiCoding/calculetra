@@ -1,4 +1,6 @@
-import { addMonths, monthOf, MONTH_NAMES } from '../domain/shared/calendar';
+import { addMonths, monthOf } from '../domain/shared/calendar';
+import { formatMonth } from '../i18n/format';
+import type { Language } from '../i18n/languages';
 import type { RankingPeriod } from '../results/api/ranking';
 
 // The day of the first challenge: there is no ranking before it.
@@ -22,9 +24,7 @@ export function firstDayOf(period: RankingPeriod, value: string): string {
     return period === 'month' ? `${value}-01` : `${value}-01-01`;
 }
 
-// What the arrows show: '2026-12' -> 'diciembre 2026', '2026' -> '2026'.
-export function periodLabel(period: RankingPeriod, value: string): string {
-    if (period === 'year') return value;
-    const [year, monthNumber] = value.split('-');
-    return `${MONTH_NAMES[Number(monthNumber) - 1]} ${year}`;
+// What the arrows show: '2026-12' -> 'diciembre 2026' or 'December 2026', '2026' -> '2026'.
+export function periodLabel(language: Language, period: RankingPeriod, value: string): string {
+    return period === 'year' ? value : formatMonth(language, value);
 }
