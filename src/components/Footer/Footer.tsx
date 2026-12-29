@@ -19,7 +19,7 @@ function Footer() {
                     v{APP_VERSION}
                 </button>
             </div>
-            <nav className={styles.links} aria-label="{t('footer.links')}">
+            <nav className={styles.links} aria-label={t('footer.links')}>
                 <Link to="/privacy">{t('footer.privacy')}</Link>
                 <a href="https://github.com/MatiCoding/calculetra" target="_blank" rel="noopener noreferrer">GitHub</a>
             </nav>
