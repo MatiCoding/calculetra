@@ -6,6 +6,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-29
+
 ### Added
 - A menu in the header: press your avatar to go to your account or your stats, or to log out. On phones it slides up from the bottom of the screen.
 - The footer shows the version of the app. Press it to see what is new in that version, with a link to the release on GitHub.
@@ -156,7 +158,8 @@ First playable version.
 - 404 page for unknown addresses.
 - Documentation website with the game rules, the architecture and the technical decisions.
 
-[Unreleased]: https://github.com/MatiCoding/calculetra/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/MatiCoding/calculetra/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/MatiCoding/calculetra/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/MatiCoding/calculetra/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/MatiCoding/calculetra/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/MatiCoding/calculetra/compare/v0.6.1...v0.7.0

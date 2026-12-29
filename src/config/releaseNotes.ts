@@ -15,6 +15,39 @@ export type ReleaseNotes = {
 
 export const RELEASE_NOTES: ReleaseNotes[] = [
     {
+        version: '0.10.0',
+        date: '2026-12-29',
+        added: [
+            {
+                es: 'Calculetra en inglés: cambia el idioma con las banderas del header, en cualquier página.',
+                en: 'Calculetra in English: change the language with the flags in the header, on any page.',
+            },
+            {
+                es: 'Letras en inglés, solo para practicar: no se guarda ni cuenta para la racha ni el ranking.',
+                en: 'Letras in English, only for practice: it is not saved and does not count for your streak or the ranking.',
+            },
+            {
+                es: 'Un menú en tu avatar para ir a tu cuenta, a tus estadísticas o cerrar sesión.',
+                en: 'A menu on your avatar to go to your account or your stats, or to log out.',
+            },
+            {
+                es: 'Pulsa la versión del footer para ver las novedades.',
+                en: 'Press the version in the footer to see what is new.',
+            },
+        ],
+        changed: [
+            {
+                es: 'Header nuevo con el logo y botones como fichas, y footer en una sola línea.',
+                en: 'A new header with the logo and buttons like tiles, and a footer in a single line.',
+            },
+            {
+                es: 'Los correos de tu cuenta llegan en el idioma en el que usas Calculetra.',
+                en: 'The emails of your account arrive in the language in which you use Calculetra.',
+            },
+        ],
+        fixed: [],
+    },    
+    {
         version: '0.9.0',
         date: '2026-12-19',
         added: [
