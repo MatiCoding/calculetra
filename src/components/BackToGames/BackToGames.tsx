@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import type { MouseEvent } from "react";
+import { useTranslation } from "../../i18n/context/useTranslation";
 import styles from './BackToGames.module.css'
 
 function prefersReducedMotion() {
@@ -15,6 +16,8 @@ type Props = {
 }
 
 function BackToGames({ game, onLeave }: Props) {
+    const { t } = useTranslation()
+
     function handleClick(event: MouseEvent<HTMLAnchorElement>) {
         if (!onLeave) return
         // Ctrl/Cmd + click, middle click...: the browser opens a new tab, without animation.
@@ -26,7 +29,7 @@ function BackToGames({ game, onLeave }: Props) {
     }
     return (
         <Link to="/" state={game ? { from: game } : undefined} onClick={handleClick} className={styles.back}>
-            <span aria-hidden="true">←</span> Volver a los juegos
+            <span aria-hidden="true">←</span> {t('game.back')}
         </Link>
     )
 }

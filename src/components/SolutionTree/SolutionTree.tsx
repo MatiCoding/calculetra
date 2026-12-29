@@ -1,4 +1,5 @@
 import type { Tile, TreeNode } from '../../domain/cifras/typesCifras';
+import { useTranslation } from '../../i18n/context/useTranslation';
 import styles from './SolutionTree.module.css';
 
 type Props = {
@@ -15,17 +16,16 @@ type Props = {
 };
 
 function SolutionTree({ trees, shake, ...nodeProps }: Props) {
+    const { t } = useTranslation();
+
     return (
         <section aria-labelledby="solution-tree-title" className={styles.box}>
-            <h3 id="solution-tree-title" className={styles.title}>Cómo has llegado</h3>
-            <p className={styles.description}>
-                Pulsa un resultado para deshacer esa rama. Arrastra un número libre encima de otro del árbol
-                para cambiarlo y se recalcula todo lo que cuelga de él.
-            </p>
+            <h3 id="solution-tree-title" className={styles.title}>{t('tree.title')}</h3>
+            <p className={styles.description}>{t('tree.help')}</p>
             {trees.length === 0 ? (
-                <p className={styles.empty}>Aún no has hecho ninguna operación.</p>
+                <p className={styles.empty}>{t('tree.empty')}</p>
             ) : (
-                <ul aria-label="Cómo has llegado" className={`${styles.trees} ${shake ? styles.shake : ''}`}>
+                <ul aria-label={t('tree.title')} className={`${styles.trees} ${shake ? styles.shake : ''}`}>
                     {trees.map((tree) => (
                         <li key={tree.tile.id}>
                             <Node node={tree} {...nodeProps} />
@@ -41,6 +41,7 @@ type NodeProps = Omit<Props, 'trees' | 'shake'> & { node: TreeNode };
 
 // Draws a node and, if it is a result, the two numbers it hangs from.
 function Node(props: NodeProps) {
+    const { t } = useTranslation();
     const { node, onUndo, swapTile, onSwap, overId, freshId, changedIds, disabled } = props;
     const changed = changedIds.includes(node.tile.id) ? styles.changed : '';
 
@@ -51,7 +52,7 @@ function Node(props: NodeProps) {
         return (
             <button
                 type="button"
-                aria-label={`Cambiar ${node.tile.value} por ${swapTile.value}`}
+                aria-label={t('tree.swap', { old: node.tile.value, new: swapTile.value })}
                 onClick={() => onSwap(node.tile.id)}
                 data-leaf={node.tile.id}
                 className={`${styles.leaf} ${styles.swappable} ${overId === node.tile.id ? styles.over : ''}`}
@@ -66,7 +67,7 @@ function Node(props: NodeProps) {
         <div role="group" aria-label={label} className={`${styles.node} ${node.tile.id === freshId ? styles.fresh : ''}`}>
             <button
                 type="button"
-                aria-label={`Deshacer ${label}`}
+                aria-label={t('tree.undo', { operation: label })}
                 onClick={() => onUndo(node.tile.id)}
                 disabled={disabled}
                 className={`${styles.result} ${changed}`}

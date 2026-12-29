@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
+import { useTranslation } from '../../i18n/context/useTranslation';
 import styles from './ConfirmDialog.module.css';
 
 type Props = {
@@ -12,6 +13,7 @@ type Props = {
 
 // Asks the player to confirm something before doing it, in a modal dialog.
 function ConfirmDialog({ open, message, detail, confirmLabel, onConfirm, onCancel }: Props) {
+    const { t } = useTranslation();
     const dialogRef = useRef<HTMLDialogElement>(null);
     const messageId = useId();
     const detailId = useId();
@@ -36,7 +38,7 @@ function ConfirmDialog({ open, message, detail, confirmLabel, onConfirm, onCance
             {detail !== undefined && <p id={detailId} className={styles.detail}>{detail}</p>}
             <div className={styles.buttons}>
                 <button type="button" onClick={onCancel} className={styles.cancel}>
-                    Cancelar
+                    {t('common.cancel')}
                 </button>
                 <button type="button" onClick={onConfirm} className={styles.confirm}>
                     {confirmLabel}

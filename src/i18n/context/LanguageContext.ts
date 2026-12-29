@@ -1,12 +1,11 @@
 import { createContext } from 'react';
 import { DEFAULT_LANGUAGE, type Language } from '../languages';
-import type { TextKey } from '../texts/types';
-import { translate, type Values } from '../translate';
+import { translate, type Translate } from '../translate';
 
 export type LanguageContextValue = {
     language: Language;
     setLanguage: (language: Language) => void;
-    t: (key: TextKey, values?: Values) => string;
+    t: Translate;
 };
 
 // Without a LanguageProvider the app is in Spanish, so the tests can render one component alone.

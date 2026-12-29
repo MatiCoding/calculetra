@@ -7,6 +7,9 @@ export const TEXTS: Record<Language, Texts> = { es, en };
 
 export type Values = Record<string, string | number>;
 
+// The function t() that useTranslation gives: translate() with the language already chosen.
+export type Translate = (key: TextKey, values?: Values) => string;
+
 // Picks the form for that number with the rules of the language: 1 -> "one", 5 -> "other".
 function pickPlural(language: Language, text: PluralText, count: number): string {
     const rule = new Intl.PluralRules(language).select(count);

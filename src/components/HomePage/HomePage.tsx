@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import { useRef, useState, useEffect, useLayoutEffect } from "react";
 import { getActiveIndex } from "./carousel";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { useTranslation } from "../../i18n/context/useTranslation";
 import styles from './HomePage.module.css'
 
 import FloatingTiles from "../FloatingTiles/FloatingTiles";
@@ -11,7 +12,6 @@ import GameList from "../GameList/GameList";
 const GAMES = ['Letras', 'Cifras'] as const // Same order of appareance
 const CIFRAS = GAMES.indexOf('Cifras')
 const PATHS: Record<string, string> = { Letras: '/letras', Cifras: '/cifras' }
-const CARDS = [...GAMES, 'Más retos']
 
 const GROW_MS = 500
 const MOBILE = '(max-width: 600px)'
@@ -44,8 +44,11 @@ function prefersReducedMotion() {
 }
 
 function HomePage() {
+    const { t } = useTranslation()
     const navigate = useNavigate()
     const isMobile = useMediaQuery(MOBILE)
+
+    const cards = [...GAMES, t('home.more')]   // The names of the cards. The last one is not a game yet.
 
     const arrival = useArrival()
     const first = arrival === null ? CIFRAS : GAMES.indexOf(arrival)    // The card in the middle at the start: the game we come from, or Cifras.    
@@ -59,11 +62,11 @@ function HomePage() {
     function handleScroll(){
         const track = trackRef.current
         if (!track) return 
-        const cards = Array.from(track.children as HTMLCollectionOf<HTMLElement>).map((card) => ({
+        const boxes = Array.from(track.children as HTMLCollectionOf<HTMLElement>).map((card) => ({
             left: card.offsetLeft,
             width: card.offsetWidth,
         }))
-        setActive(getActiveIndex(track.scrollLeft, track.clientWidth, cards))
+        setActive(getActiveIndex(track.scrollLeft, track.clientWidth, boxes))
     }
 
     // Scrolls the track until the card number index is in the center. The scroll event then updates active.
@@ -126,7 +129,7 @@ function HomePage() {
     if (isMobile) {
         return (
             <main className={styles.home} data-arrival={arrival ?? undefined}>
-                <p className={styles.eyebrow}>Reto nº {getChallengeNumber(new Date())}</p>
+                <p className={styles.eyebrow}>{t('home.challenge', { number: getChallengeNumber(new Date()) })}</p>
                 <GameList onPlay={openGame} arrival={arrival} />
                 {grow}
                 {cover}
@@ -137,7 +140,7 @@ function HomePage() {
     return (
         <main className={styles.home} data-arrival={arrival ?? undefined}>
             <FloatingTiles game={pointed === null ? null : GAMES[pointed]} />
-            <p className={styles.eyebrow}>Reto nº {getChallengeNumber(new Date())} · desliza para elegir</p>
+            <p className={styles.eyebrow}>{t('home.challengeSwipe', { number: getChallengeNumber(new Date()) })}</p>
 
             <div className={styles.track} ref={trackRef} onScroll={handleScroll}>
 
@@ -154,13 +157,13 @@ function HomePage() {
                 >
                     <div>
                         <h2>Letras</h2>
-                        <p>Nueve letras para la palabra más larga.</p>
+                        <p>{t('home.letrasText')}</p>
                     </div>
                     <div className={styles.tiles} aria-hidden="true">
                         <span>L</span><span>E</span><span>T</span><span>A</span>
                     </div>
                     <div className={styles.go}>
-                        Jugar el reto <b aria-hidden="true">🡆</b>
+                        {t('home.play')} <b aria-hidden="true">🡆</b>
                     </div>
                 </button>
 
@@ -177,13 +180,13 @@ function HomePage() {
                 >
                     <div>
                         <h2>Cifras</h2>
-                        <p>Seis números, cuatro operaciones y un objetivo de tres cifras.</p>
+                        <p>{t('home.cifrasText')}</p>
                     </div>
                     <div className={styles.tiles} aria-hidden="true">
                         <span>75</span><span>8</span><span>6</span><span>25</span>
                     </div>
                     <div className={styles.go}>
-                        Jugar el reto <b aria-hidden="true">🡆</b>
+                        {t('home.play')} <b aria-hidden="true">🡆</b>
                     </div>
                 </button>
 
@@ -195,19 +198,19 @@ function HomePage() {
                     onClick={() => handleCardClick(2)}
                 >
                     <div>
-                        <h2>Más retos</h2>
-                        <p>Estadísticas, rachas y clasificación llegarán con las cuentas.</p>
+                        <h2>{t('home.more')}</h2>
+                        <p>{t('home.moreText')}</p>
                     </div>
                 </button>
             </div>
             <div className={styles.nav}>
-                <button type="button" className={styles.arrow} aria-label="Anterior" disabled={active === 0} onClick={() => goTo(active - 1)}>🢀</button>
+                <button type="button" className={styles.arrow} aria-label={t('home.previous')} disabled={active === 0} onClick={() => goTo(active - 1)}>🢀</button>
                 <div className={styles.dots}>
-                    {CARDS.map((card, i) => (
-                        <button key={card} type="button" aria-label={`Ir a ${card}`} aria-current={active === i} onClick={() => goTo(i)} />
+                    {cards.map((card, i) => (
+                        <button key={card} type="button" aria-label={t('home.goTo', { name: card })} aria-current={active === i} onClick={() => goTo(i)} />
                     ))}
                 </div>            
-                <button type="button" className={styles.arrow} aria-label="Siguiente" disabled={active === CARDS.length - 1} onClick={() => goTo(active + 1)}>🢂</button>
+                <button type="button" className={styles.arrow} aria-label={t('home.next')} disabled={active === cards.length - 1} onClick={() => goTo(active + 1)}>🢂</button>
             </div>
             {grow}
             {cover}
