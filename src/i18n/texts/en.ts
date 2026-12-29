@@ -5,8 +5,13 @@ export const en: Texts = {
     'header.home': 'Calculetra, home',
     'header.stats': 'Stats',
     'header.logIn': 'Log in',
+    'header.logInShort': 'Log in',    
     'header.logOut': 'Log out',
     'header.account': 'Your account, {name}',
+
+    //Language menu
+    'language.button': 'Language: {name}',
+    'language.title': 'Language',
 
     // Footer
     'footer.links': 'Footer links',

@@ -1,0 +1,52 @@
+/* The button, the menu and the options are the ones of UserMenu.module.css. Here is only what changes. */
+.button {
+    background: var(--tile, var(--color-bg));
+    padding: 0 12px;
+}
+
+.flag {
+    display: block;
+    flex: none;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(31, 36, 48, 0.18);
+}
+
+/* Only on phones, where the menu is a sheet far from its button. */
+.title {
+    display: none;
+}
+
+.item:last-child {
+    margin-bottom: 3px;
+}
+
+.item[aria-checked='true'] {
+    background: #e3ecf8;
+    box-shadow: 0 3px 0 #c3d4ea;
+    color: var(--blue-dark);
+    font-weight: 700;
+}
+
+.check {
+    display: inline-flex;
+    margin-left: auto;
+}
+
+.check svg {
+    color: inherit;
+}
+
+@media (max-width: 600px) {
+    .button {
+        padding: 0 9px;
+    }
+
+    .chevron {
+        display: none;
+    }
+
+    .title {
+        display: block;
+        margin: 0 4px 10px;
+    }
+}

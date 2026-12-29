@@ -7,8 +7,13 @@ export const es = {
     'header.home': 'Calculetra, inicio',
     'header.stats': 'Estadísticas',
     'header.logIn': 'Iniciar sesión',
+    'header.logInShort': 'Entrar',
     'header.logOut': 'Cerrar sesión',
     'header.account': 'Tu cuenta, {name}',
+
+    //Language menu
+    'language.button': 'Idioma: {name}',
+    'language.title': 'Idioma',
 
     // Footer
     'footer.links': 'Enlaces del pie',
